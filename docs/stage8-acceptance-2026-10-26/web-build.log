@@ -1,0 +1,44 @@
+
+> build
+> next build
+
+   ▲ Next.js 15.1.6
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/10) ...
+   Generating static pages (2/10) 
+   Generating static pages (4/10) 
+   Generating static pages (7/10) 
+ ✓ Generating static pages (10/10)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ƒ /                                    1.17 kB         110 kB
+├ ○ /_not-found                          982 B           106 kB
+├ ƒ /api/charts/[file]                   158 B           105 kB
+├ ƒ /api/chat                            158 B           105 kB
+├ ƒ /api/chats                           158 B           105 kB
+├ ƒ /api/chats/[chatId]/events           158 B           105 kB
+├ ƒ /api/chats/[chatId]/resolve          158 B           105 kB
+├ ƒ /api/chats/[chatId]/run              158 B           105 kB
+├ ƒ /api/chats/[chatId]/stop             158 B           105 kB
+├ ƒ /chat                                59.8 kB         169 kB
+├ ƒ /datasets                            1.17 kB         110 kB
+├ ƒ /datasets/[id]                       176 B           109 kB
+├ ƒ /login                               176 B           109 kB
+└ ƒ /profile                             158 B           105 kB
++ First Load JS shared by all            105 kB
+  ├ chunks/4bd1b696-59f48cbfcc663874.js  53 kB
+  ├ chunks/517-84f73bf55e6b489a.js       50.4 kB
+  └ other shared chunks (total)          1.91 kB
+
+
+ƒ Middleware                             31.9 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

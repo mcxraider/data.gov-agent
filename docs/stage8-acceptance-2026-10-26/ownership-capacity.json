@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "method": "GET",
+      "path": "/api/chats/0e9e6d8d-fefc-49dd-9f31-6efda93cbd66/run",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats/0e9e6d8d-fefc-49dd-9f31-6efda93cbd66/events",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/0e9e6d8d-fefc-49dd-9f31-6efda93cbd66/stop",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/0e9e6d8d-fefc-49dd-9f31-6efda93cbd66/resolve",
+      "status": 404
+    },
+    {
+      "method": "POST",
+      "path": "/api/chat",
+      "status": 404
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/chats",
+      "status": 404
+    },
+    {
+      "scenario": "simultaneous admission",
+      "http": 429,
+      "body": {
+        "requestId": "77b5c596-736d-4d47-ade4-e016d45415c8",
+        "admission": "rejected",
+        "status": "failed"
+      }
+    }
+  ],
+  "a_session": "app-d9da3d70-1c67-4261-a0ac-1d5725439de1",
+  "b_session": "app-9e63f5d4-bf0e-494e-ac38-47df85f16f2f",
+  "b_chat": "663dc0ae-1180-4b47-b118-c40439c80a7c"
+}

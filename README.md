@@ -7,8 +7,10 @@ An agent over every dataset on data.gov.sg, for Whole-of-Government officers. It
 2. **Answers** the question — downloads the chosen datasets, runs disk-backed SQL, optionally transforms or charts small results with pandas,
    and hands back the number *together with the code that produced it*.
 
-Hermes drives it from the CLI. The frontend is a data.gov.sg-lookalike dataset browser with a
-login and a chat page; the chat page streams from a **mock** agent route, not from Hermes yet.
+Hermes is the execution engine, reachable two ways: a CLI TUI, and a gateway that the frontend
+talks to over its native Runs API. The frontend is a data.gov.sg-lookalike dataset browser with a
+login and a chat page, and the chat page is live — it admits a run, streams progress, and
+survives a refresh without re-asking the question.
 
 A live audit of three end-to-end runs, with independent recomputation and two P1 cache bugs, is in
 [`docs/hermes-live-evaluation.md`](docs/hermes-live-evaluation.md).
@@ -19,12 +21,15 @@ A live audit of three end-to-end runs, with independent recomputation and two P1
 indexer ──writes──> data/corpus/*.md ──indexed by──> qmd (MCP :8181)
    (data.gov.sg list API)                            BM25 + vectors + RRF + Jev rerank
                                                            │  4 typed searches per turn
-                                                      hermes CLI ── gpt-6.1-sol
-                                                       │           └─> data/runs/cli/*.md
+                                          hermes-api (gateway) ── gpt-6.1-sol
+                                          hermes      (CLI TUI) └─> data/runs/cli/*.md
+                                                       │
                                                datagov-mcp (MCP :8000)
                                                bulk download · DuckDB · pandas · matplotlib
 
-web (:3000) ── dataset browser (direct to data.gov.sg) + /chat ──> mock route, not Hermes yet
+web (127.0.0.1:3000) ── dataset browser (direct to data.gov.sg)
+   │                  + /chat
+   └── POST /v1/runs · GET status/events · POST stop ──> hermes-api
 ```
 
 | Service | What it is |
@@ -32,8 +37,9 @@ web (:3000) ── dataset browser (direct to data.gov.sg) + /chat ──> mock 
 | `indexer` | One-shot job. Pages the dataset list API and writes one markdown file per dataset. ~12s for ~4,660 datasets. |
 | `qmd` | [qmd](https://github.com/mcxraider/qmd-TAP) over that corpus, served as an MCP server. Jev does the reranking — we write no reranking code. |
 | `datagov-mcp` | Python MCP server: `get_dataset_schema`, `load_dataset`, `run_sql`, `run_pandas`, `make_chart`. |
+| `hermes-api` | The same image running `hermes gateway run`. This is what the browser's chat talks to. Its own state volume, so an API session and a CLI session are never two writers on one transcript. |
 | `hermes` | [hermes-agent](https://github.com/mcxraider/hermes-agent-TAP) CLI, pointed at both MCP servers. Behaviour lives in `services/hermes/SOUL.md`; tool surface in `config.yaml`. Transcripts export to `data/runs/cli/` on exit. |
-| `web` | Next.js browser + chat UI. Dataset pages call data.gov.sg directly; the chat page talks to a mock route. |
+| `web` | Next.js browser + chat UI, and the authenticated backend for it. Dataset pages call data.gov.sg directly; the chat page admits runs against `hermes-api`. It owns application users, chat ownership and display history; Hermes owns the execution transcript. |
 
 **Why markdown?** qmd indexes markdown files, so "RAG over dataset metadata" is just one `.md`
 per dataset in a directory. No vector DB, no embedding pipeline, no retrieval code.
@@ -57,14 +63,30 @@ cp .env.example .env     # then fill it in
 | `CUSTOM_KEY` | Gateway key. |
 | `CUSTOM_MODEL` | e.g. `gpt-6.1-sol`. |
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
+| `API_SERVER_KEY` | Bearer token between `web` and `hermes-api`. `openssl rand -hex 32`. Hermes refuses to start the API server on a key under 16 characters, so a placeholder fails closed. Distinct from `CUSTOM_KEY`. |
+| `HERMES_REPO_REF` | Hermes revision the image installs. A branch name follows its tip; pin a commit SHA for a reproducible build. |
 
 ## Run
 
 ```bash
-docker compose up --build indexer      # refresh the corpus (~12s)
-docker compose up -d qmd datagov-mcp   # wait for both healthchecks
+docker compose up --build -d --wait --wait-timeout 1800
+```
+
+One command, then http://localhost:3000. Compose brings up the indexer, qmd, the dataset service,
+the Hermes gateway and the web app in dependency order and waits for each to be healthy.
+
+**First boot takes 10-15 minutes**, almost all of it qmd: it downloads a tokenizer and embeds
+~4,660 documents before it will serve. That is deliberate — see the embedding note below. Watch it
+with `docker compose logs -f qmd`. A warm `data/cache/` starts in seconds.
+
+The CLI TUI is a separate, optional surface on the same images:
+
+```bash
 docker compose run --rm hermes         # interactive agent
 ```
+
+Operating the stack — readiness, logs, corpus refresh, state to preserve, recovering an
+unresolved turn — is in [`docs/runbook.md`](docs/runbook.md).
 
 The qmd image builds the sibling `../qmd-TAP` checkout, including its remote-provider and
 TypeSafe support. Keep that checkout beside this repository. `models.provider` in
@@ -74,26 +96,34 @@ The qmd build uses that checkout’s frozen `bun.lock`. Hermes installs from
 `https://github.com/mcxraider/hermes-agent-TAP.git`, explicitly selected by the
 Compose build argument; it does not copy the local Hermes checkout.
 
-The entrypoint runs `qmd update` to ingest metadata into SQLite/FTS, then serves MCP.
-Embedding runs explicitly rather than on every container startup:
+The entrypoint runs `qmd update` to ingest metadata into SQLite/FTS, then `qmd embed --timeout 0`,
+then serves MCP — in that order, and it will not serve if embedding did not finish.
 
-```bash
-docker compose exec -T qmd qmd embed --timeout 0
-```
+That gate is the point. With no vectors, qmd silently **drops** the `vec` and `hyde` slots that
+`SOUL.md` sends on every query: no warning, no flag in the response, just a two-slot ranking that
+reads like a normal result. Nor is the exit code enough to detect it — `qmd embed` exits 0 when
+its session cap expires, when every chunk fails against the embeddings API, and when another embed
+holds the lockfile. So the entrypoint checks the pending count instead, and `--timeout 0` removes
+the 30-minute cap that would otherwise truncate the first run.
 
-The corpus is embedded with `text-embedding-3-small` at 1,536 dimensions. On
+Embedding is incremental by content hash, so a corpus refresh re-embeds only what changed and a
+restart costs nothing. The corpus is embedded with `text-embedding-3-small` at 1,536 dimensions. On
 26 October 2026, all 4,664 documents produced 4,633 chunks in 4m 22s, with none
 pending. 84 datasets share content with a twin (same name, agency, description), so qmd
 stores one vector per pair; both files still come back in search.
-Vectors persist in `data/cache/`. Re-run the command after updating the corpus;
-already embedded content is skipped. Retrieval combines BM25 and semantic vectors, RRF fusion
+Vectors persist in `data/cache/`. Retrieval combines BM25 and semantic vectors, RRF fusion
 and TypeSafe Jev reranking.
 
-**The agent does its own query expansion.** `SOUL.md` requires exactly one `mcp__qmd__query` per
-turn carrying four typed `searches` (`lex`, `vec`, `vec`, `lex`) at `candidateLimit: 40` — which
+**The agent does its own query expansion.** `SOUL.md` requires one `mcp__qmd__query` per turn
+carrying four typed `searches` (`lex`, `vec`, `hyde`, `lex`) at `candidateLimit: 40` — which
 bypasses the server's remote expansion, since the model already did that work. The first sub-query
-gets double weight in the fusion, so `SOUL.md` tells the agent to spend its thought there and keep
-it short. `query` and `searches` are mutually exclusive; sending both is rejected.
+gets double weight in the fusion, and measured against this index it is close to decisive: the
+other three slots do not rescue a slot-1 miss. So `SOUL.md` spends its rules there — keep it to
+two or three words, no agency name unless the officer gave one, because `lex` ANDs its terms and a
+long slot 1 matches *nothing* rather than degrading. One retry is allowed when the results come
+back plausible but wrong, and it must reshape slot 1. `query` and `searches` are mutually
+exclusive; sending both is rejected. Don't pass `filter` — the corpus has no filterable metadata,
+so it silently returns nothing.
 
 On macOS, prepare the runtime once:
 
@@ -121,10 +151,21 @@ Its internal gateway is not published; the supported `HERMES_ALLOW_ROOT_GATEWAY`
 setting permits the current Hermes CLI to start it. The application checkout is
 installed at `/opt/hermes`, outside the persistent `/root/.hermes` state volume.
 
-Both backend ports bind to localhost. Only qmd and Hermes receive model credentials;
-the dataset service receives only its optional data.gov.sg key. Because it execs
-model-written pandas, it is the one service that runs non-root with `cap_drop: ALL`,
+**Only `web` publishes a port, and only on `127.0.0.1`.** qmd, the dataset service and the gateway
+are reachable only on the compose network; their host port mappings are commented out in
+`docker-compose.yml` as diagnostics. That is not incidental hardening: the app's login is a shared
+password and an unsigned cookie, so binding it to `0.0.0.0` would expose it to the network. Stage 9
+of the deployment plan is what has to happen before widening access.
+
+Only qmd and Hermes receive model credentials; the dataset service receives only its optional
+data.gov.sg key, and no secret reaches a `NEXT_PUBLIC_` variable. Because it execs model-written
+pandas, the dataset service is the one that runs non-root with `cap_drop: ALL`,
 `no-new-privileges`, and memory/pid limits.
+
+`gateway.api_server.max_concurrent_runs: 1` caps the gateway at one analysis at a time; the source
+default is 10, which here would mean ten concurrent DuckDB connections at 1.5 GiB each against a
+2 GiB container. A second simultaneous question gets a clear "the agent is busy" rather than
+queueing. The cap does not cover a CLI run sharing the same dataset service — run one or the other.
 
 One-shot queries:
 
@@ -206,15 +247,43 @@ The whole site sits behind a login (`web/middleware.ts`). Users are one JSON fil
 in `web/app/actions.ts` and the session cookie is unsigned — a prototype stance, marked as such
 in the code.
 
-`/chat` streams NDJSON from `web/app/api/chat/route.ts`, which is **a mock agent, not Hermes**.
-Its header documents the event contract the page relies on (`thinking`, `tool`, `status`, `text`,
-`error`) and how to map Hermes' `api_server` SSE onto it — including that `finish_reason: "length"`
-with `iteration_budget_exhausted` means the text above it is usable. That route handler is the only
-browser-side change, but a reliable swap also needs session isolation, stream failure handling and
-startup checks — [`docs/frontend-hermes-deployment-plan.md`](docs/frontend-hermes-deployment-plan.md)
-is the verified plan. `web/app/chat/toolLabel.ts` maps namespaced MCP tool names to the user-facing rail text;
-run its check with `node --test app/chat/toolLabel.test.ts` from `web/`. Charts are served from
-`/api/charts/<file>` out of the read-only `data/charts` mount.
+`/chat` is live against `hermes-api`, through the native Runs API. The browser never sees a Hermes
+identifier or the gateway key: it posts `{chatId, requestId, message}` and reads NDJSON back.
+
+| Module | Responsibility |
+|---|---|
+| `web/app/users.ts` | The per-user JSON store. `mutate()` is the only write path — serialized per user, reading the file *inside* the critical section, publishing by `rename`. Two tabs can no longer drop each other's turn. |
+| `web/app/hermes.ts` | The only place that talks HTTP to the gateway. Owns the bearer key, timeouts and error classification. |
+| `web/app/turns.ts` | Event translation and reconciliation. Pure, with type-only imports, so `node --test` drives it without Next. |
+| `web/app/runStore.ts` | Admission, keyed recovery, status reconciliation. |
+
+The sequence that makes a refresh safe: the user message and a frozen dispatch payload are stored
+**before** any run is created, under a server-authored `Idempotency-Key`. A lost acceptance
+response is recovered by retrying that exact key, which Hermes replays to the original run rather
+than starting a second one — so the question is never asked twice. The browser's text is
+provisional throughout; the authoritative answer is the terminal snapshot, saved server-side
+*before* it is presented.
+
+| Route | What it does |
+|---|---|
+| `POST /api/chats` | Create an owned live chat and allocate its Hermes session ID server-side |
+| `POST /api/chat` | Persist and admit one turn; 202 with app turn identity |
+| `GET /api/chats/<id>/run` | Reconcile the current turn — recovers an uncertain admission, never re-asks |
+| `GET /api/chats/<id>/events` | Observe the owned turn; Hermes SSE in, app NDJSON out |
+| `POST /api/chats/<id>/stop` | Request Stop for the owned current turn |
+| `POST /api/chats/<id>/resolve` | Acknowledge an `unknown` outcome so the session unblocks |
+
+Chats created before this existed have no Hermes session, so they are display-only: readable, with
+an explicit action to start a fresh chat. Silently continuing one would mean asking Hermes to
+answer from a transcript it never had.
+
+An outcome Hermes cannot resolve (`unknown`, after a backend restart mid-turn) **blocks the chat**
+rather than resolving itself — the alternative is re-running an analysis that may have completed.
+The browser offers Recheck and an explicit acknowledgement; see [`docs/runbook.md`](docs/runbook.md).
+
+`web/app/chat/toolLabel.ts` maps namespaced MCP tool names to the user-facing rail text. Charts are
+served from `/api/charts/<file>` out of the read-only `data/charts` mount; a missing file renders as
+an explanation rather than a loader that never finishes.
 
 ## Tests
 
@@ -222,10 +291,18 @@ The API tests run against **live** data.gov.sg on purpose — the paging bug bel
 kind of thing a fixture hides.
 
 ```bash
-docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~67; gateway test skips here, model keys belong to Hermes
+docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~71; gateway test skips here, model keys belong to Hermes
 docker compose run --rm indexer python test_corpus.py                    # 4 tests
-cd web && node --test app/chat/toolLabel.test.ts                         # tool-name labels
+cd web && npm test                                                       # 70; store, adapter, SSE, turn lifecycle
+sh services/hermes/test/test_preflight.sh                                # 14; readiness-check scenarios
+python3 services/hermes/test/test_preflight_mcp.py                        # 4; MCP tool-result checks
 ```
+
+`npm test` is `node --test 'app/**/*.test.ts'` — no runner, Node strips the types. It covers the
+paths that decide whether a question can be asked twice: concurrent writes to one user file, split
+SSE frames and split UTF-8 characters, duplicate and out-of-order event sequences, a lost
+admission response, a payload edited between retries, replay truncation, and every terminal status.
+The preflight check runs against a `curl` shim, so it needs no gateway and no socket.
 
 Skip the network with `-m "not live"`. Exercise aggregation above the DuckDB memory
 budget, including a profile assertion that disk spill occurred:
@@ -295,15 +372,31 @@ All measured against production, all load-bearing in the code:
 ## Known limits
 
 - Retrieval matches dataset names and descriptions, not row *values* — "dengue in Geylang" won't
-  find the right dataset by the town name, since towns live in the rows.
+  find the right dataset by the town name, since towns live in the rows. Column names are just as
+  unmatchable: the schema isn't indexed, so "floor area" or "remaining lease" in a query buys
+  nothing.
 - 535 of ~4,660 datasets (11%) publish no description, so they retrieve on name alone. The
-  indexer prints this count on every run.
-- The frontend's dataset search is a substring scan over the fetched list, not the qmd index. The
-  chat page and its event contract exist, but `web/app/api/chat/route.ts` is still a mock —
-  wiring it to Hermes' `api_server` is that one route handler.
+  indexer prints this count on every run. In practice the title-only share is far higher: ~2,300
+  SingStat entries carry nothing but a `Source:` line and a tablebuilder URL, and some
+  descriptions are pure caveats rather than a summary of the contents.
+- `mcp__qmd__query`'s `filter` parameter is unusable here. It filters on `qmd.metadata`
+  frontmatter, which the corpus doesn't emit (`qmd collection metadata datagov` reports none), so
+  any filter matches zero documents. `agency` and `format` are still matchable as ordinary lex
+  text. `-GEOJSON` in a lex slot is the practical way to keep the 567 map layers out of a
+  non-spatial result — a title-text heuristic, since the marker is inconsistent.
+- The frontend's dataset search is a substring scan over the fetched list, not the qmd index.
+- Recovery is bounded by Hermes' retention, not unlimited. Event replay holds at most 1,000
+  entries per run and does not survive a gateway restart; keyed admission and status are durable
+  for 24 hours after the last update. An outage longer than that leaves a turn that must be
+  reconciled by hand — see the runbook. This is bounded recovery, not exactly-once execution
+  across arbitrary crashes.
 - Web auth is prototype-grade: one shared password constant and an unsigned username cookie.
-- A cached dataset is trusted unconditionally — neither its truncation flag nor its freshness is
-  persisted or revalidated. See the two P1s in the live evaluation above.
+- A dataset cache hit proves **completeness but not freshness**. Ingestion writes to a temporary
+  directory and publishes with one `os.replace`, so a failed or truncated download leaves no file
+  to find — the historical truncated-cache P1 is closed. Nothing revalidates against the source,
+  though: `load_dataset` reports `cachedAt` so an answer can be honest about it, and deleting
+  `data/cache/parquet` forces a reload. Revalidating on `lastUpdatedAt` would cost one metadata
+  call per load and has not been done.
 - `run_pandas` execs model-written code in-process. The container is the sandbox, and what it
   actually enforces is: no model credentials (only the optional data.gov.sg key), non-root with
   `cap_drop: ALL` and `no-new-privileges`, `mem_limit: 2g`, `pids_limit: 256`, and only the cache

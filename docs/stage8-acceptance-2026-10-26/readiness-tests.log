@@ -1,0 +1,17 @@
+ok   healthy --quick
+ok   quick waits for full startup success
+ok   healthy, full startup check
+ok   a dead gateway is caught
+ok   degraded disk is named, not rounded up
+ok   session_store retrying is caught
+FAIL a memory-only ledger is refused: expected exit 1 matching /durable/, got 1
+       sh: /preflight.sh: No such file or directory
+FAIL a missing Runs capability is refused: expected exit 1 matching /run_stop/, got 1
+       sh: /preflight.sh: No such file or directory
+ok   unauthenticated capabilities fails
+ok   no unknown-resolution warns but passes
+ok   a failed preflight run is caught
+ok   an unknown preflight run is caught
+ok   an answer citing no dataset is caught
+ok   a 429 on admission is caught
+--- 12 passed, 2 failed

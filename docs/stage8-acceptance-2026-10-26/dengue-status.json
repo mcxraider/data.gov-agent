@@ -1,0 +1,11 @@
+{
+  "http": 200,
+  "body": {
+    "turn": {
+      "requestId": "8180163b-4f94-49c7-9545-404efd240ea6",
+      "admission": "admitted",
+      "status": "completed"
+    },
+    "content": "stage8-a, these datasets cover dengue cases in Singapore. I\u2019ve only checked their catalogue descriptions\u2014no downloads or analysis.\n\nFor national case counts: Weekly Number of Dengue and Dengue Haemorrhagic Fever Cases (MOH) records weekly lab-confirmed cases from 2014 to 2018.\n\nFor geographical coverage: Dengue Clusters (NEA) provides active-cluster boundaries, case counts and localities. NEA also publishes regional Dengue (Cases) GeoJSON datasets for Central, North East, North West, South East and South West; their catalogue descriptions do not specify historical coverage.\n\nFor a related annual measure: Dengue Outbreak Statistics (NEA) reports yearly dengue incidence rates, rather than raw case counts.\n\nSources\n\nWeekly Number of Dengue and Dengue Haemorrhagic Fever Cases \u2014 d_ac1eecf0886ff0bceefbc51556247015\nhttps://data.gov.sg/datasets/d_ac1eecf0886ff0bceefbc51556247015/view\n\nDengue Clusters (GEOJSON) \u2014 d_dbfabf16158d1b0e1c420627c0819168\nhttps://data.gov.sg/datasets/d_dbfabf16158d1b0e1c420627c0819168/view\n\nDengue (Cases) - Central (GEOJSON) \u2014 d_5f90123ce50e3d323bfd0ff3c9a84601\nhttps://data.gov.sg/datasets/d_5f90123ce50e3d323bfd0ff3c9a84601/view\n\nDengue (Cases) - North East (GEOJSON) \u2014 d_e95e09fb3e54a3249e4bdf32e463effa\nhttps://data.gov.sg/datasets/d_e95e09fb3e54a3249e4bdf32e463effa/view\n\nDengue (Cases) - North West \u2014 d_ce8cf1e3f4f5ff1a68393a7cb101eb9c\nhttps://data.gov.sg/datasets/d_ce8cf1e3f4f5ff1a68393a7cb101eb9c/view\n\nDengue (Cases) - South East (GEOJSON) \u2014 d_2c13093a9d36377478755716f861ef14\nhttps://data.gov.sg/datasets/d_2c13093a9d36377478755716f861ef14/view\n\nDengue (Cases) - South West (GEOJSON) \u2014 d_e34261c5ccace716132b55a5b02ebb1f\nhttps://data.gov.sg/datasets/d_e34261c5ccace716132b55a5b02ebb1f/view\n\nDengue Outbreak Statistics \u2014 d_8763ae810003718ad638e719ec9118df\nhttps://data.gov.sg/datasets/d_8763ae810003718ad638e719ec9118df/view"
+  }
+}

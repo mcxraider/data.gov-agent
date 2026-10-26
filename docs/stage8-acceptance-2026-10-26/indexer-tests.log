@@ -1,0 +1,7 @@
+ Container wog-datagov-agent-indexer-run-e800ee591e26 Creating 
+ Container wog-datagov-agent-indexer-run-e800ee591e26 Created 
+ok test_empty_description_falls_back_to_name_only
+ok test_missing_description_key
+ok test_renders_name_and_description
+ok test_slug_handles_ampersand_and_empty
+all passed

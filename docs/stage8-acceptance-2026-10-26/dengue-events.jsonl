@@ -1,0 +1,134 @@
+{"event": "tool.started", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030252.4064581, "tool": "mcp__qmd__query", "preview": "", "tool_call_id": "call_gsMdZJUWS5xzv7G6Gojkb0sv", "seq": 0}
+{"event": "tool.completed", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030257.6269372, "tool": "mcp__qmd__query", "duration": 0, "error": false, "tool_call_id": "call_gsMdZJUWS5xzv7G6Gojkb0sv", "preview": "", "seq": 1}
+{"event": "tool.started", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030262.6830862, "tool": "mcp__qmd__get", "preview": "", "tool_call_id": "call_M5n3aCZJAWHGT57LpRibMHE3", "seq": 2}
+{"event": "tool.completed", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030262.768495, "tool": "mcp__qmd__get", "duration": 0, "error": false, "tool_call_id": "call_M5n3aCZJAWHGT57LpRibMHE3", "preview": "", "seq": 3}
+{"event": "tool.started", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030262.779114, "tool": "mcp__qmd__get", "preview": "", "tool_call_id": "call_PcRlCWDFuXoDUTlDhXOI7PSf", "seq": 4}
+{"event": "tool.completed", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030262.8400176, "tool": "mcp__qmd__get", "duration": 0, "error": false, "tool_call_id": "call_PcRlCWDFuXoDUTlDhXOI7PSf", "preview": "", "seq": 5}
+{"event": "tool.started", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030262.8504457, "tool": "mcp__qmd__get", "preview": "", "tool_call_id": "call_vVsBb4nVjg5KKAa6Twy5JJmP", "seq": 6}
+{"event": "tool.completed", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030262.9548132, "tool": "mcp__qmd__get", "duration": 0, "error": false, "tool_call_id": "call_vVsBb4nVjg5KKAa6Twy5JJmP", "preview": "", "seq": 7}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3933442, "delta": "\n\nstage", "seq": 8}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3940787, "delta": "8", "seq": 9}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3943655, "delta": "-a", "seq": 10}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3946335, "delta": ",", "seq": 11}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3959942, "delta": " these", "seq": 12}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3963742, "delta": " datasets", "seq": 13}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3968008, "delta": " cover", "seq": 14}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3971364, "delta": " dengue", "seq": 15}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3973734, "delta": " cases", "seq": 16}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.397607, "delta": " in", "seq": 17}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.39789, "delta": " Singapore", "seq": 18}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.3983326, "delta": ".", "seq": 19}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.444814, "delta": " I", "seq": 20}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.4456894, "delta": "\u2019ve", "seq": 21}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.5689733, "delta": " only", "seq": 22}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.5798962, "delta": " checked", "seq": 23}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.6603768, "delta": " their catalogue", "seq": 24}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.7591937, "delta": " descriptions\u2014", "seq": 25}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.7641194, "delta": "no downloads", "seq": 26}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.866224, "delta": " or", "seq": 27}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.8950381, "delta": " analysis", "seq": 28}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.9005609, "delta": ".\n\nFor", "seq": 29}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.9734812, "delta": " national case", "seq": 30}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030266.9809623, "delta": " counts:", "seq": 31}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.0868607, "delta": " Weekly", "seq": 32}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.0963292, "delta": " Number of", "seq": 33}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.0983667, "delta": " Dengue and", "seq": 34}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.1850953, "delta": " Dengue Ha", "seq": 35}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.2917404, "delta": "emorrh", "seq": 36}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.2923768, "delta": "agic Fever Cases", "seq": 37}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.3991513, "delta": " (MO", "seq": 38}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.5032034, "delta": "H", "seq": 39}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.504491, "delta": ") records weekly lab", "seq": 40}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.607619, "delta": "-confirmed cases from", "seq": 41}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.608276, "delta": " 2014 to", "seq": 42}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.7132115, "delta": " ", "seq": 43}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.7138996, "delta": "2018.\n\nFor", "seq": 44}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.8193731, "delta": " geographical coverage:", "seq": 45}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.8226538, "delta": " Dengue", "seq": 46}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.823477, "delta": " Clusters (NEA", "seq": 47}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030267.9781775, "delta": ") provides active-cluster boundaries", "seq": 48}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.1417446, "delta": ", case counts", "seq": 49}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.1424935, "delta": " and localities. NEA", "seq": 50}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.2409534, "delta": " also publishes regional Dengue (Cases", "seq": 51}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.242348, "delta": ")", "seq": 52}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.3462927, "delta": " GeoJSON datasets for Central, North", "seq": 53}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.4502933, "delta": " East", "seq": 54}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.4521182, "delta": ", North West, South East", "seq": 55}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.5530672, "delta": " and South West", "seq": 56}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.660452, "delta": "; their", "seq": 57}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.7645962, "delta": " catalogue descriptions", "seq": 58}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.7685635, "delta": " do", "seq": 59}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.8671973, "delta": " not specify historical coverage.\n\nFor a", "seq": 60}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030268.9787724, "delta": " related", "seq": 61}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.0798216, "delta": " annual measure", "seq": 62}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.3963795, "delta": ": Dengue Outbreak", "seq": 63}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.3972356, "delta": " Statistics (NEA", "seq": 64}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.4001029, "delta": ") reports yearly dengue incidence rates,", "seq": 65}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.402981, "delta": " rather than raw case", "seq": 66}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.4034557, "delta": " counts.\n\nSources\n\n", "seq": 67}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.4056737, "delta": "Weekly Number of Dengue and Dengue", "seq": 68}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.5989497, "delta": " Haemorr", "seq": 69}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.6011028, "delta": "hagic Fever Cases \u2014 d_ac1", "seq": 70}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.709236, "delta": "eecf0886", "seq": 71}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.7097266, "delta": "ff0", "seq": 72}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.811768, "delta": "bceefbc515562", "seq": 73}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.9164546, "delta": "47015\nhttps://data.gov.sg", "seq": 74}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030269.922076, "delta": "/d", "seq": 75}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.018491, "delta": "atasets/d_ac1eecf0886ff0bceef", "seq": 76}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.1320713, "delta": "bc", "seq": 77}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.3336973, "delta": "51556247015/view\n\nDeng", "seq": 78}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.3351762, "delta": "ue Clusters (GEOJSON", "seq": 79}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.4413383, "delta": ") \u2014 d_dbfabf16158d", "seq": 80}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.4421258, "delta": "1b0e1c", "seq": 81}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.654482, "delta": "420627", "seq": 82}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.6554236, "delta": "c0819168\nhttps://data", "seq": 83}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.7751527, "delta": ".gov.sg/datasets/d_dbfabf", "seq": 84}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.8578227, "delta": "16158d1b0e1", "seq": 85}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030270.9607542, "delta": "c420627c0819168/view", "seq": 86}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030271.0804136, "delta": "\n\nDengue (Cases) -", "seq": 87}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030271.2987797, "delta": " Central (GEOJSON) \u2014 d", "seq": 88}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030271.302218, "delta": "_5f90123ce50e", "seq": 89}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030271.4930716, "delta": "3d323bfd0ff3c", "seq": 90}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030271.4949183, "delta": "9a84601\nhttps://data", "seq": 91}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.2840524, "delta": ".gov.sg/datasets/d_5f", "seq": 92}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.2848814, "delta": "90123ce50e3d323", "seq": 93}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.2857623, "delta": "bfd0ff3c9a846", "seq": 94}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.2865841, "delta": "01/view\n\nDengue (Cases", "seq": 95}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.287399, "delta": ") - North East (GEOJSON", "seq": 96}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.288434, "delta": ") \u2014 d_e95e09fb", "seq": 97}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.2900496, "delta": "3e54a3249e4", "seq": 98}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.3388464, "delta": "bdf32e463effa\n", "seq": 99}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.4303174, "delta": "https://data.gov.sg/datasets/d", "seq": 100}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.6513405, "delta": "_e95e09fb3e54", "seq": 101}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.6527722, "delta": "a3249e4bdf32", "seq": 102}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.7497416, "delta": "e463effa/view\n\nDeng", "seq": 103}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.9714031, "delta": "ue (Cases) - North West \u2014", "seq": 104}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030272.9722931, "delta": " d_ce8cf1e3f", "seq": 105}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030273.0716026, "delta": "4f5ff1a68393", "seq": 106}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030273.2085824, "delta": "a7cb101eb9c\n", "seq": 107}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030273.2904978, "delta": "https://data.gov.sg/datasets/d", "seq": 108}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030273.3679967, "delta": "_ce8cf1e3f4", "seq": 109}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030273.468229, "delta": "f5ff1a68393a", "seq": 110}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030273.6916695, "delta": "7cb101eb9c/view\n\n", "seq": 111}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030273.692271, "delta": "Dengue (Cases) - South", "seq": 112}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.0645366, "delta": " East (GEOJSON) \u2014 d", "seq": 113}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.0655916, "delta": "_2c13093a9d363774", "seq": 114}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.0684605, "delta": "78755716f861ef", "seq": 115}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.1000657, "delta": "14\nhttps://data.gov.sg/d", "seq": 116}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.300768, "delta": "atasets/d_2c13093a", "seq": 117}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.4134235, "delta": "9d36377478755716f861ef14/view\n\nDengue", "seq": 118}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.5183485, "delta": " (Cases) - South West (G", "seq": 119}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.610259, "delta": "EOJSON) \u2014 d_e34261", "seq": 120}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.8330667, "delta": "c5ccace716132b55", "seq": 121}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.8378181, "delta": "a5b02ebb1f\n", "seq": 122}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030274.9412715, "delta": "https://data.gov.sg/datasets/d", "seq": 123}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.7753973, "delta": "_e34261c5ccace716", "seq": 124}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.9260054, "delta": "132b55a5b02ebb", "seq": 125}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.9296632, "delta": "1f/view\n\nDengue Out", "seq": 126}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.9372125, "delta": "break Statistics \u2014 d_8763ae", "seq": 127}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.9378014, "delta": "810003718ad638e719ec", "seq": 128}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.938073, "delta": "9118df\nhttps://data.gov", "seq": 129}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.9382963, "delta": ".sg/datasets/d_8763ae", "seq": 130}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.9387548, "delta": "810003718ad638e719ec", "seq": 131}
+{"event": "message.delta", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030275.9397056, "delta": "9118df/view", "seq": 132}
+{"event": "run.completed", "run_id": "run_e872b5fac44b4550836bfc1bc4182697", "timestamp": 1793030276.4197156, "output": "stage8-a, these datasets cover dengue cases in Singapore. I\u2019ve only checked their catalogue descriptions\u2014no downloads or analysis.\n\nFor national case counts: Weekly Number of Dengue and Dengue Haemorrhagic Fever Cases (MOH) records weekly lab-confirmed cases from 2014 to 2018.\n\nFor geographical coverage: Dengue Clusters (NEA) provides active-cluster boundaries, case counts and localities. NEA also publishes regional Dengue (Cases) GeoJSON datasets for Central, North East, North West, South East and South West; their catalogue descriptions do not specify historical coverage.\n\nFor a related annual measure: Dengue Outbreak Statistics (NEA) reports yearly dengue incidence rates, rather than raw case counts.\n\nSources\n\nWeekly Number of Dengue and Dengue Haemorrhagic Fever Cases \u2014 d_ac1eecf0886ff0bceefbc51556247015\nhttps://data.gov.sg/datasets/d_ac1eecf0886ff0bceefbc51556247015/view\n\nDengue Clusters (GEOJSON) \u2014 d_dbfabf16158d1b0e1c420627c0819168\nhttps://data.gov.sg/datasets/d_dbfabf16158d1b0e1c420627c0819168/view\n\nDengue (Cases) - Central (GEOJSON) \u2014 d_5f90123ce50e3d323bfd0ff3c9a84601\nhttps://data.gov.sg/datasets/d_5f90123ce50e3d323bfd0ff3c9a84601/view\n\nDengue (Cases) - North East (GEOJSON) \u2014 d_e95e09fb3e54a3249e4bdf32e463effa\nhttps://data.gov.sg/datasets/d_e95e09fb3e54a3249e4bdf32e463effa/view\n\nDengue (Cases) - North West \u2014 d_ce8cf1e3f4f5ff1a68393a7cb101eb9c\nhttps://data.gov.sg/datasets/d_ce8cf1e3f4f5ff1a68393a7cb101eb9c/view\n\nDengue (Cases) - South East (GEOJSON) \u2014 d_2c13093a9d36377478755716f861ef14\nhttps://data.gov.sg/datasets/d_2c13093a9d36377478755716f861ef14/view\n\nDengue (Cases) - South West (GEOJSON) \u2014 d_e34261c5ccace716132b55a5b02ebb1f\nhttps://data.gov.sg/datasets/d_e34261c5ccace716132b55a5b02ebb1f/view\n\nDengue Outbreak Statistics \u2014 d_8763ae810003718ad638e719ec9118df\nhttps://data.gov.sg/datasets/d_8763ae810003718ad638e719ec9118df/view", "usage": {"input_tokens": 28647, "output_tokens": 877, "total_tokens": 29524}, "runtime": {"provider": "", "model": "", "route_source": "global"}, "completed": true, "partial": false, "interrupted": false, "seq": 133}

@@ -1,0 +1,106 @@
+
+> test
+> node --test 'app/**/*.test.ts'
+
+(node:12595) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/app/chat/toolLabel.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ strips Hermes' mcp__<server>__ prefix before the label lookup (6.221584ms)
+✔ passes through un-namespaced and unknown tools (0.168ms)
+(node:12596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/app/hermes.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a whole run: keepalives, tools, deltas, then the authoritative answer (318.775375ms)
+✔ the payload's seq wins over the SSE id, and both are forwarded (36.342083ms)
+✔ a reconnect sends Last-Event-ID so retained events are not replayed from zero (7.380208ms)
+✔ no Last-Event-ID on a first attach (20.962ms)
+✔ a malformed frame is skipped, not fatal (22.004292ms)
+✔ a replay gap stops the deltas being trusted and the snapshot settles it (4.097083ms)
+✔ EOF without a terminal event yields no final — the caller must poll (10.03125ms)
+✔ an interrupted run is saved with its outcome, not as a success (0.494792ms)
+✔ a non-200 events response is an error, not an empty stream (18.422208ms)
+✔ view keeps only fields actually present (1.009666ms)
+(node:12598) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/app/runStore.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ status-only approval requests are explained and explicitly stopped (209.717792ms)
+✔ a failed status-only Stop preserves intent and retries on the next read (31.415416ms)
+✔ an expired uncertain key is never dispatched by refresh or a repeated submit (19.735334ms)
+✔ status-only clarification requests also stop without discarding output (24.598334ms)
+✔ a turn is stored before any run is created (15.859834ms)
+✔ re-submitting the same requestId converges on one run (16.242083ms)
+✔ the same requestId with different text is a client bug, not a retry (15.41075ms)
+✔ a second question while one is unresolved is refused (21.413708ms)
+✔ a lost admission response stays uncertain, and recovery retries the exact same key (24.938084ms)
+✔ the frozen payload survives a profile edit between attempts (33.185208ms)
+✔ capacity rejection surfaces as 429 and unblocks the chat (32.744125ms)
+✔ a definitive 400 marks the turn failed with a visible reason (20.619958ms)
+✔ refresh polls status and saves the answer once (79.601208ms)
+✔ an expired status lookup leaves a settled answer alone (36.119541ms)
+✔ a legacy display-only chat cannot be continued (13.363542ms)
+✔ a chat the user does not own is a 404, not an execution (14.476125ms)
+✔ the dispatch payload carries only input, session and instructions (23.353542ms)
+✔ a run that completed while web was down reconciles on the next read (26.918083ms)
+✔ an abrupt gateway restart is preserved as interrupted, with its partial text (75.627541ms)
+✔ an unknown outcome blocks the chat and stores the exact resolution identity (40.476958ms)
+✔ a run that un-knows itself drops the stale resolution identity (38.956875ms)
+✔ repeated refreshes of an unresolved turn never re-dispatch it (27.837083ms)
+✔ an admission lost past the ledger window fails loudly instead of re-asking (16.259125ms)
+✔ the stop route's intent survives a gateway that cannot be reached (49.699833ms)
+(node:12599) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/app/sse.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ parses id + data frames and skips comment lines (23.3405ms)
+✔ a frame split across chunks is reassembled (2.792416ms)
+✔ a UTF-8 character split across chunks survives (1.301375ms)
+✔ CRLF framing and multiple data lines (0.232208ms)
+✔ one optional space after the colon is framing, further spaces are data (0.192959ms)
+✔ a data-less frame yields nothing, and EOF without a blank line still flushes (0.165875ms)
+✔ rejects an unterminated frame over 1 MiB instead of buffering forever (2.824667ms)
+(node:12600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/app/turns.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a completed run renders its answer with no banner (2.81875ms)
+✔ working turns never persist a false failure banner that hides stream text (0.420167ms)
+✔ a failed partial run keeps its usable text and adds the failure (0.291375ms)
+✔ unknown and interrupted are visible even with no output (0.157125ms)
+✔ applyView upserts exactly one assistant message, however many times it runs (3.731584ms)
+✔ applyView never downgrades details a later projection omits (0.265833ms)
+✔ message.interim is dropped when it was already streamed (0.234333ms)
+✔ tool events carry the call id when Hermes supplies one (0.49075ms)
+✔ a replay gap becomes a recovering event, not more deltas (0.312084ms)
+✔ the terminal event saves before the snapshot is presented (0.710375ms)
+✔ a failed terminal event keeps its partial output (0.222ms)
+✔ a save failure reports a save error instead of a final answer (1.062084ms)
+✔ duplicate and out-of-order seqs are dropped, so a reconnect cannot double a delta (0.8025ms)
+✔ an approval request is explained and the run is stopped, never silently awaited (0.286375ms)
+✔ two parallel same-name tools both reach the stream, keyed by call id (0.428792ms)
+✔ unknown events are ignored rather than crashing the translation (0.248833ms)
+✔ finalEvent reports the status and the rendered body together (0.21375ms)
+✔ an unknown status keeps the turn unresolved and explains itself (0.330083ms)
+✔ applyView stores the resolution identity only while unknown (0.674417ms)
+✔ an unknown run with no resolution identity is still blocked, not silently resolved (0.196334ms)
+(node:12601) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/app/users.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/Jerry_YANG_from.TP/govtech/govtech-TAP-submission/web/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ an existing v1 user file still loads, and its chats are preserved (64.032125ms)
+✔ interleaved profile and chat updates both survive (84.252ms)
+✔ fifty concurrent appends lose none of them (226.754125ms)
+✔ a failed mutation does not stall the chain or write a partial file (8.734917ms)
+✔ the write is atomic: no temp file is left behind (8.649125ms)
+✔ a username outside the allowlist cannot address a file (0.45575ms)
+✔ activeTurn blocks only while an outcome is still owed (0.641416ms)
+ℹ tests 70
+ℹ suites 0
+ℹ pass 70
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2718.847375
