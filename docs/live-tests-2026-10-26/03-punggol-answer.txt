@@ -1,0 +1,53 @@
+ Container wog-datagov-agent-hermes-run-96b59a5db83d Creating 
+ Container wog-datagov-agent-hermes-run-96b59a5db83d Created 
+The annual median resale price of 4-room flats in Punggol rose from S$443,944 in 2017 to S$640,000 in 2024 — an increase of S$196,056, or 44.2%.
+
+Year    Median price (S$)    Transactions
+2017             443,944             776
+2018             448,000             858
+2019             460,000             648
+2020             468,888             955
+2021             495,944           1,432
+2022             550,000           1,048
+2023             595,000           1,058
+2024             640,000           1,005
+
+The median increased every year, with more pronounced gains from 2021 onwards.
+
+Source and interpretation
+
+Used HDB’s “Resale flat prices based on registration date from Jan-2017 onwards”, dataset d_8b84c4ee58e3cfc0ece0d773c8ca6abc. It contains transaction-level prices, town and flat type, and covers the entire requested period. The download was complete, not capped; all years had transactions in all 12 months.
+
+These are medians across each year’s transactions, not averages of monthly medians. Prices are nominal and not adjusted for changes in the mix of flats sold, so the increase is not a same-flat appreciation estimate.
+
+Pandas code used (df is the loaded dataset):
+
+    import pandas as pd
+    print('Price dtype:', df['resale_price'].dtype)
+
+    x = df.loc[
+        (df['town'] == 'PUNGGOL')
+        & (df['flat_type'] == '4 ROOM')
+        & df['month'].between('2017-01', '2024-12')
+    ].copy()
+    x['resale_price'] = pd.to_numeric(x['resale_price'], errors='raise')
+    x['year'] = x['month'].str[:4].astype(int)
+    assert x['resale_price'].notna().all()
+
+    annual = x.groupby('year').agg(
+        median_price=('resale_price', 'median'),
+        transactions=('resale_price', 'size'),
+        months=('month', 'nunique')
+    )
+    assert annual.index.tolist() == list(range(2017, 2025))
+    assert annual['months'].eq(12).all()
+    print(annual.to_string())
+
+    start = annual.loc[2017, 'median_price']
+    end = annual.loc[2024, 'median_price']
+    print({
+        'increase_sgd': end - start,
+        'increase_pct': (end / start - 1) * 100
+    })
+
+Trend chart saved as 69b37d14b094.png in ./data/charts/ on the host. Reported absolute path: /data/charts/69b37d14b094.png.

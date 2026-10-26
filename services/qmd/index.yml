@@ -1,0 +1,14 @@
+global_context: "Name and description of every dataset published on data.gov.sg, for Whole-of-Government analysts. One document per dataset."
+
+collections:
+  datagov:
+    path: /data/corpus
+    pattern: "**/*.md"
+    includeByDefault: true
+
+models:
+  provider:
+    base_url: https://api.ai.tech.gov.sg/platform/models
+    generate: gpt-6-luna
+    embed: text-embedding-3-small
+    embed_dimensions: 1536

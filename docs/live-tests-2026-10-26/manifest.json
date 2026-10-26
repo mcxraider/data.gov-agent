@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-26",
+  "timezone": "Asia/Singapore",
+  "execution": "sequential independent Hermes one-shot sessions; exact user prompts; existing persistent data cache retained; no implementation repairs during evaluation",
+  "prompts": [
+    "Did Category A COE prices rise after the May 2022 rule change?",
+    "What was average daily MRT ridership in 2024?",
+    "How has the median 4-room resale price in Punggol changed from 2017 to 2024?"
+  ],
+  "files_sha256": {
+    "services/hermes/SOUL.md": "ccf41be96489aec29e09c311dbd3aaa3e1c32e4d0937d351b3b5b36daeebeec5",
+    "services/hermes/config.yaml": "06ca4352b44f1ab04f3c7b03caa9df652ae39ad9a27750b635ef71f5cf35201d",
+    "services/datagov-mcp/server.py": "dd39583a87d955aa380c37da85065dae3ca01384cd9480b58ad60fc860c91a30",
+    "services/datagov-mcp/datagov.py": "a71576b6d7d2191799735c6024a77e6177b6c2c23e7b41b2554bdfe8f9c728d2",
+    "services/qmd/index.yml": "3887000354f17bd198500f420763763aa052d5b41c93d0021abc1403129fcd0c"
+  },
+  "exit_codes": {
+    "01-coe": 0,
+    "02-mrt": 0,
+    "03-punggol": 0
+  },
+  "image_ids": {
+    "hermes": "sha256:0643585e5f93a58c7876ffa1299c52c6cff83c35e300e0c20e8ca5072fccfdc2",
+    "qmd": "sha256:57b619953eb946c78f893ede72fabe1e131d9030c99b3f1a12c895e3c9045b27",
+    "datagov-mcp": "sha256:ffc7fb588739734a077e7c521b9a848ec29bfd8a742d697b613f2666840ef086"
+  },
+  "artifacts_secret_scan": "No configured model or data API key values found."
+}

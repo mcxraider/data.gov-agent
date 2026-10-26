@@ -1,0 +1,2 @@
+{'first_load': {'datasetId': 'synthetic-cap-probe', 'rows': 1, 'columns': ['value'], 'dtypes': {'value': 'int64'}, 'truncated': True, 'note': 'hit the 500000 row cap'}, 'cached_load': {'datasetId': 'synthetic-cap-probe', 'rows': 1, 'columns': ['value'], 'dtypes': {'value': 'int64'}, 'truncated': False, 'note': 'complete'}, 'fetch_calls': 1}
+Reproduced with isolated temporary cache; real dataset cache untouched.

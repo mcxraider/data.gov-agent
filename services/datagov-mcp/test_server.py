@@ -1,0 +1,352 @@
+"""Tests for the datagov MCP server.
+
+The live tests are the point: the broken links.next cursor is exactly the class
+of bug a fixture hides. Skip them offline with -m "not live".
+"""
+
+import os
+
+import httpx
+import pandas as pd
+import pytest
+
+import datagov
+from server import _run, get_dataset_schema, load_dataset
+
+HDB = "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"  # resale flat prices, ~200k rows
+
+live = pytest.mark.live
+
+
+# --- offline: the exec harness ---------------------------------------------
+
+
+def test_run_binds_df_and_captures_stdout(tmp_path, monkeypatch):
+    monkeypatch.setattr("server._frame", lambda d: pd.DataFrame({"a": [1, 2, 3]}))
+    out, result, err = _run("print(df.a.sum())\nresult = df.a.mean()", ["d_x"])
+    assert err is None
+    assert out.strip() == "6"
+    assert result == "2.0", "numpy scalars must render clean, not as np.float64(2.0)"
+
+
+def test_run_returns_traceback_as_data(monkeypatch):
+    monkeypatch.setattr("server._frame", lambda d: pd.DataFrame({"a": [1]}))
+    out, result, err = _run("df.nonexistent_method()", ["d_x"])
+    assert result is None
+    assert err and "AttributeError" in err  # model self-corrects from this
+
+
+def test_run_binds_dfs_for_multiple(monkeypatch):
+    monkeypatch.setattr("server._frame", lambda d: pd.DataFrame({"a": [1]}))
+    out, _, err = _run("print(sorted(dfs))", ["d_a", "d_b"])
+    assert err is None and "d_a" in out and "d_b" in out
+
+
+# --- live: API contract ----------------------------------------------------
+
+
+@live
+def test_live_offset_paging_is_not_broken():
+    """Regression: the API's links.next ignores idCursor and re-serves page 1,
+    so we page by offset. If offsets ever overlap, every analysis is wrong."""
+    a = datagov.get_rows(HDB, limit=5, offset=0)
+    b = datagov.get_rows(HDB, limit=5, offset=5)
+    assert len(a) == len(b) == 5
+    assert {r["vault_id"] for r in a}.isdisjoint({r["vault_id"] for r in b})
+
+
+@live
+def test_live_next_cursor_is_still_broken():
+    """Documents why we ignore links.next. If this starts failing, the API got
+    fixed and fetch_rows could follow the cursor instead."""
+    d = datagov.get("/datasets/%s/list-rows" % HDB, limit=5)["data"]
+    assert d["links"]["next"] == "idCursor%5Bvalue%5D=5&limit=5"
+    again = datagov.get("/datasets/%s/list-rows" % HDB, limit=5, **{"idCursor[value]": 5})
+    assert [r["vault_id"] for r in again["data"]["rows"]] == [r["vault_id"] for r in d["rows"]]
+
+
+@live
+def test_live_fetch_rows_pages_past_one_page():
+    """Guards the cap removal. Uniqueness is the real check: if offsets ever
+    start overlapping, every aggregate silently double-counts."""
+    rows = datagov.fetch_rows(HDB)
+    assert len(rows) > datagov.PAGE
+    assert len({r["vault_id"] for r in rows}) == len(rows)
+
+
+@live
+def test_live_page_size_ceiling():
+    assert len(datagov.get_rows(HDB, limit=datagov.PAGE, offset=0)) == datagov.PAGE
+    with pytest.raises(httpx.HTTPStatusError) as e:
+        datagov.get_rows(HDB, limit=20_000, offset=0)
+    assert e.value.response.status_code == 413
+
+
+@live
+def test_live_list_endpoint_carries_name_and_description():
+    """If this breaks, the indexer needs a per-dataset metadata call again."""
+    ds = datagov.list_datasets(page=1)["data"]["datasets"]
+    assert ds and all("name" in d and "description" in d for d in ds)
+
+
+@live
+def test_live_default_python_user_agent_is_blocked():
+    """The API 403s urllib's default UA specifically (not empty UAs), which is
+    why datagov.HEADERS sets one. Using stdlib urllib here would break."""
+    blocked = httpx.get(
+        f"{datagov.BASE}/datasets", params={"page": 1}, headers={"User-Agent": "Python-urllib/3.14"}
+    )
+    assert blocked.status_code == 403
+    ours = httpx.get(f"{datagov.BASE}/datasets", params={"page": 1}, headers=datagov.HEADERS)
+    assert ours.status_code == 200
+
+
+@live
+def test_live_schema_tool_resolves_column_types():
+    s = get_dataset_schema(HDB)
+    names = [c["name"] for c in s["columns"]]
+    assert names[:3] == ["month", "town", "flat_type"]  # `order` is respected
+    assert all(c["type"] for c in s["columns"])
+    assert len(s["sampleRows"]) == 5
+
+
+@live
+def test_live_schema_tool_exposes_coverage():
+    """Without these the agent cannot reject a dataset on date range, and its
+    "say when data is out of coverage" rule becomes unfollowable."""
+    s = get_dataset_schema(HDB)
+    assert s["coverageStart"].startswith("2017")  # this dataset is the 2017+ era split
+    assert s["coverageEnd"] and s["lastUpdatedAt"]
+    assert isinstance(s["datasetSize"], int)
+
+
+@live
+def test_live_load_coerces_numerics(tmp_path, monkeypatch):
+    monkeypatch.setattr("server.CACHE", str(tmp_path))
+    info = load_dataset(HDB)
+    # No row cap: a capped subset would make every aggregate over this wrong.
+    assert info["rows"] > 200_000
+    assert "truncated" not in info and "note" not in info
+    assert "vault_id" not in info["columns"]
+    assert info["dtypes"]["resale_price"] == "string"
+    # town stays textual — pandas 2 calls this "object", pandas 3 "str".
+    assert info["dtypes"]["town"] == "string"
+
+
+@live
+def test_live_gateway_has_configured_model():
+    url, key, model = (os.environ.get(k) for k in ("CUSTOM_URL", "CUSTOM_KEY", "CUSTOM_MODEL"))
+    if not (url and key and model):
+        pytest.skip("gateway env not set")
+    r = httpx.get(f"{url}/models", headers={"Authorization": f"Bearer {key}"}, timeout=30)
+    r.raise_for_status()
+    assert model in {m["id"] for m in r.json()["data"]}
+
+# --- disk-backed ingestion and analysis -----------------------------------
+
+BLOCKS = "d_17f5382f26140b1fdae0ba2ef6239d2f"
+
+
+@pytest.fixture
+def disk_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr("server.CACHE", str(tmp_path))
+    return tmp_path
+
+
+def test_bulk_cache_preserves_values_and_reuses(disk_cache, monkeypatch):
+    def download(did, path):
+        with open(path, "w") as f:
+            f.write('id,label,value\n001,"hello, world",2\n002,other,\n')
+        return True
+    monkeypatch.setattr(datagov, "download_csv", download)
+    first = load_dataset(HDB)
+    assert first["status"] == "ok" and first["rows"] == 2
+    assert first["source"] == "bulk" and not first["cached"]
+    monkeypatch.setattr(datagov, "download_csv", lambda *a: pytest.fail("cache missed"))
+    assert load_dataset(HDB)["cached"]
+    from server import run_sql
+    result = run_sql('SELECT * FROM dataset_0 ORDER BY id', [HDB])
+    assert result["rows"] == [["001", "hello, world", "2"], ["002", "other", None]]
+
+
+def test_adaptive_pages_retry_same_offset(monkeypatch):
+    calls = []
+    monkeypatch.setattr(datagov, "PAGE", 4)
+    def rows(did, limit, offset):
+        calls.append((limit, offset))
+        if limit > 2:
+            raise httpx.HTTPStatusError("large", request=httpx.Request("GET", "https://example.org"),
+                                       response=httpx.Response(413))
+        return [{"id": str(i)} for i in range(offset, min(offset + limit, 5))]
+    monkeypatch.setattr(datagov, "get_rows", rows)
+    assert len(datagov.fetch_rows(HDB)) == 5
+    assert calls == [(4, 0), (2, 0), (2, 2), (2, 4)]
+
+
+def test_paginated_cache_types_and_failure_cleanup(disk_cache, monkeypatch):
+    monkeypatch.setattr(datagov, "download_csv", lambda *a: False)
+    monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[{"id": "001", "v": None}], [{"id": "002", "v": "2"}]]))
+    assert load_dataset(HDB)["source"] == "pagination"
+    from server import run_sql
+    assert run_sql('SELECT id, v FROM dataset_0 ORDER BY id', [HDB])["rows"] == [["001", None], ["002", "2"]]
+    def broken(did):
+        yield [{"id": "001"}]
+        raise OSError("secret URL")
+    monkeypatch.setattr(datagov, "iter_rows", broken)
+    failure = load_dataset(BLOCKS)
+    assert failure["status"] == "error" and "secret" not in str(failure)
+    assert not (disk_cache / "v2" / (BLOCKS + ".parquet")).exists()
+    assert not list((disk_cache / "v2").glob("ingest-*"))
+
+
+def test_empty_cache_retains_schema(disk_cache, monkeypatch):
+    monkeypatch.setattr(datagov, "download_csv", lambda *a: False)
+    monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[]]))
+    monkeypatch.setattr(datagov, "dataset_metadata", lambda d: {"columnMetadata": {"metaMapping": {"x": {"name": "id"}}}})
+    info = load_dataset(HDB)
+    assert info["rows"] == 0 and info["columns"] == ["id"]
+
+
+def test_sql_limits_security_and_pandas(disk_cache, monkeypatch):
+    monkeypatch.setattr(datagov, "download_csv", lambda *a: False)
+    monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[{"id": str(i)} for i in range(10001)]]))
+    from server import run_sql, run_pandas
+    result = run_sql("SELECT * FROM dataset_0", [HDB])
+    assert len(result["rows"]) == 100 and result["truncated"]
+    assert run_sql("SELECT count(*) FROM dataset_0", [HDB])["rows"] == [[10001]]
+    for sql in ["DROP VIEW dataset_0", "SELECT 1; SELECT 2", "COPY dataset_0 TO '/tmp/leak'", "SELECT * FROM read_csv('/etc/passwd')", "SELECT * FROM read_csv('https://example.org/data.csv')", "INSTALL httpfs", "SET enable_external_access=true"]:
+        assert run_sql(sql, [HDB])["status"] == "error", sql
+    assert run_sql("SELECT 1", ["../../etc/passwd"])["status"] == "error"
+    assert run_pandas("result = len(df)", [HDB], sql="SELECT * FROM dataset_0")["status"] == "error"
+    info = run_pandas("result = int(df.n.iloc[0])", [HDB], sql="SELECT count(*) AS n FROM dataset_0")
+    assert info["result"] == "10001"
+
+
+def test_direct_poll_fallback_and_no_key_to_signed_url(tmp_path, monkeypatch):
+    calls = []
+    def request(url, **kwargs):
+        calls.append((url, kwargs))
+        if url.endswith("initiate-download"):
+            raise httpx.HTTPStatusError("missing", request=httpx.Request("GET", url), response=httpx.Response(404))
+        if url.endswith("poll-download"):
+            return {"data": {"url": "https://example.org/signed"}}
+    monkeypatch.setattr(datagov, "request", request)
+    assert datagov.download_csv(HDB, str(tmp_path / "download"))
+    assert len(calls) == 3 and not calls[-1][1].get("authenticated", False)
+
+
+def test_request_retries_bounded_and_retry_after(monkeypatch):
+    sleeps = []
+    calls = []
+    def handler(request):
+        calls.append(request)
+        return httpx.Response(429, headers={"Retry-After": "3"})
+    monkeypatch.setattr(datagov, "_client", httpx.Client(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(datagov.time, "sleep", sleeps.append)
+    with pytest.raises(httpx.HTTPStatusError):
+        datagov.request("https://example.org")
+    assert len(calls) == 5 and sleeps == [3, 3, 3, 3]
+
+
+@live
+def test_live_blocks_cache_matches_adaptive_pages(disk_cache):
+    from server import run_sql
+    info = load_dataset(BLOCKS)
+    assert info["status"] == "ok" and info["source"] in ("bulk", "pagination")
+    rows = datagov.fetch_rows(BLOCKS)
+    assert info["rows"] == len(rows)
+    expected = sum(str(r.get("residential")) == "Y" and str(r.get("year_completed", "")).isdigit()
+                   and int(r["year_completed"]) < 1980 for r in rows)
+    result = run_sql("SELECT count(*) FROM dataset_0 WHERE residential = 'Y' AND TRY_CAST(year_completed AS INTEGER) < 1980", [BLOCKS])
+    assert result["rows"] == [[expected]]
+
+
+@pytest.mark.skipif(os.environ.get("RUN_SPILL_TEST") != "1", reason="opt-in disk spill exercise")
+def test_large_query_spills_under_memory_limit(disk_cache):
+    import json
+    from server import _connection
+    root = disk_cache / "v2"
+    root.mkdir(exist_ok=True)
+    source = root / "large.parquet"
+    profile = root / "profile.json"
+    with _connection() as con:
+        # 1.79 GB of uncompressed strings, above the 1.5 GiB execution budget.
+        con.execute("COPY (SELECT i, repeat(md5(i::VARCHAR), 4) AS payload FROM range(14000000) t(i)) TO ? (FORMAT PARQUET)", [str(source)])
+    with _connection() as con:
+        con.execute("PRAGMA enable_profiling='json'")
+        con.execute("SET profiling_output = ?", [str(profile)])
+        con.read_parquet(str(source)).create_view("large_source")
+        result = con.execute("SELECT count(*), sum(length(payload)) FROM (SELECT payload, count(*) FROM large_source GROUP BY payload)").fetchall()[0]
+        assert result == (14000000, 14000000 * 128)
+    info = json.loads(profile.read_text())
+    assert info["system_peak_temp_dir_size"] > 0
+    # DuckDB profiling counts internal allocations, not container resident memory.
+    from pathlib import Path
+    cgroup = Path("/sys/fs/cgroup")
+    if (cgroup / "memory.max").exists():
+        maximum = (cgroup / "memory.max").read_text().strip()
+        if maximum != "max":
+            assert int((cgroup / "memory.peak").read_text()) <= int(maximum) <= 2 * 1024**3
+            events = dict(line.split() for line in (cgroup / "memory.events").read_text().splitlines())
+            assert int(events["oom_kill"]) == 0
+
+
+def test_stream_preserves_signed_query(tmp_path, monkeypatch):
+    def handler(request):
+        assert request.url.params["signature"] == "abc"
+        assert "apiKey" not in request.url.params
+        return httpx.Response(200, content=b"id\n001\n")
+    monkeypatch.setattr(datagov, "_client", httpx.Client(transport=httpx.MockTransport(handler)))
+    target = tmp_path / "file.csv"
+    datagov.request("https://example.org/file?signature=abc", destination=target)
+    assert target.read_bytes() == b"id\n001\n"
+
+
+@pytest.mark.parametrize('kind', ['network', 'server'])
+def test_transient_request_recovers(monkeypatch, kind):
+    calls = []
+    def handler(request):
+        calls.append(request)
+        if len(calls) == 1:
+            if kind == 'network':
+                raise httpx.ConnectError('offline', request=request)
+            return httpx.Response(503)
+        return httpx.Response(200, json={'ok': True})
+    monkeypatch.setattr(datagov, '_client', httpx.Client(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(datagov.time, 'sleep', lambda n: None)
+    assert datagov.request('https://example.org') == {'ok': True}
+    assert len(calls) == 2
+
+
+def test_poll_deadline_is_bounded(tmp_path, monkeypatch):
+    elapsed = [0]
+    monkeypatch.setattr(datagov.time, 'monotonic', lambda: elapsed[0])
+    monkeypatch.setattr(datagov.time, 'sleep', lambda n: elapsed.__setitem__(0, elapsed[0] + n))
+    monkeypatch.setattr(datagov, 'request', lambda *a, **k: {'data': {'status': 'PENDING'}})
+    assert not datagov.download_csv(HDB, tmp_path / 'unused')
+    assert elapsed[0] == 120
+
+
+def test_chart_uses_sql_result(disk_cache, tmp_path, monkeypatch):
+    from server import make_chart
+    monkeypatch.setattr('server.CHARTS', str(tmp_path / 'charts'))
+    monkeypatch.setattr(datagov, 'download_csv', lambda *a: False)
+    monkeypatch.setattr(datagov, 'iter_rows', lambda d: iter([[{'x': '1'}, {'x': '2'}]]))
+    result = make_chart('df.plot.bar(x="x", y="n")', [HDB], sql='SELECT x, count(*) AS n FROM dataset_0 GROUP BY x')
+    assert result['status'] == 'ok' and os.path.exists(result['chart'])
+
+
+def test_failed_stream_restarts_file(tmp_path, monkeypatch):
+    class Broken(httpx.SyncByteStream):
+        def __iter__(self):
+            yield b'partial'
+            raise httpx.ReadError('connection lost')
+    attempts = []
+    def handler(request):
+        attempts.append(request)
+        return httpx.Response(200, stream=Broken()) if len(attempts) == 1 else httpx.Response(200, content=b'complete')
+    monkeypatch.setattr(datagov, '_client', httpx.Client(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(datagov.time, 'sleep', lambda n: None)
+    target = tmp_path / 'download.csv'
+    datagov.request('https://example.org/file', destination=target)
+    assert len(attempts) == 2 and target.read_bytes() == b'complete'

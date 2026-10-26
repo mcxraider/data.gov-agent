@@ -1,0 +1,57 @@
+ Container wog-datagov-agent-hermes-run-aea3cf14e09b Creating 
+ Container wog-datagov-agent-hermes-run-aea3cf14e09b Created 
+Yes—Category A COE premiums were higher over the six months after the May 2022 rule change, but they did not rise consistently straight away.
+
+Comparison                         Category A premium
+Nov 2021–Apr 2022 average           S$62,127.58
+May–Oct 2022 average                S$78,672.58
+Increase                           S$16,545.00 (26.63%)
+
+Each average gives equal weight to 12 bidding exercises.
+
+The immediate picture was mixed:
+  • The first May auction rose to S$70,901 from S$68,699 at the last April auction—up 3.21%.
+  • However, May’s monthly average was S$69,451, below April’s S$70,847.50.
+  • Prices were already trending upward before May.
+
+Interpretation: prices rose after the change over this six-month window, but this comparison does not establish that the change caused the rise. It does not control for COE quota supply or other demand changes.
+
+The rule widened Category A eligibility for fully electric cars from a maximum power output of 97kW to 110kW, starting with May 2022’s first bidding exercise. Non-fully electric car thresholds remained unchanged. Category A therefore covers a different eligible vehicle mix before and after the change.
+
+Dataset used: LTA’s “COE Bidding Results / Prices”
+ID: d_69b3380ad7e51aff3a7dcc84eba52b8a
+Chosen because it records premiums for each bidding exercise and explicitly documents the eligibility change. Coverage spans the comparison period; the download was complete, not capped.
+
+Pandas code (df is the loaded dataset):
+
+    import pandas as pd
+
+    print(df.dtypes)
+    a = df.loc[df["vehicle_class"].eq("Category A")].copy()
+    a["month"] = pd.to_datetime(a["month"])
+    a["premium"] = pd.to_numeric(a["premium"], errors="raise")
+    a["bidding_no"] = pd.to_numeric(a["bidding_no"], errors="raise")
+    a = a.sort_values(["month", "bidding_no"])
+
+    pre = a.loc[a["month"].between("2021-11-01", "2022-04-01")]
+    post = a.loc[a["month"].between("2022-05-01", "2022-10-01")]
+    assert len(pre) == 12 and len(post) == 12
+    assert not a.duplicated(["month", "bidding_no"]).any()
+
+    before, after = pre["premium"].mean(), post["premium"].mean()
+    print(before, after, after - before, (after / before - 1) * 100)
+
+    last, first = pre.iloc[-1]["premium"], post.iloc[0]["premium"]
+    print(last, first, (first / last - 1) * 100)
+
+    monthly = a.loc[
+        a["month"].between("2021-11-01", "2022-10-01")
+    ].groupby("month")["premium"].mean()
+    print(monthly)
+
+Trend chart: 42fadf6a18bc.png
+Returned host path: /data/charts/42fadf6a18bc.png
+Charts are stored in ./data/charts/ on the host.
+
+Rule-change source:
+https://www.lta.gov.sg/content/ltagov/en/newsroom/2022/3/news-releases/reducing-peak-land-transport-emissions-by-80-.html

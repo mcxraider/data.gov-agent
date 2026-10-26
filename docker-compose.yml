@@ -1,0 +1,136 @@
+name: wog-datagov-agent
+
+services:
+  # One-shot: data.gov.sg dataset list -> one markdown file per dataset. ~12s.
+  indexer:
+    build:
+      context: ./services/indexer
+      secrets: [network_ca]
+    secrets: [network_ca]
+    environment:
+      SSL_CERT_FILE: /run/secrets/network_ca
+      REQUESTS_CA_BUNDLE: /run/secrets/network_ca
+      NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
+      CURL_CA_BUNDLE: /run/secrets/network_ca
+      DATAGOV_API_KEY: ${DATAGOV_API_KEY:-}
+    volumes:
+      - ./data/corpus:/data/corpus
+
+  # BM25 + persisted vectors, remote expansion, and TypeSafe Jev reranking.
+  qmd:
+    build:
+      context: ..
+      dockerfile: govtech-TAP-submission/services/qmd/Dockerfile
+      secrets: [network_ca]
+    secrets: [network_ca]
+    environment:
+      SSL_CERT_FILE: /run/secrets/network_ca
+      REQUESTS_CA_BUNDLE: /run/secrets/network_ca
+      NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
+      CURL_CA_BUNDLE: /run/secrets/network_ca
+      QMD_API_KEY: ${CUSTOM_KEY:?Set CUSTOM_KEY in .env}
+      TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:?Set TYPESAFE_API_KEY in .env}
+    depends_on:
+      indexer:
+        condition: service_completed_successfully
+    volumes:
+      - ./data/corpus:/data/corpus:ro
+      - ./data/cache:/data/cache # sqlite index + downloaded models survive restarts
+      - qmd-config:/config
+    ports:
+      - "127.0.0.1:8181:8181"
+    healthcheck:
+      # BM25 ingestion runs before MCP starts; embedding is a separate manual job.
+      test: ["CMD", "curl", "-fsS", "http://localhost:8181/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  # Dataset fetch + pandas + matplotlib. Holds no model credentials.
+  datagov-mcp:
+    build:
+      context: ./services/datagov-mcp
+      secrets: [network_ca]
+    secrets: [network_ca]
+    environment:
+      SSL_CERT_FILE: /run/secrets/network_ca
+      REQUESTS_CA_BUNDLE: /run/secrets/network_ca
+      NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
+      CURL_CA_BUNDLE: /run/secrets/network_ca
+      DATAGOV_API_KEY: ${DATAGOV_API_KEY:-}
+    # run_pandas execs model-written code, so this is the service that gets
+    # locked down. Egress is still ordinary Docker networking.
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g
+    pids_limit: 256
+    volumes:
+      - ./data/cache:/data/cache
+      - ./data/charts:/data/charts
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',8000),3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # CLI driver. `docker compose run --rm hermes` for the TUI.
+  hermes:
+    init: true
+    build:
+      context: ./services/hermes
+      args:
+        HERMES_REPO_URL: https://github.com/mcxraider/hermes-agent-TAP.git
+      secrets: [network_ca]
+    secrets: [network_ca]
+    environment:
+      SSL_CERT_FILE: /run/secrets/network_ca
+      REQUESTS_CA_BUNDLE: /run/secrets/network_ca
+      NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
+      CURL_CA_BUNDLE: /run/secrets/network_ca
+      # This CLI-only container intentionally runs as root; no gateway port is published.
+      HERMES_ALLOW_ROOT_GATEWAY: "1"
+      CUSTOM_URL: ${CUSTOM_URL:?Set CUSTOM_URL in .env}
+      CUSTOM_KEY: ${CUSTOM_KEY:?Set CUSTOM_KEY in .env}
+      CUSTOM_MODEL: ${CUSTOM_MODEL:?Set CUSTOM_MODEL in .env}
+    profiles: [cli]
+    depends_on:
+      qmd:
+        condition: service_healthy
+      datagov-mcp:
+        condition: service_healthy
+    volumes:
+      - ./data/charts:/data/charts:ro
+      # Session transcripts, exported on exit by entrypoint.sh.
+      - ./data/runs/cli:/data/runs/cli
+      - hermes-state:/root/.hermes
+    stdin_open: true
+    tty: true
+
+  web:
+    build: ./web
+    ports:
+      - "3000:3000"
+    secrets: [network_ca]
+    environment:
+      NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
+      CHARTS_DIR: /data/charts
+      DATA_DIR: /data/app
+    volumes:
+      # One JSON file per user: profile + chat history.
+      - ./data/app:/data/app
+      # make_chart PNGs, served to the chat page at /api/charts/<file>.
+      - ./data/charts:/data/charts:ro
+
+volumes:
+  qmd-config:
+  hermes-state:
+
+# Respect the host's trusted corporate CA without baking it into images.
+secrets:
+  network_ca:
+    file: ${SSL_CERT_FILE:-/etc/ssl/cert.pem}

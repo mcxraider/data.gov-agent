@@ -1,0 +1,22 @@
+ Container wog-datagov-agent-hermes-run-40fb6427d6f5 Creating 
+ Container wog-datagov-agent-hermes-run-40fb6427d6f5 Created 
+Average daily MRT ridership in 2024 was 3,412,000.
+
+Source: LTA’s “Public Transport Utilisation - Average Public Transport Ridership”
+Dataset ID: d_75248cf2fbf340de6a746dc91ec9223c
+
+This dataset directly reports annual average daily ridership by transport mode and covers 2024. The download was complete, not capped. The figure is the published daily average, not a total or a count of unique commuters.
+
+Pandas code used (df is the loaded dataset):
+
+    print(df.dtypes)
+    selected = df.loc[
+        (pd.to_numeric(df['year'], errors='raise') == 2024)
+        & (df['mode'] == 'MRT'),
+        ['year', 'mode', 'ridership']
+    ].copy()
+    selected['ridership'] = pd.to_numeric(
+        selected['ridership'], errors='raise'
+    )
+    assert len(selected) == 1, 'Expected one annual MRT observation'
+    result = selected

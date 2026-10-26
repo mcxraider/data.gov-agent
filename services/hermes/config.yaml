@@ -1,0 +1,85 @@
+# A *named* provider — `provider: custom` is not a valid value.
+# `api` is the full base URL; CUSTOM_URL is already /v1-equivalent, so no /v1 suffix.
+providers:
+  wog:
+    api: ${CUSTOM_URL}
+    key_env: CUSTOM_KEY
+    default_model: ${CUSTOM_MODEL}
+
+model:
+  provider: wog
+  model: ${CUSTOM_MODEL}
+
+terminal:
+  backend: local # the container is already the sandbox
+
+# Hermes defers EVERY mcp tool behind the tool_search/tool_describe/tool_call bridge, so
+# `mcp__qmd__query` — which SOUL.md requires on every single question — cost a discovery
+# round trip before the first real call. `eager` pins it (and the rest of qmd) ambient.
+# datagov's analysis tools stay deferred: only the questions that want a number reach them, and
+# the agent pulls them through the bridge when it does.
+tools:
+  tool_search:
+    eager: [mcp__qmd__*]
+
+# Both servers are HTTP on the compose network. 1.5s can still miss a cold container on
+# turn 1, which pushes the tools to turn 2.
+mcp_discovery_timeout: 10.0
+
+# The tool surface, declared here rather than via `hermes tools`. The picker writes
+# platform_toolsets.<platform>, which is PER-SURFACE — configuring it in the CLI leaves the
+# API server on its own defaults — and the entrypoint's `cp` overwrites $HERMES_HOME/config.yaml
+# on every start, so interactive edits do not survive `docker compose run`. Declaring it is
+# what makes one answer apply to the CLI, the API server and anything else that loads a session.
+#
+# `agent.disabled_toolsets` is the global list: subtracted LAST, at tool granularity, after any
+# platform composite re-enables things (model_tools.py:333). The MCP servers above are
+# unaffected — they register under `mcp-qmd` / `mcp-datagov`, which are not in this list.
+agent:
+  disabled_toolsets:
+    # This agent searches datasets and analyzes them with SQL and pandas. It has no reason to browse, generate
+    # media, or manage a kanban board, and every tool left on is schema the model re-reads
+    # every turn.
+    - browser
+    - computer_use
+    - image_gen
+    - video
+    - video_gen
+    - tts
+    - vision
+    - x_search
+    - kanban
+    - todo
+    - discord
+    - bot_room
+    - desktop_ui
+    - project
+    - catalog
+    - session_search
+    - memory
+    - delegation
+    - cronjob
+    # Nothing in SOUL.md reaches for a file, shell, skill or connection tool: the agent
+    # searches with qmd and computes with the datagov MCP server, which this list does
+    # not touch.
+    - connections # manage_connections — the Nous tool gateway, unrelated to our MCP servers
+    - file # patch, read_file, search_files, write_file
+    - skills # skill_manage, skill_view, skills_list
+    - terminal # terminal AND process_manage — one toolset, two tools
+
+# execute_code survives the list above, and its RPC bridge would hand sandbox code the very
+# tools `file` and `terminal` just removed: nothing passes the per-call `enabled_tools` filter,
+# so it falls back to every tool in SANDBOX_ALLOWED_TOOLS. This is the ceiling that makes the
+# removal real. Keep it in step with disabled_toolsets.
+code_execution:
+  sandbox_tools: [web_search, web_extract]
+
+mcp_servers:
+  qmd:
+    url: http://qmd:8181/mcp
+    tools:
+      include: [query, get, metadata, status]
+      prompts: false
+      resources: false
+  datagov:
+    url: http://datagov-mcp:8000/mcp
