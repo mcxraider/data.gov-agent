@@ -16,7 +16,9 @@ def test_renders_name_and_description():
     )
     assert "\r" not in md, "CRLF must be normalised"
     assert md.startswith("---\n")
-    assert '"d_abc"' in md and '"Housing & Development Board"' in md
+    fm = md.split("---\n", 2)[1]
+    assert fm == 'agency: "Housing & Development Board"\nformat: "CSV"\n'
+    assert "d_abc" not in md and "2025" not in md, "id/date live in filename and API, not the embedding"
     assert "# Resale Flat Prices" in md
     assert "2. Excludes relatives." in md
     # Body is only the heading + description — no column tables, no agency prose.

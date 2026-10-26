@@ -29,12 +29,11 @@ def render(ds):
     one dataset, one chunk, so the embedding sees only signal."""
     name = (ds.get("name") or "").strip()
     desc = (ds.get("description") or "").replace("\r\n", "\n").replace("\r", "\n").strip()
+    # datasetId is the filename, name is the heading, lastUpdated is noise in
+    # the vector — qmd embeds frontmatter verbatim, so only search-worthy keys stay.
     fm = {
-        "datasetId": ds["datasetId"],
-        "name": name,
         "agency": (ds.get("managedByAgencyName") or "").strip(),
         "format": ds.get("format") or "",
-        "lastUpdated": ds.get("lastUpdatedAt") or "",
     }
     lines = ["---"]
     for k, v in fm.items():

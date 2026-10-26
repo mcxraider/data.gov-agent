@@ -81,7 +81,9 @@ docker compose exec -T qmd qmd embed --timeout 0
 ```
 
 The corpus is embedded with `text-embedding-3-small` at 1,536 dimensions. On
-26 October 2026, all 4,664 documents produced 4,675 chunks in 4m 42s, with none pending.
+26 October 2026, all 4,664 documents produced 4,633 chunks in 4m 22s, with none
+pending. 84 datasets share content with a twin (same name, agency, description), so qmd
+stores one vector per pair; both files still come back in search.
 Vectors persist in `data/cache/`. Re-run the command after updating the corpus;
 already embedded content is skipped. Retrieval combines BM25 and semantic vectors, RRF fusion
 and TypeSafe Jev reranking.
