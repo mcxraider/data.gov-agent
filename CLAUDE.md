@@ -16,8 +16,10 @@ setup, and the API quirks. This file is only the things that bite while editing.
 |---|---|
 | `services/indexer/build_corpus.py` | One-shot. Writes `data/corpus/<agency>/<d_id>.md`, one per dataset. |
 | `services/datagov-mcp/datagov.py` | The only place that talks HTTP to data.gov.sg. |
-| `services/datagov-mcp/geojson_data.py` | GeoJSON → Parquet conversion; `DatasetError` for structured errors. |
-| `services/datagov-mcp/server.py` | FastMCP tools: schema, load, `run_pandas`, `make_chart`. Handles CSV and GeoJSON. |
+| `services/datagov-mcp/dataset_errors.py` | `DatasetError(code, message)` — shared by every converter. Import it from here. |
+| `services/datagov-mcp/geojson_data.py` | GeoJSON → Parquet conversion. |
+| `services/datagov-mcp/xlsx_data.py` | Single-sheet XLSX → Parquet. Sheet name rides in the Arrow schema metadata. |
+| `services/datagov-mcp/server.py` | FastMCP tools: schema, load, `run_pandas`, `make_chart`. Handles CSV, GeoJSON, XLSX. |
 | `services/qmd/index.yml` | qmd collection config. Retrieval behaviour lives here, not in code. |
 | `services/hermes/SOUL.md` | Agent behaviour. Prompt changes go here, never into Python. |
 | `services/hermes/config.yaml` | Provider, tool surface, MCP wiring. Not `hermes tools`. |
@@ -25,6 +27,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 | `web/app` | Next.js browser + `/chat`. Dataset pages hit data.gov.sg directly. |
 | `web/app/api/chat/route.ts` | **Mock** agent stream. Its header is the event contract; Hermes goes here. |
 | `docs/hermes-live-evaluation.md` | Live audit of 3 runs + the two P1 cache bugs. Evidence in `docs/live-tests-2026-10-26/`. |
+| `docs/frontend-hermes-deployment-plan.md` | Plan for replacing the mock route with a live Hermes `api_server`. Not wired yet. |
 
 `data/` is generated and gitignored: `corpus/`, `cache/` (parquet + qmd sqlite + models),
 `charts/`.
@@ -44,8 +47,13 @@ setup, and the API quirks. This file is only the things that bite while editing.
 - **`disabled_toolsets` does not close `execute_code`.** Its RPC bridge falls back to all of
   `SANDBOX_ALLOWED_TOOLS` (terminal, read/write file, patch, search). `code_execution.sandbox_tools`
   is the real ceiling; keep the two in step.
-- **One dataset = one markdown file.** Body is name + description only; everything else is
-  frontmatter, so Jev reranks whole datasets rather than fragments.
+- **One dataset = one markdown file.** Body is name + description only, so Jev reranks whole
+  datasets rather than fragments. Frontmatter is `agency` and `format` and nothing else — qmd
+  embeds frontmatter verbatim, so `datasetId` (it's the filename), `name` (it's the heading) and
+  `lastUpdated` were noise in the vector. Don't add a key the search can't use.
+- **A new format touches three places in `server.py`.** The version tuple `_cached` scans, the
+  `fmt`→cache-dir map, and `_schema`'s per-format branch. Cache dirs are `v2` (CSV),
+  `geojson-v1`, `xlsx-v1` — never reuse a dir for a changed representation.
 - **All HTTP through `datagov.py`.** It owns the `User-Agent`, the offset paging, and the 10,000
   limit cap — all three are load-bearing (see README's quirks section).
 - `CUSTOM_URL` is already `/v1`-equivalent. Appending `/v1` breaks the gateway.
@@ -55,7 +63,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 ## Tests
 
 ```bash
-docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~48, live API
+docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~67, live API
 docker compose run --rm indexer python test_corpus.py                    # 4
 cd web && node --test app/chat/toolLabel.test.ts                         # no runner, Node strips types
 ```

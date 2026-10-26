@@ -39,9 +39,10 @@ web (:3000) ── dataset browser (direct to data.gov.sg) + /chat ──> mock 
 per dataset in a directory. No vector DB, no embedding pipeline, no retrieval code.
 
 **One dataset = one chunk.** Each file is only the dataset's name and description, so a document
-*is* a dataset. Jev then reranks whole datasets rather than fragments of them. Agency, format and
-column info stay in frontmatter, where qmd exposes them as filterable keys instead of diluting
-the embedding.
+*is* a dataset. Jev then reranks whole datasets rather than fragments of them. Frontmatter carries
+`agency` and `format` only, as filterable keys instead of embedding dilution — qmd embeds
+frontmatter verbatim, so the dataset ID (already the filename), the name (already the heading) and
+the last-updated timestamp were noise in the vector and have been dropped.
 
 ## Setup
 
@@ -208,8 +209,10 @@ in the code.
 `/chat` streams NDJSON from `web/app/api/chat/route.ts`, which is **a mock agent, not Hermes**.
 Its header documents the event contract the page relies on (`thinking`, `tool`, `status`, `text`,
 `error`) and how to map Hermes' `api_server` SSE onto it — including that `finish_reason: "length"`
-with `iteration_budget_exhausted` means the text above it is usable. Wiring it up is that one route
-handler. `web/app/chat/toolLabel.ts` maps namespaced MCP tool names to the user-facing rail text;
+with `iteration_budget_exhausted` means the text above it is usable. That route handler is the only
+browser-side change, but a reliable swap also needs session isolation, stream failure handling and
+startup checks — [`docs/frontend-hermes-deployment-plan.md`](docs/frontend-hermes-deployment-plan.md)
+is the verified plan. `web/app/chat/toolLabel.ts` maps namespaced MCP tool names to the user-facing rail text;
 run its check with `node --test app/chat/toolLabel.test.ts` from `web/`. Charts are served from
 `/api/charts/<file>` out of the read-only `data/charts` mount.
 
@@ -219,7 +222,7 @@ The API tests run against **live** data.gov.sg on purpose — the paging bug bel
 kind of thing a fixture hides.
 
 ```bash
-docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~48; gateway test skips here, model keys belong to Hermes
+docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~67; gateway test skips here, model keys belong to Hermes
 docker compose run --rm indexer python test_corpus.py                    # 4 tests
 cd web && node --test app/chat/toolLabel.test.ts                         # tool-name labels
 ```
@@ -235,7 +238,7 @@ docker compose run --rm -e RUN_SPILL_TEST=1 datagov-mcp python -m pytest test_se
 
 - All four backend/CLI images build on Apple Silicon with Colima (4 CPUs, 8 GiB).
 - Indexer: 4 tests pass; corpus refresh completes with 4,664 datasets.
-- Dataset service: 26 tests pass, 1 skips because model credentials are intentionally absent.
+- Dataset service: 65 tests pass, 2 skip because model credentials are intentionally absent.
 - qmd MCP: HDB and dengue retrieval, remote expansion, and TypeSafe reranking work;
   status reports 4,664 documents and no vector index. Both services survive restart.
 - Hermes: dengue catalog discovery works without downloading rows. The HDB analysis
