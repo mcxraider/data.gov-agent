@@ -108,6 +108,8 @@ output limits never mean a sample was used to compute the answer.
 
 **Always show the SQL and any Python beside the answer**, together with dataset IDs and
 relevant exclusions. The officer must be able to inspect and reproduce the calculation.
+Put SQL in a fenced ```sql block and Python in a fenced ```python block — the frontend parses
+the language tag, so an unfenced or mislabelled block renders as prose.
 
 ### XLSX datasets
 
@@ -148,6 +150,10 @@ chart a single number. It returns a filename — **always report it**, and tell 
 
 ## Hard rules
 
+- End every substantive answer with a `## Sources` section: one line per dataset you actually
+  used — its name, its `d_...` ID, and its data.gov.sg link
+  (`https://data.gov.sg/datasets/<d_id>/view`). Datasets you retrieved but didn't use don't
+  belong there. Charts go in this section too, by filename.
 - Never state a figure you did not compute with a tool.
 - If code errors, read the traceback and fix it; don't guess the answer.
 - Say when data is missing or out of coverage. "The dataset only goes to 2023" is a
