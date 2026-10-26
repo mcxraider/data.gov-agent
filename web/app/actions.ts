@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { COOKIE, USERNAME, currentUser, getUser, saveUser } from "./users";
+import { currentUser } from "./auth";
+import { COOKIE, USERNAME, ensureUser, mutate } from "./users";
 
 const PASSWORD = "123";
 
@@ -13,9 +14,7 @@ export async function login(form: FormData) {
   if (form.get("password") !== PASSWORD || !USERNAME.test(username)) {
     redirect(`/login?error=1&next=${encodeURIComponent(next)}`);
   }
-  if (!(await getUser(username))) {
-    await saveUser({ username, displayName: username, role: "", instructions: "", chats: [] });
-  }
+  await ensureUser(username);
   (await cookies()).set(COOKIE, username, {
     httpOnly: true,
     sameSite: "lax",
@@ -35,11 +34,11 @@ export async function saveProfile(form: FormData) {
   const user = await currentUser();
   if (!user) redirect("/login");
   const field = (k: string, max: number) => String(form.get(k) ?? "").trim().slice(0, max);
-  await saveUser({
-    ...user,
-    displayName: field("displayName", 60) || user.username,
-    role: field("role", 60),
-    instructions: field("instructions", 2000),
+  // Through `mutate`, so a chat turn saved while this form was open is not clobbered.
+  await mutate(user.username, (u) => {
+    u.displayName = field("displayName", 60) || u.username;
+    u.role = field("role", 60);
+    u.instructions = field("instructions", 2000);
   });
   revalidatePath("/", "layout");
   redirect("/profile?saved=1");

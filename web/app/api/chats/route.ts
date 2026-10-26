@@ -1,34 +1,62 @@
-import { type Chat, currentUser, saveUser } from "../../users";
+import { randomUUID } from "node:crypto";
+import { currentUser } from "../../auth";
+import { type Chat, mutate } from "../../users";
 
+// Display history + turn summaries. The browser renders from this, never from its own copy.
 export async function GET() {
   const user = await currentUser();
   if (!user) return new Response("Unauthorized", { status: 401 });
-  return Response.json(user.chats);
+  return Response.json(
+    user.chats.map((c) => ({
+      id: c.id,
+      title: c.title,
+      messages: c.messages,
+      updated: c.updated,
+      live: !!c.session,
+      // Only the current turn matters to the UI, and only as app-facing metadata: no run id,
+      // no session id, no idempotency key leaves the server.
+      turn: c.turns?.at(-1) && {
+        requestId: c.turns.at(-1)!.requestId,
+        admission: c.turns.at(-1)!.admission,
+        status: c.turns.at(-1)!.status,
+        stopRequested: c.turns.at(-1)!.stopRequested,
+        notice: c.turns.at(-1)!.notice,
+      },
+    })),
+  );
 }
 
-// Upsert one conversation by id.
-export async function PUT(req: Request) {
+// Create an owned live chat. The Hermes session id is allocated here and never accepted from the
+// browser — a client-chosen session could address another user's conversation.
+export async function POST(req: Request) {
   const user = await currentUser();
   if (!user) return new Response("Unauthorized", { status: 401 });
-  const { chat } = (await req.json()) as { chat: Chat };
-  if (
-    typeof chat?.id !== "string" ||
-    chat.id.length > 64 ||
-    typeof chat.title !== "string" ||
-    !Array.isArray(chat.messages)
-  ) {
-    return new Response("Bad chat", { status: 400 });
-  }
-  const clean: Chat = {
-    id: chat.id,
-    title: chat.title.slice(0, 100),
-    updated: Number(chat.updated) || Date.now(),
-    messages: chat.messages.map((m) => ({
-      role: m.role === "user" ? "user" : "assistant",
-      content: String(m.content),
-    })),
+  const { title } = (await req.json().catch(() => ({}))) as { title?: string };
+  const chat: Chat = {
+    id: randomUUID(),
+    title: String(title ?? "New chat").slice(0, 100) || "New chat",
+    messages: [],
+    updated: Date.now(),
+    session: `app-${randomUUID()}`,
+    turns: [],
   };
-  // ponytail: read-modify-write on the user's file; concurrent tabs can drop a turn. Fine for a prototype.
-  await saveUser({ ...user, chats: [clean, ...user.chats.filter((c) => c.id !== clean.id)] });
-  return new Response(null, { status: 204 });
+  await mutate(user.username, (u) => {
+    u.chats.unshift(chat);
+  });
+  return Response.json({ id: chat.id, title: chat.title, messages: [], updated: chat.updated, live: true });
+}
+
+// Title only. Whole-chat PUTs are gone: browser messages must not overwrite execution state.
+export async function PATCH(req: Request) {
+  const user = await currentUser();
+  if (!user) return new Response("Unauthorized", { status: 401 });
+  const { id, title } = (await req.json().catch(() => ({}))) as { id?: string; title?: string };
+  if (typeof id !== "string" || typeof title !== "string") return new Response("Bad request", { status: 400 });
+  const ok = await mutate(user.username, (u) => {
+    const chat = u.chats.find((c) => c.id === id);
+    if (!chat) return false;
+    chat.title = title.slice(0, 100) || chat.title;
+    return true;
+  });
+  return new Response(null, { status: ok ? 204 : 404 });
 }

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Logo } from "../Logo";
 import { UserMenu } from "../UserMenu";
-import { currentUser } from "../users";
+import { currentUser } from "../auth";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();

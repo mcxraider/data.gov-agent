@@ -5,12 +5,21 @@ import { useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-// Pulsing placeholder until the chart downloads, then the plain <img>.
+// Pulsing placeholder until the chart downloads, then the plain <img>. A missing file says so
+// rather than leaving the loader spinning or showing a broken-image icon: the agent reported a
+// chart, so silence would read as "still loading" forever.
 function ChartImage({ src, alt }: { src: string; alt: string }) {
-  const [loaded, setLoaded] = useState(false);
+  const [state, setState] = useState<"loading" | "loaded" | "failed">("loading");
+  if (state === "failed")
+    return (
+      <p className="my-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+        The chart{alt ? ` “${alt}”` : ""} could not be loaded. It may have been cleared from{" "}
+        <code className="text-xs">data/charts</code>; ask again to regenerate it.
+      </p>
+    );
   return (
     <>
-      {!loaded && (
+      {state === "loading" && (
         <div
           role="img"
           aria-label={alt || "Loading chart"}
@@ -22,9 +31,9 @@ function ChartImage({ src, alt }: { src: string; alt: string }) {
       <img
         src={src}
         alt={alt}
-        hidden={!loaded}
-        onLoad={() => setLoaded(true)}
-        onError={() => setLoaded(true)}
+        hidden={state !== "loaded"}
+        onLoad={() => setState("loaded")}
+        onError={() => setState("failed")}
         className="my-4 rounded-lg border border-slate-200"
       />
     </>

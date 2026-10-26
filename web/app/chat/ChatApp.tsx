@@ -1,146 +1,303 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ThinkingOrb } from "thinking-orbs";
 import { Logo } from "../Logo";
-import type { Chat, Msg } from "../users";
+import type { AppEvent } from "../turns";
 import { Markdown } from "./Markdown";
 import { toolLabel } from "./toolLabel";
 
-const persist = (chat: Chat) =>
-  fetch("/api/chats", {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat }),
-  });
+// What /api/chats returns: display history plus app-facing turn metadata. No Hermes identifiers.
+type TurnSummary = {
+  requestId: string;
+  admission: "admitting" | "admitted" | "rejected";
+  status?: string;
+  stopRequested?: boolean;
+  notice?: string;
+};
+type ChatView = {
+  id: string;
+  title: string;
+  messages: { role: "user" | "assistant"; content: string }[];
+  updated: number;
+  live: boolean;
+  turn?: TurnSummary | null;
+};
 
-// One per line of the NDJSON stream from /api/chat. See that route for the full contract.
-type AgentEvent =
-  | { type: "thinking" }
-  | { type: "tool"; name: string; done?: boolean }
-  | { type: "status"; kind: string; text: string } // Hermes sends "lifecycle", "warn", "compacted"
-  | { type: "text"; delta: string }
-  | { type: "error"; message: string; partial?: boolean };
+const UNRESOLVED = (t?: TurnSummary | null) =>
+  !!t && t.admission !== "rejected" && !["completed", "failed", "cancelled", "interrupted"].includes(t.status ?? "");
+
+// Per-chat live state. Keyed by chat id, so switching chats never mixes two turns' progress.
+type Live = {
+  requestId: string;
+  tools: { id: string; name: string }[]; // keyed by tool_call_id, so parallel same-name calls stack
+  notice?: string;
+  recovering?: boolean;
+  text: string; // provisional; a `final` snapshot replaces it
+  streaming: boolean;
+};
 
 export function ChatApp({ menu }: { menu: React.ReactNode }) {
   const router = useRouter();
   const params = useSearchParams();
-  const [chats, setChats] = useState<Chat[]>([]);
-  const [busy, setBusy] = useState(false);
-  // What the streaming agent is doing in chat `id`: null = nothing to show, no `tool` = thinking.
-  // `notice` is independent of `tool` — a provider-retry message can arrive mid-tool-call.
-  const [status, setStatus] = useState<{ id: string; tool?: string; notice?: string } | null>(null);
+  const [chats, setChats] = useState<ChatView[]>([]);
+  const [live, setLive] = useState<Record<string, Live>>({});
   const [input, setInput] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const started = useRef(false);
+  const observing = useRef(new Set<string>());
+  const polling = useRef(new Set<string>());
   const bottom = useRef<HTMLDivElement>(null);
 
   const currentId = params.get("c");
   const current = chats.find((c) => c.id === currentId);
+  const currentLive = currentId ? live[currentId] : undefined;
+  const busy = !!current && (currentLive?.streaming || UNRESOLVED(current.turn));
 
-  // Load history; a ?q= from the landing page starts a fresh conversation (once — Strict Mode runs effects twice).
+  const patchLive = useCallback(
+    (id: string, fn: (l: Live) => Live) => setLive((all) => (all[id] ? { ...all, [id]: fn(all[id]) } : all)),
+    [],
+  );
+
+  const load = useCallback(async () => {
+    const res = await fetch("/api/chats");
+    if (!res.ok) return [] as ChatView[];
+    const saved: ChatView[] = await res.json();
+    setChats(saved);
+    return saved;
+  }, []);
+
+  // Reconcile one chat's turn from the server. The server recovers an uncertain admission and
+  // polls Hermes; this only reads the answer.
+  const recheck = useCallback(async (chatId: string) => {
+    const res = await fetch(`/api/chats/${chatId}/run`).catch(() => null);
+    if (!res?.ok) return null;
+    const { turn, content } = (await res.json()) as { turn: TurnSummary | null; content?: string };
+    setChats((all) =>
+      all.map((c) =>
+        c.id === chatId
+          ? {
+              ...c,
+              turn,
+              messages:
+                content === undefined
+                  ? c.messages
+                  : c.messages.map((m, i) => (i === c.messages.length - 1 ? { ...m, content } : m)),
+            }
+          : c,
+      ),
+    );
+    if (turn && !UNRESOLVED(turn))
+      setLive((all) => {
+        const { [chatId]: _, ...rest } = all;
+        return rest;
+      });
+    return turn;
+  }, []);
+
+  // Bounded backoff after the event stream is lost: status is authoritative and can recover the
+  // whole answer without replay. It gives up rather than polling forever — the turn stays visible
+  // and blocked, with a manual recheck — and never re-asks the question.
+  const pollUntilSettled = useCallback(
+    async (chatId: string) => {
+      if (polling.current.has(chatId)) return;
+      polling.current.add(chatId);
+      try {
+        for (const wait of [2000, 4000, 8000, 15000, 30000, 30000]) {
+          await new Promise((r) => setTimeout(r, wait));
+          const turn = await recheck(chatId);
+          if (turn && !UNRESOLVED(turn)) return;
+        }
+        patchLive(chatId, (l) => ({ ...l, notice: "Still unresolved. Use Recheck when you want to look again." }));
+      } finally {
+        polling.current.delete(chatId);
+      }
+    },
+    [patchLive, recheck],
+  );
+
+  // Observe one chat's current turn. Reconnection-safe: the server replaces provisional text with
+  // an authoritative snapshot, so a missing prefix can only ever be temporary.
+  const observe = useCallback(
+    async (chatId: string, requestId: string) => {
+      if (observing.current.has(chatId)) return;
+      observing.current.add(chatId);
+      setLive((all) => ({
+        ...all,
+        [chatId]: { requestId, tools: [], text: all[chatId]?.text ?? "", streaming: true },
+      }));
+      try {
+        const res = await fetch(`/api/chats/${chatId}/events?requestId=${encodeURIComponent(requestId)}`);
+        if (!res.ok || !res.body) throw new Error(`Agent returned ${res.status}`);
+        const reader = res.body.getReader();
+        const dec = new TextDecoder();
+        let buf = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          // NDJSON: a chunk can end mid-line, so keep the trailing partial for the next read.
+          const lines = (buf + dec.decode(value, { stream: true })).split("\n");
+          buf = lines.pop()!;
+          for (const line of lines) {
+            if (!line.trim()) continue;
+            const e: AppEvent & { content?: string } = JSON.parse(line);
+            if (e.type === "thinking") patchLive(chatId, (l) => ({ ...l, tools: [] }));
+            else if (e.type === "tool")
+              patchLive(chatId, (l) => ({
+                ...l,
+                // Keyed on tool_call_id when Hermes supplies one; the name is the fallback, which
+                // is why two parallel calls of the same nameless tool collapse to one line.
+                tools: e.done
+                  ? l.tools.filter((t) => t.id !== (e.id ?? e.name))
+                  : [...l.tools, { id: e.id ?? e.name, name: e.name }],
+              }));
+            else if (e.type === "status") patchLive(chatId, (l) => ({ ...l, notice: e.text }));
+            else if (e.type === "recovering")
+              patchLive(chatId, (l) => ({ ...l, recovering: true, notice: e.text }));
+            else if (e.type === "text")
+              // Ignored while recovering: the buffer lost the start, so appending would misorder.
+              patchLive(chatId, (l) => (l.recovering ? l : { ...l, text: l.text + e.delta, notice: undefined }));
+            else if (e.type === "final") {
+              // Authoritative and already persisted server-side.
+              setChats((all) =>
+                all.map((c) =>
+                  c.id === chatId
+                    ? {
+                        ...c,
+                        messages: c.messages.map((m, i) =>
+                          i === c.messages.length - 1 ? { ...m, content: e.content ?? "" } : m,
+                        ),
+                        turn: c.turn ? { ...c.turn, status: e.status } : c.turn,
+                      }
+                    : c,
+                ),
+              );
+              setLive((all) => {
+                const { [chatId]: _, ...rest } = all;
+                return rest;
+              });
+            } else if (e.type === "detached") {
+              // Execution may be fine; keep the text already rendered and say what we know, then
+              // let status polling settle it.
+              patchLive(chatId, (l) => ({ ...l, notice: e.message, streaming: false }));
+              pollUntilSettled(chatId);
+            }
+          }
+        }
+      } catch (e) {
+        patchLive(chatId, (l) => ({ ...l, notice: `Lost the connection: ${(e as Error).message}`, streaming: false }));
+        pollUntilSettled(chatId);
+      } finally {
+        observing.current.delete(chatId);
+        patchLive(chatId, (l) => ({ ...l, streaming: false }));
+        // Server state is the truth about whether this turn is over.
+        const saved = await load();
+        if (UNRESOLVED(saved.find(c => c.id === chatId)?.turn)) pollUntilSettled(chatId);
+      }
+    },
+    [load, patchLive, pollUntilSettled],
+  );
+
+  const send = useCallback(
+    async (text: string, chat: ChatView | null | undefined) => {
+      if (!text.trim()) return;
+      setError(null);
+      setInput("");
+      let target = chat;
+      if (!target?.live) {
+        const res = await fetch("/api/chats", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title: text.slice(0, 60) }),
+        });
+        if (!res.ok) return setError("Could not start a chat.");
+        target = { ...(await res.json()), turn: null };
+        setChats((all) => [target!, ...all]);
+        router.replace(`/chat?c=${target!.id}`);
+      }
+      const chatId = target!.id;
+      // One request id per intended user turn: a double-click or a retried fetch reuses it, and
+      // the server converges on the same turn instead of asking twice.
+      const requestId = crypto.randomUUID();
+      setChats((all) =>
+        all.map((c) =>
+          c.id === chatId
+            ? {
+                ...c,
+                messages: [...c.messages, { role: "user", content: text }, { role: "assistant", content: "" }],
+                turn: { requestId, admission: "admitting" },
+              }
+            : c,
+        ),
+      );
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chatId, requestId, message: text }),
+      }).catch(() => null);
+      if (!res?.ok) {
+        const msg = (await res?.json().catch(() => null))?.error ?? "The agent backend is unavailable.";
+        setError(msg);
+        await load();
+        return;
+      }
+      await observe(chatId, requestId);
+    },
+    [load, observe, router],
+  );
+
+  // History, then a ?q= from the landing page starts a fresh conversation (once — Strict Mode
+  // runs effects twice, and a second run here would be a duplicate question).
   useEffect(() => {
-    // Merge, don't replace: a ?q= chat may already be streaming before the fetch lands.
-    fetch("/api/chats")
-      .then((r) => (r.ok ? r.json() : []))
-      .then((saved: Chat[]) => setChats((all) => [...all, ...saved.filter((s) => !all.some((a) => a.id === s.id))]));
+    if (started.current) return;
+    started.current = true;
     const q = params.get("q");
-    if (q && !started.current) {
-      started.current = true;
-      send(q, null);
-    }
+    // Only the ?q= case acts here. Reattaching to a run in progress is the next effect's job,
+    // for the chat actually on screen: an unobserved run keeps executing either way, and the
+    // server reconciles it on the next read, so there is nothing to gain from holding a stream
+    // open per background chat.
+    load().then(() => {
+      if (q) send(q, null);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Reopening an active chat: reconcile before the composer is usable, then reattach. The server
+  // has the truth — a run may have finished while this tab was elsewhere, or while web was down.
+  useEffect(() => {
+    if (!currentId || !current) return;
+    const turn = current.turn;
+    if (!turn || !UNRESOLVED(turn)) return;
+    if (observing.current.has(currentId) || polling.current.has(currentId)) return;
+    recheck(currentId).then((fresh) => {
+      if (fresh && UNRESOLVED(fresh) && fresh.status !== "unknown") observe(currentId, fresh.requestId);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentId]);
 
   // Block body: newer Chrome's scrollIntoView returns a Promise, which React would treat as a cleanup.
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "end" });
-  }, [current?.messages]);
+  }, [current?.messages, currentLive?.text]);
 
-  function update(id: string, fn: (c: Chat) => Chat) {
-    setChats((all) => all.map((c) => (c.id === id ? fn(c) : c)));
+  async function stop() {
+    if (!currentId || !current?.turn) return;
+    await fetch(`/api/chats/${currentId}/stop`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ requestId: current.turn.requestId }),
+    }).catch(() => null);
+    patchLive(currentId, (l) => ({ ...l, notice: "Stopping — a running query may take a moment to wind down." }));
+    await load();
   }
 
-  async function send(text: string, chat: Chat | null | undefined) {
-    if (!text.trim() || busy) return;
-    setBusy(true);
-    setInput("");
-    const id = chat?.id ?? crypto.randomUUID();
-    const title = chat?.title ?? text.slice(0, 60);
-    const history: Msg[] = [...(chat?.messages ?? []), { role: "user", content: text }];
-    let answer = "";
-    if (!chat) {
-      const fresh: Chat = { id, title, messages: [], updated: Date.now() };
-      setChats((all) => [fresh, ...all]);
-      router.replace(`/chat?c=${id}`);
-    }
-    update(id, (c) => ({
-      ...c,
-      messages: [...history, { role: "assistant", content: "" }],
-      updated: Date.now(),
-    }));
-    setStatus({ id });
-
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
-      });
-      if (!res.ok || !res.body) throw new Error(`Agent returned ${res.status}`);
-      const reader = res.body.getReader();
-      const dec = new TextDecoder();
-      let buf = "";
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        // NDJSON: a chunk can end mid-line, so keep the trailing partial line for the next read.
-        const lines = (buf + dec.decode(value, { stream: true })).split("\n");
-        buf = lines.pop()!;
-        for (const line of lines) {
-          if (!line.trim()) continue;
-          const e: AgentEvent = JSON.parse(line);
-          if (e.type === "thinking") setStatus((s) => ({ id, notice: s?.notice }));
-          // A tool's `done` edge clears only that tool, so the rail falls back to "Thinking…".
-          // Hermes runs parallel-safe MCP tools concurrently: A's `done` must not blank B's line.
-          // ponytail: matched by name, so two same-name calls in parallel clear on the first; key on toolCallId if that shows.
-          else if (e.type === "tool")
-            setStatus((s) => ({ id, tool: e.done ? (s?.tool === e.name ? undefined : s?.tool) : e.name, notice: s?.notice }));
-          // Sticky: why the stream is quiet stays on screen until real text arrives.
-          else if (e.type === "status") setStatus((s) => ({ ...s, id, notice: e.text }));
-          else if (e.type === "text") {
-            answer += e.delta;
-            setStatus(null);
-            update(id, (c) => ({
-              ...c,
-              messages: [...history, { role: "assistant", content: answer }],
-            }));
-          } else if (e.type === "error") {
-            // Append, never replace: a budget-exhausted turn sends its usable answer first.
-            answer += `${answer ? "\n\n" : ""}**Something went wrong:** ${e.message}`;
-            update(id, (c) => ({
-              ...c,
-              messages: [...history, { role: "assistant", content: answer }],
-            }));
-          }
-        }
-      }
-    } catch (e) {
-      answer = `**Something went wrong:** ${(e as Error).message}`;
-      update(id, (c) => ({
-        ...c,
-        messages: [...history, { role: "assistant", content: answer }],
-      }));
-    } finally {
-      setBusy(false);
-      setStatus(null);
-      persist({
-        id,
-        title,
-        messages: [...history, { role: "assistant", content: answer }],
-        updated: Date.now(),
-      });
-    }
+  async function acknowledge() {
+    if (!currentId) return;
+    setError(null);
+    const res = await fetch(`/api/chats/${currentId}/resolve`, { method: "POST" }).catch(() => null);
+    if (!res?.ok) setError((await res?.json().catch(() => null))?.error ?? "Could not resolve the run.");
+    await recheck(currentId);
   }
 
   const composer = (
@@ -158,24 +315,45 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
           onKeyDown={(e) => {
             if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
-              send(input, current);
+              if (!busy) send(input, current);
             }
           }}
           rows={1}
-          placeholder="Ask anything"
+          placeholder={current && !current.live ? "Saved transcript — start a new chat to ask" : "Ask anything"}
           aria-label="Message the agent"
+          disabled={!!current && !current.live}
           className="max-h-40 flex-1 resize-none bg-transparent py-2 text-[15px] outline-none placeholder:text-slate-500"
         />
-        <button
-          disabled={busy || !input.trim()}
-          aria-label="Send"
-          className="grid h-10 w-10 place-items-center rounded-full bg-brand text-white disabled:bg-slate-200 disabled:text-slate-400"
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden>
-            <path d="M12 19V5M6 11l6-6 6 6" />
-          </svg>
-        </button>
+        {busy ? (
+          <button
+            type="button"
+            onClick={stop}
+            aria-label="Stop"
+            className="grid h-10 w-10 place-items-center rounded-full bg-slate-800 text-white"
+          >
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden>
+              <rect x="5" y="5" width="14" height="14" rx="2" />
+            </svg>
+          </button>
+        ) : (
+          <button
+            disabled={!input.trim() || (!!current && !current.live)}
+            aria-label="Send"
+            className="grid h-10 w-10 place-items-center rounded-full bg-brand text-white disabled:bg-slate-200 disabled:text-slate-400"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden>
+              <path d="M12 19V5M6 11l6-6 6 6" />
+            </svg>
+          </button>
+        )}
       </form>
+      {error && <p className="mt-2 text-center text-xs text-red-600">{error}</p>}
+      {current?.turn?.notice && <p className="mt-2 text-center text-xs text-amber-700">{current.turn.notice}</p>}
+      {current && UNRESOLVED(current.turn) && !currentLive?.streaming && current.turn?.status !== "unknown" && (
+        <button type="button" onClick={() => recheck(current.id)} className="mt-2 text-sm text-brand underline">
+          Recheck status
+        </button>
+      )}
       <p className="mt-2 text-center text-xs text-slate-500">Agent can make mistakes. Check important info.</p>
     </>
   );
@@ -216,30 +394,73 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
           <>
             <div className="flex-1 overflow-y-auto">
               <div className="mx-auto max-w-3xl px-6 py-10">
-                {current.messages.map((m, i) =>
-                  m.role === "user" ? (
+                {!current.live && current.messages.length > 0 && (
+                  <div className="mb-8 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                    Saved transcript. The agent kept no working context for it, so it can be read but not
+                    continued.{" "}
+                    <button onClick={() => router.push("/chat")} className="font-medium text-brand hover:underline">
+                      Start a new chat
+                    </button>
+                  </div>
+                )}
+                {current.messages.map((m, i) => {
+                  const last = i === current.messages.length - 1;
+                  // Provisional text is the live stream's; a `final` snapshot has already replaced it.
+                  const body = last && currentLive?.text && !m.content ? currentLive.text : m.content;
+                  return m.role === "user" ? (
                     <div key={i} className="mb-6 flex justify-end">
                       <p className="max-w-[80%] whitespace-pre-wrap rounded-3xl bg-slate-100 px-5 py-3">{m.content}</p>
                     </div>
                   ) : (
                     <div key={i} className="mb-10 text-[15px] text-slate-800">
-                      {m.content && <Markdown>{m.content}</Markdown>}
-                      {status?.id === current.id && i === current.messages.length - 1 && (
+                      {body && <Markdown>{body}</Markdown>}
+                      {last && currentLive && (
                         <div className="text-sm text-slate-500" aria-live="polite">
-                          <div className="flex items-center gap-2">
-                            <ThinkingOrb
-                              state={status.tool ? "searching" : status.notice ? "connecting" : "solving"}
-                              size={20}
-                              theme="light"
-                            />
-                            {status.tool ? `${toolLabel(status.tool)}…` : "Thinking…"}
-                          </div>
-                          {/* Why the stream is quiet: provider retry, fallback switch, compaction. */}
-                          {status.notice && <p className="mt-1 pl-7 text-xs text-slate-400">{status.notice}</p>}
+                          {currentLive.streaming && (
+                            <div className="flex items-center gap-2">
+                              <ThinkingOrb
+                                state={currentLive.tools.length ? "searching" : currentLive.notice ? "connecting" : "solving"}
+                                size={20}
+                                theme="light"
+                              />
+                              {currentLive.tools.length
+                                ? `${toolLabel(currentLive.tools.at(-1)!.name)}…`
+                                : current.turn?.stopRequested
+                                  ? "Stopping…"
+                                  : "Thinking…"}
+                            </div>
+                          )}
+                          {/* Why the stream is quiet, or why observation stopped. */}
+                          {currentLive.notice && <p className="mt-1 pl-7 text-xs text-slate-400">{currentLive.notice}</p>}
                         </div>
                       )}
                     </div>
-                  ),
+                  );
+                })}
+                {/* Unresolved: the turn is blocked and stays visible across reloads. Rechecking is
+                    safe; acknowledging forfeits the lost result and does NOT re-ask the question. */}
+                {current.turn?.status === "unknown" && (
+                  <div className="mb-8 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                    <p className="font-medium">The agent backend restarted and cannot say whether this finished.</p>
+                    <p className="mt-1 text-amber-800">
+                      This chat is blocked until it is settled, so the same question is never run twice. Recheck
+                      first — the answer may still arrive.
+                    </p>
+                    <div className="mt-3 flex gap-3">
+                      <button
+                        onClick={() => recheck(currentId!)}
+                        className="rounded-full bg-white px-3 py-1 font-medium ring-1 ring-amber-300 hover:bg-amber-100"
+                      >
+                        Recheck
+                      </button>
+                      <button
+                        onClick={acknowledge}
+                        className="rounded-full px-3 py-1 font-medium underline hover:text-amber-700"
+                      >
+                        Acknowledge as lost
+                      </button>
+                    </div>
+                  </div>
                 )}
                 <div ref={bottom} />
               </div>

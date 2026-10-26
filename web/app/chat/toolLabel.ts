@@ -6,6 +6,7 @@ const TOOL_LABELS: Record<string, string> = {
   status: "Checking the catalogue",
   get_dataset_schema: "Reading the schema",
   load_dataset: "Loading the data",
+  run_sql: "Querying with SQL",
   run_pandas: "Running pandas",
   make_chart: "Drawing a chart",
 };
