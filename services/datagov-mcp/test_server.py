@@ -500,3 +500,98 @@ def test_initiate_ready_url_is_used(tmp_path, monkeypatch):
     monkeypatch.setattr(datagov, 'request', request)
     assert datagov.download_dataset(GEO, tmp_path / 'file')
     assert len(calls) == 2
+
+
+XLSX = 'd_b5802b76f409764c16dde4bf2feb19cd'
+
+
+def xlsx_source(monkeypatch, rows, change=None):
+    from openpyxl import Workbook
+    monkeypatch.setattr(datagov, 'dataset_metadata', lambda d: {'format': 'XLSX'})
+    monkeypatch.setattr(datagov, 'get_rows', lambda *a, **k: pytest.fail('XLSX requested paging'))
+    def download(did, path):
+        book = Workbook()
+        for row in rows:
+            book.active.append(row)
+        if change:
+            change(book)
+        book.save(path)
+        book.close()
+        return True
+    monkeypatch.setattr(datagov, 'download_dataset', download)
+
+
+def test_xlsx_roundtrip(disk_cache, monkeypatch):
+    from datetime import datetime
+    from server import run_sql
+    rows = [[' ID ', 'n', 'flag', 'when', 'blank'],
+            ['001', 2.5, True, datetime(2020, 1, 2, 3, 4), None],
+            [None]*5, ['001', 2.5, True, datetime(2020, 1, 2, 3, 4), None]]
+    xlsx_source(monkeypatch, rows, lambda b: setattr(b.active.row_dimensions[4], 'hidden', True))
+    schema = get_dataset_schema(XLSX)
+    assert schema['status'] == 'ok' and schema['format'] == 'XLSX'
+    assert schema['sheet'] == 'Sheet' and schema['rows'] == 2
+    assert schema['sampleRows'][0] == {' ID ': '001', 'n': '2.5', 'flag': 'true', 'when': '2020-01-02T03:04:00', 'blank': None}
+    assert load_dataset(XLSX)['cached'] and load_dataset(XLSX)['sheet'] == 'Sheet'
+    monkeypatch.setattr(datagov, 'download_dataset', lambda *a: pytest.fail('cache missed'))
+    assert run_sql('SELECT count(*), SUM(TRY_CAST(n AS DOUBLE)) FROM dataset_0', [XLSX])['rows'] == [[2, 5.0]]
+    assert run_sql("SELECT * FROM read_csv('/etc/passwd')", [XLSX])['status'] == 'error'
+
+
+@pytest.mark.parametrize('rows', [[], [[None]], [['a', None, 'c']], [['a', 'A']], [[1]], [['a'], [1, 2]], [['a'], ['=1+1']], [['a'], ['#DIV/0!']]])
+def test_xlsx_invalid_atomic(disk_cache, monkeypatch, rows):
+    xlsx_source(monkeypatch, rows)
+    assert load_dataset(XLSX)['error_code'] == 'INVALID_XLSX'
+    assert not list(disk_cache.glob('xlsx-v1/*'))
+
+
+@pytest.mark.parametrize('hidden', [False, True])
+def test_xlsx_multiple_sheets(disk_cache, monkeypatch, hidden):
+    def change(book):
+        sheet = book.create_sheet('extra')
+        if hidden:
+            sheet.sheet_state = 'hidden'
+    xlsx_source(monkeypatch, [['a'], [1]], change)
+    r = load_dataset(XLSX)
+    assert r['error_code'] == 'UNSUPPORTED_WORKBOOK' and not r['retryable']
+    assert 'extra' in r['message'] and '2' in r['message']
+
+
+def test_xlsx_header_only(disk_cache, monkeypatch):
+    xlsx_source(monkeypatch, [['a', 'b', None]])
+    r = get_dataset_schema(XLSX)
+    assert r['rows'] == 0 and r['sampleRows'] == []
+    assert [c['name'] for c in r['columns']] == ['a', 'b']
+
+
+def test_xlsx_batches(disk_cache, monkeypatch):
+    from server import run_sql, run_pandas
+    xlsx_source(monkeypatch, [['n']] + [[i] for i in range(10001)])
+    assert load_dataset(XLSX)['rows'] == 10001
+    assert run_sql('SELECT SUM(TRY_CAST(n AS BIGINT)) FROM dataset_0', [XLSX])['rows'] == [[50005000]]
+    assert run_pandas('result = len(df)', [XLSX], sql='SELECT * FROM dataset_0')['status'] == 'error'
+
+
+@pytest.mark.parametrize('mode', ['corrupt', 'unavailable', 'broken'])
+def test_xlsx_download_failures(disk_cache, monkeypatch, mode):
+    xlsx_source(monkeypatch, [])
+    def download(did, path):
+        if mode == 'unavailable':
+            return False
+        with open(path, 'w') as f:
+            f.write('invalid workbook')
+        if mode == 'broken':
+            raise OSError('disk failed')
+        return True
+    monkeypatch.setattr(datagov, 'download_dataset', download)
+    r = load_dataset(XLSX)
+    assert r['status'] == 'error'
+    assert r['error_code'] == {'corrupt': 'INVALID_XLSX', 'unavailable': 'DOWNLOAD_UNAVAILABLE', 'broken': 'OSError'}[mode]
+    assert not list(disk_cache.glob('xlsx-v1/*'))
+
+
+@pytest.mark.parametrize('fmt', ['API', 'PDF'])
+def test_api_pdf_unsupported(disk_cache, monkeypatch, fmt):
+    monkeypatch.setattr(datagov, 'dataset_metadata', lambda d: {'format': fmt})
+    assert get_dataset_schema(XLSX)['error_code'] == 'UNSUPPORTED_FORMAT'
+    assert load_dataset(XLSX)['error_code'] == 'UNSUPPORTED_FORMAT'

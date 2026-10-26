@@ -6,13 +6,9 @@ import ijson
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from dataset_errors import DatasetError
+
 RESERVED = ['__geojson_geometry', '__geojson_geometry_type', '__geojson_id']
-
-
-class DatasetError(ValueError):
-    def __init__(self, code, message):
-        super().__init__(message)
-        self.code = code
 
 
 def invalid(message):

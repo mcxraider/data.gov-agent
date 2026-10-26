@@ -339,7 +339,7 @@ No cache deletion or additional container privileges are required.
 
 ## GeoJSON attribute analysis
 
-The existing dataset tools accept CSV and GeoJSON FeatureCollections. GeoJSON schema inspection
+The existing dataset tools accept CSV, single-sheet XLSX tables, and GeoJSON FeatureCollections. GeoJSON schema inspection
 bulk-downloads and caches the complete file, so the first schema call can be slower. Each feature
 becomes one row; properties keep their names and string values, with nested values encoded as JSON.
 Missing values become SQL null. Numeric values use floating-point parsing: numeric spelling and
@@ -360,3 +360,27 @@ Errors distinguish `INVALID_GEOJSON`, `UNSUPPORTED_FORMAT`, `DOWNLOAD_UNAVAILABL
 `INVALID_UPSTREAM_RESPONSE` (empty or invalid API JSON). GeoJSON never falls back to tabular paging.
 Rebuild the datagov-mcp and hermes images, restart datagov-mcp, and start a fresh Hermes session; corpus
 re-indexing and embedding are unnecessary.
+
+## Supported dataset formats
+
+| Format | Analysis support |
+|---|---|
+| CSV | Supported |
+| GeoJSON | Feature properties and retained geometry JSON; no spatial operations |
+| XLSX | Single-sheet tables only, with headers in row 1 |
+| API | Unsupported; searchable but cannot be loaded for analysis |
+| PDF | Unsupported; searchable but cannot be loaded for analysis |
+
+XLSX schema inspection downloads and caches the complete workbook under `data/cache/parquet/xlsx-v1`.
+Exactly one sheet is required, counting hidden sheets. Headers must be nonempty strings, unique
+case-insensitively. Header spelling and whitespace are preserved. Blank data rows are skipped;
+hidden/filtered rows and duplicates are included. Header-only tables are valid. Formulas, Excel
+error cells, duration cells, ambiguous headers, and populated columns beyond the header are rejected.
+Values are stored as strings, blanks as null, and dates/times as ISO text; Excel display formatting
+is not retained. Text identifiers preserve leading zeros; numeric cell formatting does not.
+
+Errors distinguish `INVALID_XLSX`, `UNSUPPORTED_WORKBOOK`, and `DOWNLOAD_UNAVAILABLE`. Ingestion
+uses read-only workbook iteration, bounded Arrow batches, and atomic cache publication. Workbook
+shared strings and styles still consume memory; the existing 2 GiB container limit applies.
+Caches remain snapshots without freshness checks. Rebuild datagov-mcp and hermes, restart the
+service, and start a fresh Hermes session; no corpus rebuild is required.

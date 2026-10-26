@@ -109,6 +109,16 @@ output limits never mean a sample was used to compute the answer.
 **Always show the SQL and any Python beside the answer**, together with dataset IDs and
 relevant exclusions. The officer must be able to inspect and reproduce the calculation.
 
+### XLSX datasets
+
+XLSX schema inspection downloads and caches the complete workbook. Only workbooks with exactly
+one sheet are supported, including hidden sheets in that count. Row 1 supplies the column names;
+values are stored as strings, so use explicit SQL casts. Blank rows are skipped; hidden and
+filtered rows remain included. Formulas, Excel error cells, and ambiguous headers are unsupported.
+Excel display formatting is not retained. On UNSUPPORTED_WORKBOOK, explain the limitation or
+inspect another plausible candidate from the same retrieved results. API and PDF datasets are
+searchable but unsupported for loading and analysis.
+
 ### GeoJSON datasets
 
 The same tools support CSV rows and GeoJSON features. GeoJSON schema inspection downloads and
