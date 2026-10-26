@@ -6,6 +6,7 @@ Two non-obvious things, both measured against production:
     and page 1 is re-served forever. We page with &offset=N instead.
 """
 
+import json
 import os
 import time
 from email.utils import parsedate_to_datetime
@@ -21,6 +22,10 @@ _client = httpx.Client(headers=HEADERS, timeout=120)
 
 
 DOWNLOAD_BASE = "https://api-open.data.gov.sg/v1/public/api"
+
+
+class InvalidUpstreamResponse(ValueError):
+    """The API returned an empty or invalid JSON response."""
 
 
 def _delay(response, attempt):
@@ -52,7 +57,10 @@ def request(url, *, params=None, destination=None, deadline=None, authenticated=
                             output.write(chunk)
                     return None
                 response.read()
-                return response.json()
+                try:
+                    return response.json()
+                except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+                    raise InvalidUpstreamResponse("Upstream API returned empty or invalid JSON") from exc
         except (httpx.TransportError, httpx.HTTPStatusError) as exc:
             if isinstance(exc, httpx.HTTPStatusError) and response.status_code != 429 and response.status_code < 500:
                 raise
@@ -68,13 +76,16 @@ def get(path, **params):
     return request(f"{BASE}{path}", params=params, authenticated=True)
 
 
-def download_csv(dataset_id, destination):
+def download_dataset(dataset_id, destination):
     """Return False when bulk export is unavailable; signed URLs never receive keys."""
     deadline = time.monotonic() + 120
     try:
         try:
-            request(f"{DOWNLOAD_BASE}/datasets/{dataset_id}/initiate-download",
-                    deadline=deadline, authenticated=True)
+            initiated = request(f"{DOWNLOAD_BASE}/datasets/{dataset_id}/initiate-download",
+                                deadline=deadline, authenticated=True)["data"]
+            if initiated.get("url"):
+                request(initiated["url"], destination=destination)
+                return True
         except httpx.HTTPStatusError as exc:
             if exc.response.status_code != 404:
                 raise

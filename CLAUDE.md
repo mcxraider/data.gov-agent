@@ -16,7 +16,8 @@ setup, and the API quirks. This file is only the things that bite while editing.
 |---|---|
 | `services/indexer/build_corpus.py` | One-shot. Writes `data/corpus/<agency>/<d_id>.md`, one per dataset. |
 | `services/datagov-mcp/datagov.py` | The only place that talks HTTP to data.gov.sg. |
-| `services/datagov-mcp/server.py` | FastMCP tools: schema, load, `run_pandas`, `make_chart`. |
+| `services/datagov-mcp/geojson_data.py` | GeoJSON → Parquet conversion; `DatasetError` for structured errors. |
+| `services/datagov-mcp/server.py` | FastMCP tools: schema, load, `run_pandas`, `make_chart`. Handles CSV and GeoJSON. |
 | `services/qmd/index.yml` | qmd collection config. Retrieval behaviour lives here, not in code. |
 | `services/hermes/SOUL.md` | Agent behaviour. Prompt changes go here, never into Python. |
 | `services/hermes/config.yaml` | Provider, tool surface, MCP wiring. Not `hermes tools`. |
@@ -54,7 +55,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 ## Tests
 
 ```bash
-docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # 27, live API
+docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~48, live API
 docker compose run --rm indexer python test_corpus.py                    # 4
 cd web && node --test app/chat/toolLabel.test.ts                         # no runner, Node strips types
 ```

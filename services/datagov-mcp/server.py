@@ -23,6 +23,7 @@ import pandas as pd
 from fastmcp import FastMCP
 
 import datagov
+import geojson_data
 
 CACHE = os.environ.get("PARQUET_DIR", "/data/cache/parquet")
 CHARTS = os.environ.get("CHARTS_DIR", "/data/charts")
@@ -49,18 +50,28 @@ def _connection():
             con.close()
 
 
-def _cached(dataset_id):
+def _cached(dataset_id, metadata=None):
     _validate(dataset_id)
-    root = os.path.join(CACHE, "v2")
+    for version in ('v2', 'geojson-v1'):
+        path = os.path.join(CACHE, version, dataset_id + '.parquet')
+        if os.path.exists(path):
+            return path, True, 'cache'
+    metadata = metadata if metadata is not None else datagov.dataset_metadata(dataset_id)
+    fmt = metadata.get('format', '').upper()
+    if fmt not in ('CSV', 'GEOJSON'):
+        raise geojson_data.DatasetError('UNSUPPORTED_FORMAT', 'Supported dataset formats are CSV and GEOJSON')
+    root = os.path.join(CACHE, 'geojson-v1' if fmt == 'GEOJSON' else 'v2')
     os.makedirs(root, exist_ok=True)
-    path = os.path.join(root, dataset_id + ".parquet")
-    if os.path.exists(path):
-        return path, True, "cache"
+    path = os.path.join(root, dataset_id + '.parquet')
     with tempfile.TemporaryDirectory(dir=root, prefix="ingest-") as work:
         csv = os.path.join(work, "download.csv")
         parquet = os.path.join(work, "dataset.parquet")
         source = "bulk"
-        if datagov.download_csv(dataset_id, csv):
+        if fmt == 'GEOJSON':
+            if not datagov.download_dataset(dataset_id, csv):
+                raise geojson_data.DatasetError('DOWNLOAD_UNAVAILABLE', 'GeoJSON bulk download unavailable; retry later')
+            geojson_data.convert(csv, parquet)
+        elif datagov.download_dataset(dataset_id, csv):
             with _connection() as con:
                 relation = con.read_csv(csv, all_varchar=True)
                 names = [c for c in relation.columns if c != "vault_id"]
@@ -116,6 +127,10 @@ def _safe_message(message):
 
 
 def _error(exc, dataset_ids, stage):
+    if isinstance(exc, (geojson_data.DatasetError, datagov.InvalidUpstreamResponse)):
+        return {"status": "error", "dataset_ids": dataset_ids, "stage": stage,
+                "error_code": exc.code if isinstance(exc, geojson_data.DatasetError) else "INVALID_UPSTREAM_RESPONSE",
+                "retryable": isinstance(exc, datagov.InvalidUpstreamResponse), "message": _safe_message(str(exc))}
     status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
     retryable = isinstance(exc, (httpx.TransportError, TimeoutError)) or status == 429 or (status is not None and status >= 500)
     # Exception text may contain API keys, signed URLs or model-written code.
@@ -201,7 +216,8 @@ def _schema(dataset_id):
     # columnMetadata is keyed by opaque column ids: `order` gives the display
     # order, `metaMapping` holds the name/type per id (`map` is only id->name).
     meta_mapping = cm.get("metaMapping") or {}
-    return {
+    result = {
+        "status": "ok", "format": meta.get("format"),
         "datasetId": dataset_id,
         "name": meta.get("name"),
         "description": (meta.get("description") or "")[:2000],
@@ -222,13 +238,32 @@ def _schema(dataset_id):
             for cid in cm.get("order", list(meta_mapping))
             if (c := meta_mapping.get(cid))
         ],
-        "sampleRows": datagov.get_rows(dataset_id, limit=5),
     }
+    fmt = (meta.get('format') or '').upper()
+    if fmt == 'CSV':
+        result['sampleRows'] = datagov.get_rows(dataset_id, limit=5)
+    elif fmt == 'GEOJSON':
+        path, cached, source = _cached(dataset_id, meta)
+        parquet = pq.ParquetFile(path)
+        declared = {p['attribute']: p for p in (meta.get('geoJsonMetadata') or {}).get('properties', [])}
+        result['columns'] = [{"name": name, "title": declared.get(name, {}).get('description'),
+                              "type": declared.get(name, {}).get('dataType'), "storedType": "string",
+                              "categorical": None} for name in parquet.schema_arrow.names]
+        sample_names = [n for n in parquet.schema_arrow.names if n != '__geojson_geometry']
+        batches = parquet.iter_batches(batch_size=5, columns=sample_names)
+        result.update(rows=parquet.metadata.num_rows, cached=cached, source=source,
+                      sampleRows=next(batches).to_pylist() if parquet.metadata.num_rows else [],
+                      sampleRowsNote='Geometry coordinates omitted from samples; query __geojson_geometry with SQL.',
+                      geometry={"column": "__geojson_geometry", "typeColumn": "__geojson_geometry_type",
+                                "idColumn": "__geojson_id", "encoding": "GeoJSON text", "spatialOperations": False})
+    else:
+        raise geojson_data.DatasetError('UNSUPPORTED_FORMAT', 'Supported dataset formats are CSV and GEOJSON')
+    return result
 
 
 @mcp.tool
 def get_dataset_schema(dataset_id: str) -> dict:
-    """Columns, coverage, types and 5 sample rows. Inspect before loading; check status on failure."""
+    """Columns, coverage, format and up to 5 samples. GeoJSON inspection caches all features; samples omit geometry coordinates. Check status."""
     try:
         return _schema(dataset_id)
     except Exception as exc:
@@ -237,14 +272,15 @@ def get_dataset_schema(dataset_id: str) -> dict:
 
 @mcp.tool
 def load_dataset(dataset_id: str) -> dict:
-    """Cache a complete dataset on disk. Check status before analysis. Source values stay strings."""
+    """Cache complete CSV rows or GeoJSON features on disk. Properties stay strings; geometry is JSON text. Check status before analysis."""
     try:
         path, cached, source = _cached(dataset_id)
         meta = pq.ParquetFile(path)
         return {"status": "ok", "datasetId": dataset_id,
                 "rows": meta.metadata.num_rows, "columns": meta.schema_arrow.names,
                 "dtypes": {c.name: str(c.type) for c in meta.schema_arrow},
-                "cached": cached, "source": source}
+                "cached": cached, "source": source,
+                "format": (meta.schema_arrow.metadata or {}).get(b"format", b"CSV").decode()}
     except Exception as exc:
         return _error(exc, [dataset_id], "load")
 

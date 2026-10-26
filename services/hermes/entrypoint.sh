@@ -44,15 +44,33 @@ fi
 # Per-id, not one bulk `--source` export: bulk export selects through list_prune_candidates, whose
 # WHERE is hard-guarded on `ended_at IS NOT NULL`, and a CLI row is still open when this trap fires
 # — so the run that just finished would be the one session always missing, and `export` has no
-# --include-open. `list` wants `--source cli` (its reader aliases cli -> local); `export --source
-# cli` matches zero rows and still exits 0.
+# --include-open.
+#
+# No --source either. The label depends on how the agent was invoked: a TUI run lands as `local`
+# (which only `--source cli` matches, via the listing reader's alias) while `hermes -z` lands as
+# `oneshot`, so any single value silently drops the other half. This container only ever makes CLI
+# sessions, so an unfiltered listing is both correct and shorter.
 export_cli_sessions() {
-    hermes sessions list --source cli --limit 500 2>/dev/null \
+    hermes sessions list --limit 500 2>/dev/null \
         | awk '{print $NF}' | grep '^local-' \
         | while read -r id; do
             hermes sessions export --format md --session-id "$id" --yes --force \
                 /data/runs/cli >/dev/null 2>&1 || true
         done
+    rename_by_sgt
+}
+
+# The md writer names files by session id, which sorts by nothing useful. Prefix each with its
+# SG-local creation time (read back out of the frontmatter) so a plain file listing is chronological.
+# The glob only matches unprefixed names, and created_at never changes, so a re-export's prefix is
+# the same string and `mv -f` overwrites in place instead of accumulating copies.
+rename_by_sgt() {
+    for f in /data/runs/cli/local-*.md; do
+        [ -e "$f" ] || continue
+        created=$(sed -n 's/^created_at: "\(.*\)"$/\1/p' "$f" | head -1)
+        ts=$(TZ=Asia/Singapore date -d "$created" +%Y%m%d-%H%M%S 2>/dev/null) || continue
+        [ -n "$ts" ] && mv -f "$f" "/data/runs/cli/$ts-$(basename "$f")"
+    done
 }
 if [ -d /data/runs/cli ]; then
     trap export_cli_sessions EXIT INT TERM

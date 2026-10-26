@@ -1,0 +1,14 @@
+ Container wog-datagov-agent-qmd-1 Running 
+ Container wog-datagov-agent-datagov-mcp-1 Running 
+ Container wog-datagov-agent-indexer-1 Starting 
+ Container wog-datagov-agent-indexer-1 Started 
+ Container wog-datagov-agent-indexer-1 Waiting 
+ Container wog-datagov-agent-indexer-1 Exited 
+ Container wog-datagov-agent-qmd-1 Waiting 
+ Container wog-datagov-agent-datagov-mcp-1 Waiting 
+ Container wog-datagov-agent-datagov-mcp-1 Healthy 
+ Container wog-datagov-agent-qmd-1 Healthy 
+ Container wog-datagov-agent-hermes-run-06775e3253da Creating 
+ Container wog-datagov-agent-hermes-run-06775e3253da Created 
+Error: Gateway connection failed; no local fallback
+

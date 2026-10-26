@@ -158,11 +158,11 @@ def test_bulk_cache_preserves_values_and_reuses(disk_cache, monkeypatch):
         with open(path, "w") as f:
             f.write('id,label,value\n001,"hello, world",2\n002,other,\n')
         return True
-    monkeypatch.setattr(datagov, "download_csv", download)
+    monkeypatch.setattr(datagov, "download_dataset", download)
     first = load_dataset(HDB)
     assert first["status"] == "ok" and first["rows"] == 2
     assert first["source"] == "bulk" and not first["cached"]
-    monkeypatch.setattr(datagov, "download_csv", lambda *a: pytest.fail("cache missed"))
+    monkeypatch.setattr(datagov, "download_dataset", lambda *a: pytest.fail("cache missed"))
     assert load_dataset(HDB)["cached"]
     from server import run_sql
     result = run_sql('SELECT * FROM dataset_0 ORDER BY id', [HDB])
@@ -184,7 +184,7 @@ def test_adaptive_pages_retry_same_offset(monkeypatch):
 
 
 def test_paginated_cache_types_and_failure_cleanup(disk_cache, monkeypatch):
-    monkeypatch.setattr(datagov, "download_csv", lambda *a: False)
+    monkeypatch.setattr(datagov, "download_dataset", lambda *a: False)
     monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[{"id": "001", "v": None}], [{"id": "002", "v": "2"}]]))
     assert load_dataset(HDB)["source"] == "pagination"
     from server import run_sql
@@ -200,15 +200,15 @@ def test_paginated_cache_types_and_failure_cleanup(disk_cache, monkeypatch):
 
 
 def test_empty_cache_retains_schema(disk_cache, monkeypatch):
-    monkeypatch.setattr(datagov, "download_csv", lambda *a: False)
+    monkeypatch.setattr(datagov, "download_dataset", lambda *a: False)
     monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[]]))
-    monkeypatch.setattr(datagov, "dataset_metadata", lambda d: {"columnMetadata": {"metaMapping": {"x": {"name": "id"}}}})
+    monkeypatch.setattr(datagov, "dataset_metadata", lambda d: {"format": "CSV", "columnMetadata": {"metaMapping": {"x": {"name": "id"}}}})
     info = load_dataset(HDB)
     assert info["rows"] == 0 and info["columns"] == ["id"]
 
 
 def test_sql_limits_security_and_pandas(disk_cache, monkeypatch):
-    monkeypatch.setattr(datagov, "download_csv", lambda *a: False)
+    monkeypatch.setattr(datagov, "download_dataset", lambda *a: False)
     monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[{"id": str(i)} for i in range(10001)]]))
     from server import run_sql, run_pandas
     result = run_sql("SELECT * FROM dataset_0", [HDB])
@@ -231,7 +231,7 @@ def test_direct_poll_fallback_and_no_key_to_signed_url(tmp_path, monkeypatch):
         if url.endswith("poll-download"):
             return {"data": {"url": "https://example.org/signed"}}
     monkeypatch.setattr(datagov, "request", request)
-    assert datagov.download_csv(HDB, str(tmp_path / "download"))
+    assert datagov.download_dataset(HDB, str(tmp_path / "download"))
     assert len(calls) == 3 and not calls[-1][1].get("authenticated", False)
 
 
@@ -323,14 +323,14 @@ def test_poll_deadline_is_bounded(tmp_path, monkeypatch):
     monkeypatch.setattr(datagov.time, 'monotonic', lambda: elapsed[0])
     monkeypatch.setattr(datagov.time, 'sleep', lambda n: elapsed.__setitem__(0, elapsed[0] + n))
     monkeypatch.setattr(datagov, 'request', lambda *a, **k: {'data': {'status': 'PENDING'}})
-    assert not datagov.download_csv(HDB, tmp_path / 'unused')
+    assert not datagov.download_dataset(HDB, tmp_path / 'unused')
     assert elapsed[0] == 120
 
 
 def test_chart_uses_sql_result(disk_cache, tmp_path, monkeypatch):
     from server import make_chart
     monkeypatch.setattr('server.CHARTS', str(tmp_path / 'charts'))
-    monkeypatch.setattr(datagov, 'download_csv', lambda *a: False)
+    monkeypatch.setattr(datagov, 'download_dataset', lambda *a: False)
     monkeypatch.setattr(datagov, 'iter_rows', lambda d: iter([[{'x': '1'}, {'x': '2'}]]))
     result = make_chart('df.plot.bar(x="x", y="n")', [HDB], sql='SELECT x, count(*) AS n FROM dataset_0 GROUP BY x')
     assert result['status'] == 'ok' and os.path.exists(result['chart'])
@@ -350,3 +350,153 @@ def test_failed_stream_restarts_file(tmp_path, monkeypatch):
     target = tmp_path / 'download.csv'
     datagov.request('https://example.org/file', destination=target)
     assert len(attempts) == 2 and target.read_bytes() == b'complete'
+
+
+@pytest.fixture(autouse=True)
+def offline_metadata(request, monkeypatch):
+    if not request.node.get_closest_marker('live'):
+        monkeypatch.setattr(datagov, 'dataset_metadata', lambda d: {'format': 'CSV'})
+
+
+GEO = 'd_16b157c52ed637edd6ba1232e026258d'
+
+
+def geo_source(monkeypatch, document):
+    import json
+    monkeypatch.setattr(datagov, 'dataset_metadata', lambda d: {'format': 'GEOJSON', 'name': 'features'})
+    def download(did, path):
+        with open(path, 'w') as f:
+            f.write(document if isinstance(document, str) else json.dumps(document))
+        return True
+    monkeypatch.setattr(datagov, 'download_dataset', download)
+    monkeypatch.setattr(datagov, 'get_rows', lambda *a, **k: pytest.fail('GeoJSON requested tabular rows'))
+
+
+def feature(properties=None, geometry=None, **extra):
+    return dict(type='Feature', properties=properties, geometry=geometry, **extra)
+
+
+def collection(features):
+    return dict(type='FeatureCollection', features=features)
+
+
+def test_geojson_roundtrip(disk_cache, monkeypatch):
+    import json
+    from server import run_sql
+    geometries = [
+        {'type': 'Point', 'coordinates': [103.1, 1.2]},
+        {'type': 'Polygon', 'coordinates': [[[0, 0], [1, 0], [1, 1], [0, 0]]]},
+        {'type': 'MultiPolygon', 'coordinates': []},
+        {'type': 'GeometryCollection', 'geometries': [{'type': 'Point', 'coordinates': [1, 2]}]},
+        None,
+    ]
+    features = [feature({'code': '001', 'n': 2, 'nested': {'x': [1, True]}}, g, id=i)
+                for i, g in enumerate(geometries)]
+    features[-1]['properties'] = {'late': 'yes', 'code': None}
+    geo_source(monkeypatch, collection(features))
+    schema = get_dataset_schema(GEO)
+    assert schema['status'] == 'ok' and schema['format'] == 'GEOJSON'
+    assert schema['rows'] == 5 and schema['source'] == 'bulk'
+    assert 'late' in [c['name'] for c in schema['columns']]
+    assert '__geojson_geometry' not in schema['sampleRows'][0]
+    assert schema['sampleRows'][0]['code'] == '001'
+    assert load_dataset(GEO)['cached']
+    monkeypatch.setattr(datagov, 'download_dataset', lambda *a: pytest.fail('cache missed'))
+    r = run_sql('SELECT code, n, nested, __geojson_geometry, __geojson_id FROM dataset_0', [GEO])
+    assert r['status'] == 'ok' and len(r['rows']) == 5
+    assert r['rows'][0][:2] == ['001', '2']
+    assert json.loads(r['rows'][0][2]) == {'x': [1, True]}
+    assert json.loads(r['rows'][0][3]) == geometries[0]
+    assert r['rows'][0][4] == '0' and r['rows'][-1][0] is None
+    assert run_sql('SELECT count(*) FROM dataset_0', [GEO])['rows'] == [[5]]
+    assert run_sql("SELECT * FROM read_csv('/etc/passwd')", [GEO])['status'] == 'error'
+
+
+@pytest.mark.parametrize('features', [[], [feature()], [feature({'x': 'a'}), feature({'x': 'a'})]])
+def test_geojson_empty_null_duplicates(disk_cache, monkeypatch, features):
+    geo_source(monkeypatch, collection(features))
+    assert load_dataset(GEO)['rows'] == len(features)
+
+
+@pytest.mark.parametrize('document', [
+    {'type': 'Point', 'coordinates': [1, 2]},
+    {'type': 'FeatureCollection', 'features': {}},
+    collection([feature({'__geojson_geometry': 'bad'})]),
+    collection([feature({'A': 1}), feature({'a': 2})]),
+    collection([feature([], None)]),
+    collection([feature({}, {'type': 'Point', 'coordinates': ['a', 2]})]),
+    collection([feature({}, {'type': 'GeometryCollection', 'geometries': [None]})]),
+    collection([{'type': 'Feature', 'properties': {}}]),
+    '{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":null}',
+])
+def test_geojson_invalid_atomic(disk_cache, monkeypatch, document):
+    geo_source(monkeypatch, document)
+    result = load_dataset(GEO)
+    assert result['error_code'] == 'INVALID_GEOJSON' and not result['retryable']
+    assert not list(disk_cache.glob('geojson-v1/*.parquet'))
+    assert not list(disk_cache.glob('geojson-v1/ingest-*'))
+
+
+def test_geojson_bulk_required(disk_cache, monkeypatch):
+    geo_source(monkeypatch, collection([]))
+    monkeypatch.setattr(datagov, 'download_dataset', lambda *a: False)
+    assert load_dataset(GEO)['error_code'] == 'DOWNLOAD_UNAVAILABLE'
+
+
+@pytest.mark.parametrize('content', [b'', b'not json'])
+def test_invalid_api_json(monkeypatch, content):
+    monkeypatch.setattr(datagov, '_client', httpx.Client(transport=httpx.MockTransport(
+        lambda r: httpx.Response(200, content=content))))
+    monkeypatch.setattr(datagov, 'dataset_metadata', lambda d: datagov.get('/metadata'))
+    result = get_dataset_schema(GEO)
+    assert result['error_code'] == 'INVALID_UPSTREAM_RESPONSE' and result['retryable']
+
+
+def test_unsupported_format(disk_cache, monkeypatch):
+    monkeypatch.setattr(datagov, 'dataset_metadata', lambda d: {'format': 'KML'})
+    assert load_dataset(GEO)['error_code'] == 'UNSUPPORTED_FORMAT'
+
+
+@live
+def test_live_geojson_schema_and_sql(disk_cache):
+    from server import run_sql
+    s = get_dataset_schema(GEO)
+    assert s['status'] == 'ok' and s['format'] == 'GEOJSON'
+    assert {'BLK_NO', 'POSTAL_COD', '__geojson_geometry'} <= {c['name'] for c in s['columns']}
+    assert s['sampleRows'][0]['__geojson_geometry_type']
+    assert load_dataset(GEO)['cached']
+    assert run_sql('SELECT count(*) FROM dataset_0', [GEO])['rows'] == [[s['rows']]]
+    assert run_sql('SELECT BLK_NO, POSTAL_COD, __geojson_geometry FROM dataset_0 LIMIT 1', [GEO])['status'] == 'ok'
+
+
+def test_geojson_multiple_batches_and_pandas_limit(disk_cache, monkeypatch):
+    from server import run_pandas, run_sql
+    geo_source(monkeypatch, collection([feature({'n': i}) for i in range(10001)]))
+    assert load_dataset(GEO)['rows'] == 10001
+    assert run_sql('SELECT SUM(TRY_CAST(n AS BIGINT)) FROM dataset_0', [GEO])['rows'] == [[50005000]]
+    assert run_pandas('result = len(df)', [GEO], sql='SELECT * FROM dataset_0')['status'] == 'error'
+    assert run_pandas('result = int(df.n.iloc[0])', [GEO], sql='SELECT COUNT(*) AS n FROM dataset_0')['result'] == '10001'
+
+
+def test_geojson_download_failure_cleanup(disk_cache, monkeypatch):
+    geo_source(monkeypatch, collection([]))
+    def broken(did, path):
+        with open(path, 'w') as f:
+            f.write('partial')
+        raise OSError('download failed')
+    monkeypatch.setattr(datagov, 'download_dataset', broken)
+    assert load_dataset(GEO)['status'] == 'error'
+    assert not list(disk_cache.glob('geojson-v1/*'))
+
+
+def test_initiate_ready_url_is_used(tmp_path, monkeypatch):
+    calls = []
+    def request(url, **kwargs):
+        calls.append((url, kwargs))
+        if url.endswith('initiate-download'):
+            return {'data': {'url': 'https://example.org/signed'}}
+        assert url == 'https://example.org/signed'
+        assert not kwargs.get('authenticated')
+    monkeypatch.setattr(datagov, 'request', request)
+    assert datagov.download_dataset(GEO, tmp_path / 'file')
+    assert len(calls) == 2

@@ -8,6 +8,7 @@ dependencies = [
     "pandas>=2.2",
     "matplotlib>=3.9",
     "duckdb>=1.4,<2",
+    "ijson>=3.4,<4",
     "pyarrow>=17",
 ]
 

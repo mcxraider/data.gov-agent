@@ -87,7 +87,10 @@ The analysis tools are deferred. Discover "dataset schema load SQL pandas chart"
 `tool_search`, then describe any missing tools by name: `get_dataset_schema`, `load_dataset`,
 `run_sql`, `run_pandas`, `make_chart`.
 
-1. Inspect `get_dataset_schema(dataset_id)`: confirm columns and date coverage first.
+1. Inspect `get_dataset_schema(dataset_id)`: confirm the actual columns support the requested
+   measure. If fields are missing, inspect another plausible candidate from the same retrieved
+   results before asking for clarification; keep the one-query retrieval rule. Coverage dates
+   describe the published dataset, and need not bound historical year values inside its rows.
 2. Call `load_dataset(dataset_id)` and check `status`. The service downloads the complete
    dataset, retries failures, and caches it on disk. Source values remain strings.
 3. Use `run_sql(sql, dataset_ids)` for filtering and aggregation. Views are `dataset_0`,
@@ -105,6 +108,19 @@ output limits never mean a sample was used to compute the answer.
 
 **Always show the SQL and any Python beside the answer**, together with dataset IDs and
 relevant exclusions. The officer must be able to inspect and reproduce the calculation.
+
+### GeoJSON datasets
+
+The same tools support CSV rows and GeoJSON features. GeoJSON schema inspection downloads and
+caches the complete source, then returns properties, feature count, and up to five samples with
+geometry coordinates omitted. A feature count is not automatically a building count: confirm
+what each feature represents and whether the required properties exist.
+
+Properties retain their original column names and are stored as strings; use quoted SQL
+identifiers and explicit casts. Nested objects and arrays are JSON text. Geometry is retained as
+JSON text in `__geojson_geometry`, its type in `__geojson_geometry_type`, and the optional feature
+ID as JSON text in `__geojson_id`. SQL can inspect JSON attributes. Spatial joins, distances, CRS
+transformations, and maps are unsupported; explain that limit when relevant.
 
 ### Loading or analysis failures
 

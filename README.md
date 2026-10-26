@@ -217,7 +217,7 @@ The API tests run against **live** data.gov.sg on purpose — the paging bug bel
 kind of thing a fixture hides.
 
 ```bash
-docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # 27; gateway test skips here, model keys belong to Hermes
+docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~48; gateway test skips here, model keys belong to Hermes
 docker compose run --rm indexer python test_corpus.py                    # 4 tests
 cd web && node --test app/chat/toolLabel.test.ts                         # tool-name labels
 ```
@@ -336,3 +336,27 @@ message. Let the service handle downloading; the agent must not improvise HTTP r
 
 After changes, rebuild/restart `datagov-mcp` and start a new Hermes session to refresh SOUL.
 No cache deletion or additional container privileges are required.
+
+## GeoJSON attribute analysis
+
+The existing dataset tools accept CSV and GeoJSON FeatureCollections. GeoJSON schema inspection
+bulk-downloads and caches the complete file, so the first schema call can be slower. Each feature
+becomes one row; properties keep their names and string values, with nested values encoded as JSON.
+Missing values become SQL null. Numeric values use floating-point parsing: numeric spelling and
+arbitrary decimal precision are not preserved; string identifiers keep leading zeros.
+
+Geometry is JSON text in `__geojson_geometry`, its type is in `__geojson_geometry_type`, and the
+optional feature ID is JSON text in `__geojson_id`. Schema samples omit geometry coordinates.
+Feature counts are not necessarily counts of buildings or other real-world entities. SQL attribute
+analysis is supported; spatial operations, CRS transformations, and maps are not.
+
+GeoJSON caches use `data/cache/parquet/geojson-v1`, with format/version metadata and atomic
+publication after complete validation. Existing CSV caches remain in `v2`. Both are snapshots,
+without freshness checks. Ingestion streams two passes and bounded batches; memory still depends
+on the largest individual feature. Property names with the reserved `__geojson_` prefix or
+case-insensitive collisions are rejected. Geometry structure is checked, not topology.
+
+Errors distinguish `INVALID_GEOJSON`, `UNSUPPORTED_FORMAT`, `DOWNLOAD_UNAVAILABLE`, and retryable
+`INVALID_UPSTREAM_RESPONSE` (empty or invalid API JSON). GeoJSON never falls back to tabular paging.
+Rebuild the datagov-mcp and hermes images, restart datagov-mcp, and start a fresh Hermes session; corpus
+re-indexing and embedding are unnecessary.
