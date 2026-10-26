@@ -1,51 +1,33 @@
 "use client";
 
-import { ImageGeneration, type ImageGenerationHandle } from "img-fx";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-// Gradient sweep while the chart downloads, dissolve it in once loaded, then hand over to a plain <img>
-// (alt text, right-click save, natural size).
+// Pulsing placeholder until the chart downloads, then the plain <img>.
 function ChartImage({ src, alt }: { src: string; alt: string }) {
-  const ref = useRef<ImageGenerationHandle>(null);
-  const [shown, setShown] = useState(false);
-  const [ratio, setRatio] = useState<number>();
-  // eslint-disable-next-line @next/next/no-img-element
-  if (shown) return <img src={src} alt={alt} className="my-4 rounded-lg border border-slate-200" />;
+  const [loaded, setLoaded] = useState(false);
   return (
-    <ImageGeneration
-      ref={ref}
-      preset="sweep-gradient"
-      theme="light"
-      images={[src]}
-      onCycle={(e) => e.phase === "visible" && setShown(true)}
-      className="my-4 block w-full"
-    >
-      {/* 16:9 while loading (make_chart output runs ~1.8:1); snaps to the real ratio before the reveal so it isn't cropped. */}
-      <div
-        role="img"
-        aria-label={alt || "Loading chart"}
-        aria-busy
-        style={{ aspectRatio: ratio ?? 16 / 9 }}
-        className="w-full rounded-lg border border-slate-200"
-      />
-      {/* Probe: start the reveal only once the bytes are here; on error fall back to the broken-image <img>. */}
+    <>
+      {!loaded && (
+        <div
+          role="img"
+          aria-label={alt || "Loading chart"}
+          aria-busy
+          className="my-4 aspect-video w-full animate-pulse rounded-lg border border-slate-200 bg-slate-100"
+        />
+      )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
-        alt=""
-        hidden
-        onLoad={(e) => {
-          const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
-          if (w && h) setRatio(w / h);
-          // Next frame, so the card has its final size before the reveal samples it.
-          requestAnimationFrame(() => ref.current?.triggerReveal({ hold: "manual" }));
-        }}
-        onError={() => setShown(true)}
+        alt={alt}
+        hidden={!loaded}
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        className="my-4 rounded-lg border border-slate-200"
       />
-    </ImageGeneration>
+    </>
   );
 }
 
