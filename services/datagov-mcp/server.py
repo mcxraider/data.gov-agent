@@ -2,6 +2,8 @@
 
 import io
 import os
+import threading
+from datetime import UTC, datetime
 import traceback
 import uuid
 import re
@@ -32,6 +34,19 @@ CHARTS = os.environ.get("CHARTS_DIR", "/data/charts")
 
 mcp = FastMCP("datagov")
 
+# `redirect_stdout` and matplotlib's current figure are process-global, so two tool calls in the
+# same process cannot both be inside _run: one call's prints land in the other's stdout, and one
+# chart saves the other's figure. One live Hermes run does NOT mean one tool call at a time —
+# parallel-safe MCP tools are invoked concurrently.
+#
+# Reentrant because make_chart holds it across close/execute/save/cleanup and run_pandas takes it
+# again underneath.
+#
+# ponytail: one global lock, so concurrent analysis serializes rather than running in parallel.
+# A per-call subprocess would restore parallelism (and give real resource isolation) if the wait
+# ever matters; correctness first.
+_EXEC_LOCK = threading.RLock()
+
 
 def _validate(dataset_id):
     if not re.fullmatch(r"d_[0-9a-f]{32}", dataset_id):
@@ -53,6 +68,17 @@ def _connection():
 
 
 def _cached(dataset_id, metadata=None):
+    """Path to the dataset's parquet, ingesting it first if absent.
+
+    Completeness IS guaranteed: ingestion writes into a temporary directory and publishes with
+    one `os.replace`, so a failed or truncated download leaves no file to find — a cache hit is
+    always a whole dataset. (The older truncated-cache bug wrote in place.)
+
+    Freshness is NOT. An existing file is returned without asking data.gov.sg whether the source
+    changed since, so a hit can be arbitrarily stale. `load_dataset` reports when this copy was
+    ingested so an answer can be honest about it; deleting `data/cache/parquet` forces a reload.
+    Revalidating against `lastUpdatedAt` would be the fix, at one metadata call per load.
+    """
     _validate(dataset_id)
     for version in ('v2', 'geojson-v1', 'xlsx-v1'):
         path = os.path.join(CACHE, version, dataset_id + '.parquet')
@@ -181,6 +207,12 @@ def _fmt(value):
 
 
 def _run(code, dataset_ids, sql=None):
+    """exec model-written pandas with the datasets bound, one call at a time. See _EXEC_LOCK."""
+    with _EXEC_LOCK:
+        return _run_unlocked(code, dataset_ids, sql)
+
+
+def _run_unlocked(code, dataset_ids, sql=None):
     """exec model-written pandas with the datasets bound. Returns (out, result, err).
 
     ponytail: in-process exec; the container is the sandbox. It holds no model
@@ -292,6 +324,9 @@ def load_dataset(dataset_id: str) -> dict:
                 "rows": meta.metadata.num_rows, "columns": meta.schema_arrow.names,
                 "dtypes": {c.name: str(c.type) for c in meta.schema_arrow},
                 "cached": cached, "source": source,
+                # When this copy was ingested. Nothing revalidates it against data.gov.sg, so an
+                # old date is the only signal that an answer may be out of date.
+                "cachedAt": datetime.fromtimestamp(os.path.getmtime(path), UTC).isoformat(timespec="seconds"),
                 "format": (meta.schema_arrow.metadata or {}).get(b"format", b"CSV").decode(),
                 **({"sheet": meta.schema_arrow.metadata[b"sheet"].decode()}
                    if b"sheet" in (meta.schema_arrow.metadata or {}) else {})}
@@ -337,17 +372,21 @@ def make_chart(code: str, dataset_ids: list[str], sql: str | None = None) -> dic
     """
     try:
         os.makedirs(CHARTS, exist_ok=True)
-        plt.close("all")
-        result = run_pandas(code, dataset_ids, sql)
-        path = None
-        if result["status"] == "ok" and plt.get_fignums():
-            path = os.path.join(CHARTS, f"{uuid.uuid4().hex[:12]}.png")
-            plt.savefig(path, dpi=120, bbox_inches="tight")
-        return {**result, "chart": path}
+        # The whole sequence is one critical section: a concurrent call's plt.close("all") between
+        # this exec and the savefig would discard this chart's figure (or save it to both files).
+        with _EXEC_LOCK:
+            try:
+                plt.close("all")
+                result = run_pandas(code, dataset_ids, sql)
+                path = None
+                if result["status"] == "ok" and plt.get_fignums():
+                    path = os.path.join(CHARTS, f"{uuid.uuid4().hex[:12]}.png")
+                    plt.savefig(path, dpi=120, bbox_inches="tight")
+                return {**result, "chart": path}
+            finally:
+                plt.close("all")
     except Exception as exc:
         return {**_error(exc, dataset_ids, "chart"), "chart": None}
-    finally:
-        plt.close("all")
 
 
 

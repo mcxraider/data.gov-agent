@@ -42,6 +42,80 @@ def test_run_binds_dfs_for_multiple(monkeypatch):
     assert err is None and "d_a" in out and "d_b" in out
 
 
+# --- offline: concurrent tool calls ---------------------------------------
+#
+# One live Hermes run does not mean one tool call at a time: redirect_stdout and matplotlib's
+# current figure are process-global, so these are the tests that stop two answers mixing.
+
+
+def test_concurrent_pandas_outputs_do_not_mix(monkeypatch):
+    """Two run_pandas calls in flight at once must each get their own stdout."""
+    import threading
+    monkeypatch.setattr("server._frame", lambda d: pd.DataFrame({"a": [1]}))
+    results = {}
+
+    def call(tag):
+        # The sleep inside the exec widens the window redirect_stdout is active.
+        out, _, err = _run(f"import time\nprint('{tag}')\ntime.sleep(0.05)\nprint('{tag}')", ["d_x"])
+        results[tag] = (out, err)
+
+    threads = [threading.Thread(target=call, args=(t,)) for t in ("alpha", "beta")]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    for tag, (out, err) in results.items():
+        assert err is None, err
+        assert out.split() == [tag, tag], f"{tag} saw another call's stdout: {out!r}"
+
+
+def test_concurrent_charts_each_save_their_own_figure(monkeypatch, tmp_path):
+    """A second make_chart must not destroy the figure the first one is about to save.
+
+    Handshaked, not timed: the quick call is forced to run its whole close/plot/save/cleanup
+    sequence while the slow call sits between plotting and savefig. Without the critical section
+    the slow call gets `chart: None` — its figure was closed underneath it — so a timing-based
+    version of this test passes by luck. Events hang off `pd` because exec() gives the model's
+    code its own globals: only the names _run binds (pd, plt, df) are reachable inside.
+    """
+    import threading
+    from server import make_chart
+    monkeypatch.setattr("server.CHARTS", str(tmp_path / "charts"))
+    monkeypatch.setattr("server._frame", lambda d: pd.DataFrame({"a": [1, 2, 3]}))
+    plotted, quick_done = threading.Event(), threading.Event()
+    monkeypatch.setattr(pd, "_test_plotted", plotted, raising=False)
+    monkeypatch.setattr(pd, "_test_quick_done", quick_done, raising=False)
+    charts = {}
+
+    def slow():
+        # Different figure sizes, so a shared figure would show up as two identical files.
+        charts["slow"] = make_chart(
+            "fig = plt.figure(figsize=(8, 8))\nplt.plot(df.a)\n"
+            "pd._test_plotted.set()\npd._test_quick_done.wait(3)",
+            ["d_x"])
+
+    def quick():
+        plotted.wait(3)
+        charts["quick"] = make_chart("fig = plt.figure(figsize=(2, 2))\nplt.plot(df.a * 2)", ["d_x"])
+        quick_done.set()
+
+    threads = [threading.Thread(target=f) for f in (slow, quick)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=10)
+    assert not any(t.is_alive() for t in threads), "the exec critical section deadlocked"
+    paths = []
+    for tag, result in charts.items():
+        assert result["status"] == "ok", result
+        assert result["chart"], f"{tag} produced no chart: a concurrent plt.close ate its figure"
+        paths.append(result["chart"])
+    assert len(set(paths)) == 2, "two calls must not share one file"
+    sizes = [os.path.getsize(p) for p in paths]
+    assert all(s > 0 for s in sizes)
+    assert sizes[0] != sizes[1], "both charts are the same image: one call saved the other's figure"
+
+
 # --- live: API contract ----------------------------------------------------
 
 
@@ -595,3 +669,34 @@ def test_api_pdf_unsupported(disk_cache, monkeypatch, fmt):
     monkeypatch.setattr(datagov, 'dataset_metadata', lambda d: {'format': fmt})
     assert get_dataset_schema(XLSX)['error_code'] == 'UNSUPPORTED_FORMAT'
     assert load_dataset(XLSX)['error_code'] == 'UNSUPPORTED_FORMAT'
+
+
+def test_failed_ingestion_publishes_no_partial_cache(disk_cache, monkeypatch):
+    """A load that dies mid-pagination must leave nothing a later call can mistake for complete."""
+    monkeypatch.setattr(datagov, "download_dataset", lambda *a: False)
+
+    def dies_halfway(did):
+        yield [{"id": "001"}, {"id": "002"}]
+        raise httpx.ReadTimeout("upstream went away")
+
+    monkeypatch.setattr(datagov, "iter_rows", dies_halfway)
+    assert load_dataset(HDB)["status"] == "error"
+    # Published atomically from a temp dir, so there is no file and no leftover work directory.
+    assert not (disk_cache / "v2" / (HDB + ".parquet")).exists()
+    assert not list((disk_cache / "v2").glob("ingest-*"))
+    # The next call must try again rather than read a half-written file.
+    monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[{"id": "001"}, {"id": "002"}]]))
+    retried = load_dataset(HDB)
+    assert retried["status"] == "ok" and retried["rows"] == 2 and not retried["cached"]
+
+
+def test_cache_hit_reports_when_it_was_ingested(disk_cache, monkeypatch):
+    """A hit proves completeness, not freshness — so the ingest time has to be visible."""
+    monkeypatch.setattr(datagov, "download_dataset", lambda *a: False)
+    monkeypatch.setattr(datagov, "iter_rows", lambda d: iter([[{"id": "001"}]]))
+    first = load_dataset(HDB)
+    assert not first["cached"] and first["cachedAt"]
+    monkeypatch.setattr(datagov, "iter_rows", lambda d: pytest.fail("cache missed"))
+    # Nothing revalidates against the source, so the same timestamp comes back unchanged.
+    again = load_dataset(HDB)
+    assert again["cached"] and again["cachedAt"] == first["cachedAt"]
