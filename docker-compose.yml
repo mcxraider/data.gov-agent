@@ -1,5 +1,24 @@
 name: wog-datagov-agent
 
+# Shared by the two hermes services: one image, one set of model credentials, two state volumes.
+x-hermes-image: &hermes-image
+  build:
+    context: ./services/hermes
+    args:
+      HERMES_REPO_URL: https://github.com/mcxraider/hermes-agent-TAP.git
+      HERMES_REPO_REF: ${HERMES_REPO_REF:-main}
+    secrets: [network_ca]
+  secrets: [network_ca]
+
+x-hermes-env: &hermes-env
+  SSL_CERT_FILE: /run/secrets/network_ca
+  REQUESTS_CA_BUNDLE: /run/secrets/network_ca
+  NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
+  CURL_CA_BUNDLE: /run/secrets/network_ca
+  CUSTOM_URL: ${CUSTOM_URL:?Set CUSTOM_URL in .env}
+  CUSTOM_KEY: ${CUSTOM_KEY:?Set CUSTOM_KEY in .env}
+  CUSTOM_MODEL: ${CUSTOM_MODEL:?Set CUSTOM_MODEL in .env}
+
 services:
   # One-shot: data.gov.sg dataset list -> one markdown file per dataset. ~12s.
   indexer:
@@ -37,15 +56,23 @@ services:
       - ./data/corpus:/data/corpus:ro
       - ./data/cache:/data/cache # sqlite index + downloaded models survive restarts
       - qmd-config:/config
-    ports:
-      - "127.0.0.1:8181:8181"
+    # No published port: only hermes-api, on the compose network, is a client. Uncomment to
+    # poke the MCP server by hand — it is a diagnostic, not part of the browser stack.
+    # ports:
+    #   - "127.0.0.1:8181:8181"
     healthcheck:
-      # BM25 ingestion runs before MCP starts; embedding is a separate manual job.
+      # BM25 ingestion AND embedding both run before MCP starts, so a listening port now means
+      # the vectors are there. /health is pure liveness ({"status":"ok","uptime":N}) — it reports
+      # nothing about documents or vectors, which is exactly why the entrypoint gates on the
+      # pending count instead of letting this probe decide.
       test: ["CMD", "curl", "-fsS", "http://localhost:8181/health"]
       interval: 10s
       timeout: 5s
       retries: 5
-      start_period: 60s
+      # First boot downloads the tokenizer and embeds ~4,660 documents. 20 minutes of grace,
+      # because a container killed at minute 10 would restart the download. A warm cache gets
+      # here in seconds. Watch it with `docker compose logs -f qmd`.
+      start_period: 1200s
 
   # Dataset fetch + pandas + matplotlib. Holds no model credentials.
   datagov-mcp:
@@ -67,10 +94,14 @@ services:
     mem_limit: 2g
     pids_limit: 256
     volumes:
+      # Written as uid 1000 because of the `user:` above. On macOS/Colima the VM maps ownership
+      # and this is invisible; on Linux the host directories must be writable by uid 1000 or
+      # every load and chart fails with EACCES. `chown 1000:1000 data/cache data/charts`.
       - ./data/cache:/data/cache
       - ./data/charts:/data/charts
-    ports:
-      - "127.0.0.1:8000:8000"
+    # Same as qmd: internal only. Uncomment for direct MCP poking.
+    # ports:
+    #   - "127.0.0.1:8000:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',8000),3)"]
       interval: 10s
@@ -78,25 +109,62 @@ services:
       retries: 5
       start_period: 20s
 
+  # The gateway the browser talks to. Same image as the CLI service; different state volume,
+  # because an API session and a CLI session must not be two writers on one transcript.
+  hermes-api:
+    <<: *hermes-image
+    init: true
+    restart: unless-stopped
+    # The entrypoint `exec`s this, so SIGTERM reaches Hermes and it drains instead of being
+    # killed mid-turn. 45s is room for an in-flight tool call to come back.
+    stop_grace_period: 45s
+    environment:
+      <<: *hermes-env
+      # Presence of a >=16-char API_SERVER_KEY is what actually enables the platform
+      # (gateway/config_env.py:_api_server); config.yaml declares host/port. Distinct from
+      # CUSTOM_KEY, which is the model gateway's.
+      API_SERVER_KEY: ${API_SERVER_KEY:?Set API_SERVER_KEY in .env — openssl rand -hex 32}
+      API_SERVER_HOST: 0.0.0.0
+      API_SERVER_PORT: "8642"
+      # The install lands in /opt/hermes beside the upstream docker/entrypoint.sh, which is how
+      # Hermes recognises its own official image and refuses to start a gateway as root
+      # (hermes_cli/gateway.py:_guard_official_docker_root_gateway). This image is not that one:
+      # it has its own entrypoint and no `hermes` user to drop to. Accepted deliberately — the
+      # container publishes no port, and $HERMES_HOME is a volume only it writes.
+      HERMES_ALLOW_ROOT_GATEWAY: "1"
+    command: ["hermes", "gateway", "run"]
+    depends_on:
+      qmd:
+        condition: service_healthy
+      datagov-mcp:
+        condition: service_healthy
+    volumes:
+      - ./data/charts:/data/charts:ro
+      # Separate from hermes-state: this is the API server's own sessions and run ledger.
+      - hermes-api-state:/root/.hermes
+    # No ports: only `web` on the compose network reaches it. No stdin/tty either — this is a
+    # server, and a TTY here would just make `docker compose logs` harder to read.
+    healthcheck:
+      # /health is the cheap liveness probe. Readiness (durable idempotency, both MCP servers,
+      # usable retrieval) is checked once at startup by preflight.sh, which is what `--wait`
+      # gates on; re-running that every 15s would hammer the model gateway.
+      test: ["CMD", "sh", "-c", "/app/preflight.sh --quick"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      # Cold start is MCP discovery plus the first config check, not the 15-minute embed —
+      # that belongs to qmd, which this service waits for.
+      start_period: 180s
+
   # CLI driver. `docker compose run --rm hermes` for the TUI.
   hermes:
+    <<: *hermes-image
     init: true
-    build:
-      context: ./services/hermes
-      args:
-        HERMES_REPO_URL: https://github.com/mcxraider/hermes-agent-TAP.git
-      secrets: [network_ca]
-    secrets: [network_ca]
     environment:
-      SSL_CERT_FILE: /run/secrets/network_ca
-      REQUESTS_CA_BUNDLE: /run/secrets/network_ca
-      NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
-      CURL_CA_BUNDLE: /run/secrets/network_ca
-      # This CLI-only container intentionally runs as root; no gateway port is published.
+      <<: *hermes-env
+      # Same root-gateway override as hermes-api, for the dashboard/gateway paths the TUI can
+      # reach. This container runs as root intentionally and publishes nothing.
       HERMES_ALLOW_ROOT_GATEWAY: "1"
-      CUSTOM_URL: ${CUSTOM_URL:?Set CUSTOM_URL in .env}
-      CUSTOM_KEY: ${CUSTOM_KEY:?Set CUSTOM_KEY in .env}
-      CUSTOM_MODEL: ${CUSTOM_MODEL:?Set CUSTOM_MODEL in .env}
     profiles: [cli]
     depends_on:
       qmd:
@@ -114,12 +182,22 @@ services:
   web:
     build: ./web
     ports:
-      - "3000:3000"
+      # Localhost only. This app's login is a shared password and an unsigned cookie, so
+      # 0.0.0.0 would expose it to the network (see the plan's Stage 9).
+      - "127.0.0.1:3000:3000"
     secrets: [network_ca]
     environment:
       NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
       CHARTS_DIR: /data/charts
       DATA_DIR: /data/app
+      # Server-only; never NEXT_PUBLIC_, which would ship the gateway key to the browser.
+      HERMES_API_URL: http://hermes-api:8642
+      HERMES_API_KEY: ${API_SERVER_KEY:?Set API_SERVER_KEY in .env — openssl rand -hex 32}
+    depends_on:
+      # Gates startup only. A gateway that fails later is a runtime error the app reports;
+      # compose does not repair it.
+      hermes-api:
+        condition: service_healthy
     volumes:
       # One JSON file per user: profile + chat history.
       - ./data/app:/data/app
@@ -128,7 +206,8 @@ services:
 
 volumes:
   qmd-config:
-  hermes-state:
+  hermes-state: # CLI sessions
+  hermes-api-state: # API sessions + the run idempotency ledger
 
 # Respect the host's trusted corporate CA without baking it into images.
 secrets:

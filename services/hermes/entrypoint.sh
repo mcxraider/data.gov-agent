@@ -36,6 +36,10 @@ if ! hermes config check >/tmp/hermes-config-check.log 2>&1; then
     exit 1
 fi
 
+# Which Hermes this actually is. The image installs from a branch unless HERMES_REPO_REF pins a
+# SHA, so without this line a bug report cannot say what code was running.
+[ -f /opt/hermes-revision ] && echo "hermes: /opt/hermes at $(cat /opt/hermes-revision)" >&2
+
 # Session transcripts. state.db lives on the hermes-state volume, so history survives a run;
 # this dumps it to the bind mount so it lands on the host too. Exporting *every* cli session with
 # --force on each exit is cheaper than tracking which id this run was, and the md writer is
@@ -72,8 +76,42 @@ rename_by_sgt() {
         [ -n "$ts" ] && mv -f "$f" "/data/runs/cli/$ts-$(basename "$f")"
     done
 }
+# The gateway path must get SIGTERM itself: `exec` replaces this shell, so docker's stop signal
+# reaches Hermes rather than a shell that ignores it while its child runs. `init: true` reaps
+# zombies and forwards to its direct child, not through a waiting shell.
+#
+# This is also why the two paths are split: `exec` cannot coexist with an EXIT trap, and the
+# gateway has no per-session transcript to export (it is long-lived, and bulk export filters on
+# `ended_at IS NOT NULL`, so an open session would be missed anyway).
+# Compose passes the whole command ("hermes gateway run"), so $1 is `hermes` and the subcommand
+# is $2. Matching $1 against "gateway" silently never fired — and the failure was invisible,
+# because the CLI fallthrough still starts a working gateway, just without exec or preflight.
+case "${1:-} ${2:-}" in
+    "hermes gateway" | "gateway "*)
+        rm -f "${PREFLIGHT_READY_FILE:-/tmp/hermes-preflight-ready}"
+        # One full readiness check, in the background, against the gateway this exec is about to
+        # become. It needs a listening server, so it cannot run first; and the healthcheck only
+        # runs --quick, because the full check costs a model turn and would otherwise fire every
+        # 15 seconds. Only a successful full check publishes the marker required by --quick.
+        (
+            i=0
+            while [ "$i" -lt 60 ]; do
+                curl -fsS --max-time 3 "http://127.0.0.1:${API_SERVER_PORT:-8642}/health" >/dev/null 2>&1 && break
+                i=$((i + 1))
+                sleep 2
+            done
+            /app/preflight.sh || echo "entrypoint: startup preflight FAILED (above). The gateway is up but the stack is not ready." >&2
+        ) &
+        exec "$@"
+        ;;
+esac
+
 if [ -d /data/runs/cli ]; then
     trap export_cli_sessions EXIT INT TERM
 fi
 
+# CLI, unchanged: a foreground child, so the TUI keeps the terminal. (Backgrounding it to
+# forward signals by hand would hand stdin to a background job, and the TUI would take SIGTTIN
+# on its first read.) `docker compose run` delivers Ctrl-C to the whole foreground group, which
+# is how the trap above fires for an interactive session.
 "$@"

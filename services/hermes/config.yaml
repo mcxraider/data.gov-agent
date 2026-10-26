@@ -66,13 +66,59 @@ agent:
     - file # patch, read_file, search_files, write_file
     - skills # skill_manage, skill_view, skills_list
     - terminal # terminal AND process_manage — one toolset, two tools
+    - code_execution # execute_code — see the sandbox_tools note below
+    # Web research: the agent answers from data.gov.sg datasets, and SOUL.md forbids reaching
+    # round a loading error with raw HTTP. Removing it also empties the execute_code bridge's
+    # fallback set. This is global, so the CLI loses web search too — intended.
+    - web # web_search AND web_extract
+    - search # web_search alone; `web` does not cover it
 
-# execute_code survives the list above, and its RPC bridge would hand sandbox code the very
-# tools `file` and `terminal` just removed: nothing passes the per-call `enabled_tools` filter,
-# so it falls back to every tool in SANDBOX_ALLOWED_TOOLS. This is the ceiling that makes the
-# removal real. Keep it in step with disabled_toolsets.
+# With the list above, both the API server and the CLI resolve to the two MCP servers and no
+# built-in tools at all — verified against hermes_cli.tools_config._get_platform_tools for both
+# surfaces. `hermes-api-server`, the API platform's default toolset, is otherwise the FULL core
+# surface (terminal, read/write/patch, execute_code, delegate_task, browser), so this list is
+# what keeps the HTTP surface as narrow as the CLI's.
+#
+# No `platform_toolsets` entry: a saved list with no MCP name falls through to every globally
+# enabled MCP server (hermes_cli/tools_config.py:_merge_mcp_servers), and an empty list would
+# also work — but then the surface is declared in two places that must agree. One list is fewer
+# things to keep in step.
+
+# execute_code's RPC bridge ignores the per-call `enabled_tools` filter whenever the
+# intersection comes out empty, and then falls back to every tool in SANDBOX_ALLOWED_TOOLS
+# (terminal, read/write/patch, search_files, web_search, web_extract) — so disabling the
+# toolset above is not by itself a ceiling. An explicit empty list IS one: it is read as
+# "no tool RPC at all", not as "unset". Keep this in step with disabled_toolsets.
 code_execution:
-  sandbox_tools: [web_search, web_extract]
+  sandbox_tools: []
+
+# The API server, for the browser. The CLI container ignores this block (it starts no gateway),
+# so one checked-in config serves both surfaces.
+#
+# `enabled` here is not what turns it on: gateway/config_env.py:_api_server gates on
+# API_SERVER_KEY being present and >= 16 characters (hermes_cli/auth.has_usable_secret), and
+# API_SERVER_ENABLED is read by nothing in the gateway. Declaring it anyway keeps the intent
+# visible and survives a run with the env var set but the key missing — which fails closed.
+#
+# NOTE the two roots are different loaders: host/port/key live under `platforms.api_server`,
+# while the integer caps live under `gateway.api_server`. Don't collapse them.
+platforms:
+  api_server:
+    enabled: true
+    host: 0.0.0.0 # container-internal only; compose publishes no port for it
+    port: 8642
+    # key: comes from API_SERVER_KEY. Never checked in.
+
+gateway:
+  api_server:
+    # One analysis at a time. The source default is 10, which on this box would mean ten
+    # concurrent DuckDB connections at 1.5 GiB each against a 2 GiB datagov container.
+    # A second simultaneous admission gets HTTP 429 + Retry-After, which the web app surfaces
+    # as "the agent is busy" rather than queueing behind the first.
+    #
+    # It does NOT cover a `docker compose run --rm hermes` CLI analysis sharing datagov-mcp:
+    # that is a second client of the same MCP server, outside this cap. Run one or the other.
+    max_concurrent_runs: 1
 
 mcp_servers:
   qmd:
