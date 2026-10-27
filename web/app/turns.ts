@@ -1,6 +1,6 @@
 // Turn reconciliation and the app's own event contract. Pure functions with type-only imports, so
 // `node --test` can drive this file without a filesystem, a gateway, or Next's runtime.
-import type { Chat, RunStatus, Turn, User } from "./users.ts";
+import type { Chat, RunStatus, Step, Turn, User } from "./users.ts";
 import type { RunEvent, RunView } from "./hermes.ts";
 
 /** Hermes' terminal run statuses. `unknown` is deliberately absent: it is unresolved, not over. */
@@ -9,12 +9,12 @@ export const TERMINAL: RunStatus[] = ["completed", "failed", "cancelled", "inter
 // One per line of the NDJSON stream from /api/chats/<id>/events. The browser's whole contract.
 export type AppEvent =
   | { type: "thinking" }
-  | { type: "tool"; name: string; id?: string; done?: boolean }
+  | { type: "tool"; name: string; id?: string; done?: boolean; preview?: string; at?: number; error?: boolean }
   | { type: "status"; text: string } // why the stream is quiet; sticky until the next text
   | { type: "text"; delta: string; seq?: number }
   | { type: "recovering"; text: string } // replay gap / stream loss: stop trusting deltas
   // Authoritative snapshot. Replaces whatever streamed, and is already saved server-side.
-  | { type: "final"; status: string; content: string; partial?: boolean; error?: string }
+  | { type: "final"; status: string; content: string; partial?: boolean; error?: string; trace?: Step[]; ms?: number }
   // Observation failed; execution may well be fine. The browser keeps its text and re-polls.
   | { type: "detached"; message: string };
 
@@ -24,6 +24,13 @@ export const finalEvent = (turn: Turn): AppEvent & { type: "final" } => ({
   content: render(turn), // what the browser displays, banner included
   ...(turn.partial ? { partial: true as const } : {}),
   ...(turn.error ? { error: turn.error } : {}),
+  ...traceOf(turn),
+});
+
+/** The trace panel's data for a turn: its steps and how long it worked. Omits what it lacks. */
+export const traceOf = (turn: Turn): { trace?: Step[]; ms?: number } => ({
+  ...(turn.trace?.length ? { trace: turn.trace } : {}),
+  ...(turn.finished ? { ms: turn.finished - turn.created } : {}),
 });
 
 export const isSettled = (turn: Turn) => !!turn.status && TERMINAL.includes(turn.status);
@@ -60,8 +67,10 @@ export function render(turn: Turn): string {
  * Never downgrades. A later projection that omits `error`/`partial` (canonical polling does) must
  * not erase what a terminal event already told us.
  */
-export function applyView(chat: Chat, turn: Turn, v: RunView): void {
+export function applyView(chat: Chat, turn: Turn, v: RunView, trace?: Step[]): void {
   const wasTerminal = !!turn.status && TERMINAL.includes(turn.status);
+  if (trace && trace.length > (turn.trace?.length ?? 0)) turn.trace = trace;
+  if (TERMINAL.includes(v.status)) turn.finished ??= Date.now();
   // A terminal status is final. Hermes retains it for an hour, then forgets; a later `unknown`
   // from an expired lookup must not unsettle a run we already saw finish.
   if (!wasTerminal) turn.status = v.status;
@@ -90,10 +99,18 @@ export function translate(e: RunEvent): AppEvent[] {
   if (name === "message.interim")
     // `already_streamed` text already arrived as message.delta; repeating it would duplicate it.
     return e.already_streamed ? [] : [{ type: "text", delta: String(e.text ?? ""), seq: e.seq }];
-  if (name === "tool.started")
-    return [{ type: "tool", name: String(e.tool ?? ""), id: str(e.tool_call_id) }];
-  if (name === "tool.completed")
-    return [{ type: "tool", name: String(e.tool ?? ""), id: str(e.tool_call_id), done: true }];
+  if (name === "tool.started" || name === "tool.completed")
+    return [
+      {
+        type: "tool",
+        name: String(e.tool ?? ""),
+        id: str(e.tool_call_id),
+        ...(name === "tool.completed" ? { done: true } : {}),
+        ...(str(e.preview) ? { preview: str(e.preview) } : {}),
+        ...(typeof e.timestamp === "number" ? { at: Math.round(e.timestamp * 1000) } : {}),
+        ...(e.error === true ? { error: true } : {}),
+      },
+    ];
   if (name === "reasoning.available" || name === "run.started") return [{ type: "thinking" }];
   if (name === "subagent.start") return [{ type: "status", text: "Delegating to a subagent…" }];
   if (name === "run.queued") return [{ type: "status", text: "Waiting for a free execution slot…" }];
@@ -119,9 +136,10 @@ const TERMINAL_EVENTS = TERMINAL.map((s) => `run.${s}`);
  */
 export async function* translateStream(
   events: AsyncIterable<RunEvent>,
-  io: { save: (v: RunView) => Promise<Turn | null>; stop: () => Promise<void> },
+  io: { save: (v: RunView, trace: Step[]) => Promise<Turn | null>; stop: () => Promise<void> },
 ): AsyncGenerator<AppEvent> {
   let seen = -1;
+  const steps: Step[] = []; // the observer replays from the start, so this is the whole trace
   for await (const e of events) {
     if (typeof e.seq === "number") {
       if (e.seq <= seen) continue;
@@ -136,7 +154,7 @@ export async function* translateStream(
       };
       let turn: Turn | null;
       try {
-        turn = await io.save(v);
+        turn = await io.save(v, steps);
       } catch (err) {
         // The run really did finish; we just could not record it. Say so instead of presenting
         // an answer the next reload would not have.
@@ -151,7 +169,21 @@ export async function* translateStream(
       await io.stop().catch(() => {});
       continue;
     }
-    yield* translate(e);
+    for (const a of translate(e)) {
+      if (a.type === "tool") record(steps, a);
+      yield a;
+    }
+  }
+}
+
+function record(steps: Step[], a: AppEvent & { type: "tool" }) {
+  const id = a.id ?? a.name;
+  const at = a.at ?? Date.now();
+  const step = steps.find((s) => s.id === id && s.end === undefined);
+  if (!a.done) steps.push({ id, tool: a.name, start: at, ...(a.preview ? { preview: a.preview } : {}) });
+  else if (step) {
+    step.end = at;
+    if (a.error) step.error = true;
   }
 }
 

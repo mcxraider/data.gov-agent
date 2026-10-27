@@ -218,3 +218,39 @@ test("an unknown run with no resolution identity is still blocked, not silently 
   assert.equal(t.admissionId, undefined);
   assert.ok(activeTurn(c), "no identity to acknowledge with means the chat stays blocked");
 });
+
+test("tool events become a trace, keyed by call id, saved with the terminal view", async () => {
+  const traces: unknown[] = [];
+  const started = { event: "tool.started", tool: "mcp__qmd__query", tool_call_id: "a", timestamp: 10, preview: "", seq: 0 };
+  await drain(
+    [
+      started,
+      { ...started }, // replayed duplicate seq: must not add a second step
+      { event: "tool.started", tool: "mcp__datagov__make_chart", tool_call_id: "b", timestamp: 11, preview: "plt.bar()", seq: 1 },
+      { event: "tool.completed", tool: "mcp__qmd__query", tool_call_id: "a", timestamp: 12.5, error: false, seq: 2 },
+      { event: "tool.completed", tool: "mcp__datagov__make_chart", tool_call_id: "b", timestamp: 13, error: true, seq: 3 },
+      { event: "run.completed", output: "done", seq: 4 },
+    ],
+    { save: async (v, trace) => (traces.push(trace), turn({ status: v.status })), stop: async () => {} },
+  );
+  assert.deepEqual(traces, [
+    [
+      { id: "a", tool: "mcp__qmd__query", start: 10000, end: 12500 },
+      { id: "b", tool: "mcp__datagov__make_chart", start: 11000, preview: "plt.bar()", end: 13000, error: true },
+    ],
+  ]);
+});
+
+test("applyView never shrinks a stored trace and stamps finished once", () => {
+  const long = [{ id: "a", tool: "x", start: 1 }, { id: "b", tool: "y", start: 2 }];
+  const t = turn({ status: "running", created: 100 });
+  const c = chat(t);
+  applyView(c, t, { status: "completed", output: "ok" }, long);
+  const first = t.finished!;
+  assert.ok(first >= 100);
+  applyView(c, t, { status: "completed" }, [long[0]]);
+  assert.equal(t.trace!.length, 2);
+  assert.equal(t.finished, first);
+  assert.deepEqual(finalEvent(t).trace, long);
+  assert.equal(finalEvent(t).ms, first - 100);
+});

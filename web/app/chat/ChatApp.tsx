@@ -5,8 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ThinkingOrb } from "thinking-orbs";
 import { Logo } from "../Logo";
 import type { AppEvent } from "../turns";
-import { CopyButton, Markdown } from "./Markdown";
-import { toolLabel } from "./toolLabel";
+import type { Step } from "../users";
+import { CopyButton, DatasetIcon, Markdown } from "./Markdown";
+import { datagovUrl, parseSources, type Source } from "./sources";
+import { SourcesPanel } from "./SourcesPanel";
+import { Trace } from "./Trace";
 
 // What /api/chats returns: display history plus app-facing turn metadata. No Hermes identifiers.
 type TurnSummary = {
@@ -15,7 +18,9 @@ type TurnSummary = {
   status?: string;
   stopRequested?: boolean;
   notice?: string;
+  created?: number;
 };
+type TraceView = { trace?: Step[]; ms?: number };
 type ChatView = {
   id: string;
   title: string;
@@ -23,6 +28,7 @@ type ChatView = {
   updated: number;
   live: boolean;
   turn?: TurnSummary | null;
+  traces?: Record<number, TraceView>; // keyed by assistant message index
 };
 
 const UNRESOLVED = (t?: TurnSummary | null) =>
@@ -31,7 +37,8 @@ const UNRESOLVED = (t?: TurnSummary | null) =>
 // Per-chat live state. Keyed by chat id, so switching chats never mixes two turns' progress.
 type Live = {
   requestId: string;
-  tools: { id: string; name: string }[]; // keyed by tool_call_id, so parallel same-name calls stack
+  steps: Step[]; // keyed by tool_call_id, so parallel same-name calls stack
+  startedAt: number;
   notice?: string;
   recovering?: boolean;
   text: string; // provisional; a `final` snapshot replaces it
@@ -45,10 +52,13 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
   const [live, setLive] = useState<Record<string, Live>>({});
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [sourcesOpen, setSourcesOpen] = useState<Source[] | null>(null);
   const started = useRef(false);
   const observing = useRef(new Set<string>());
   const polling = useRef(new Set<string>());
   const bottom = useRef<HTMLDivElement>(null);
+  const chatsRef = useRef(chats);
+  chatsRef.current = chats;
 
   const currentId = params.get("c");
   const current = chats.find((c) => c.id === currentId);
@@ -73,7 +83,12 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
   const recheck = useCallback(async (chatId: string) => {
     const res = await fetch(`/api/chats/${chatId}/run`).catch(() => null);
     if (!res?.ok) return null;
-    const { turn, content } = (await res.json()) as { turn: TurnSummary | null; content?: string };
+    const { turn, content, ...trace } = (await res.json()) as { turn: TurnSummary | null; content?: string } & TraceView;
+    // A reply about another turn is stale: sending a follow-up fires this while the POST that
+    // reserves the new turn is still in flight, and the server then still reports the previous
+    // one. Writing it would paste the previous answer into the new turn's empty message.
+    const mine = chatsRef.current.find((c) => c.id === chatId)?.turn;
+    if (turn && mine && turn.requestId !== mine.requestId) return null;
     setChats((all) =>
       all.map((c) =>
         c.id === chatId
@@ -84,6 +99,7 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
                 content === undefined
                   ? c.messages
                   : c.messages.map((m, i) => (i === c.messages.length - 1 ? { ...m, content } : m)),
+              traces: content === undefined ? c.traces : { ...c.traces, [c.messages.length - 1]: trace },
             }
           : c,
       ),
@@ -120,12 +136,13 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
   // Observe one chat's current turn. Reconnection-safe: the server replaces provisional text with
   // an authoritative snapshot, so a missing prefix can only ever be temporary.
   const observe = useCallback(
-    async (chatId: string, requestId: string) => {
+    async (chatId: string, requestId: string, startedAt = Date.now()) => {
       if (observing.current.has(chatId)) return;
       observing.current.add(chatId);
       setLive((all) => ({
         ...all,
-        [chatId]: { requestId, tools: [], text: all[chatId]?.text ?? "", streaming: true },
+        // Steps restart empty: the server replays the run from its first event.
+        [chatId]: { requestId, steps: [], startedAt, text: all[chatId]?.text ?? "", streaming: true },
       }));
       try {
         const res = await fetch(`/api/chats/${chatId}/events?requestId=${encodeURIComponent(requestId)}`);
@@ -142,16 +159,21 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
           for (const line of lines) {
             if (!line.trim()) continue;
             const e: AppEvent & { content?: string } = JSON.parse(line);
-            if (e.type === "thinking") patchLive(chatId, (l) => ({ ...l, tools: [] }));
-            else if (e.type === "tool")
+            if (e.type === "tool") {
+              // Keyed on tool_call_id when Hermes supplies one; the name is the fallback.
+              const id = e.id ?? e.name;
+              const at = e.at ?? Date.now();
               patchLive(chatId, (l) => ({
                 ...l,
-                // Keyed on tool_call_id when Hermes supplies one; the name is the fallback, which
-                // is why two parallel calls of the same nameless tool collapse to one line.
-                tools: e.done
-                  ? l.tools.filter((t) => t.id !== (e.id ?? e.name))
-                  : [...l.tools, { id: e.id ?? e.name, name: e.name }],
+                steps: e.done
+                  ? l.steps.map((s) =>
+                      s.id === id && s.end === undefined ? { ...s, end: at, ...(e.error ? { error: true } : {}) } : s,
+                    )
+                  : l.steps.some((s) => s.id === id)
+                    ? l.steps
+                    : [...l.steps, { id, tool: e.name, start: at, ...(e.preview ? { preview: e.preview } : {}) }],
               }));
+            }
             else if (e.type === "status") patchLive(chatId, (l) => ({ ...l, notice: e.text }));
             else if (e.type === "recovering")
               patchLive(chatId, (l) => ({ ...l, recovering: true, notice: e.text }));
@@ -169,6 +191,7 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
                           i === c.messages.length - 1 ? { ...m, content: e.content ?? "" } : m,
                         ),
                         turn: c.turn ? { ...c.turn, status: e.status } : c.turn,
+                        traces: { ...c.traces, [c.messages.length - 1]: { trace: e.trace, ms: e.ms } },
                       }
                     : c,
                 ),
@@ -226,7 +249,7 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
             ? {
                 ...c,
                 messages: [...c.messages, { role: "user", content: text }, { role: "assistant", content: "" }],
-                turn: { requestId, admission: "admitting" },
+                turn: { requestId, admission: "admitting", created: Date.now() },
               }
             : c,
         ),
@@ -271,10 +294,19 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
     if (!turn || !UNRESOLVED(turn)) return;
     if (observing.current.has(currentId) || polling.current.has(currentId)) return;
     recheck(currentId).then((fresh) => {
-      if (fresh && UNRESOLVED(fresh) && fresh.status !== "unknown") observe(currentId, fresh.requestId);
+      if (fresh && UNRESOLVED(fresh) && fresh.status !== "unknown") observe(currentId, fresh.requestId, fresh.created);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentId, current?.id, current?.turn?.requestId]);
+
+  // The panel belongs to one answer; switching chats closes it. Esc closes it too.
+  useEffect(() => setSourcesOpen(null), [currentId]);
+  useEffect(() => {
+    if (!sourcesOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSourcesOpen(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sourcesOpen]);
 
   // Block body: newer Chrome's scrollIntoView returns a Promise, which React would treat as a cleanup.
   useEffect(() => {
@@ -406,38 +438,54 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
                 {current.messages.map((m, i) => {
                   const last = i === current.messages.length - 1;
                   // Provisional text is the live stream's; a `final` snapshot has already replaced it.
-                  const body = last && currentLive?.text && !m.content ? currentLive.text : m.content;
+                  const raw = last && currentLive?.text && !m.content ? currentLive.text : m.content;
+                  const { sources, text: body } = parseSources(raw);
+                  const copyText = sources.length
+                    ? `${body}\n\nSources:\n${sources.map((s) => `- ${s.name} (${s.id}): ${datagovUrl(s.id)}`).join("\n")}`
+                    : body;
                   return m.role === "user" ? (
                     <div key={i} className="mb-6 flex justify-end">
                       <p className="max-w-[80%] whitespace-pre-wrap rounded-3xl bg-slate-100 px-5 py-3">{m.content}</p>
                     </div>
                   ) : (
                     <div key={i} className="mb-10 text-[15px] text-slate-800">
+                      {last && currentLive ? (
+                        <Trace
+                          steps={currentLive.steps}
+                          live={currentLive.streaming}
+                          startedAt={currentLive.startedAt}
+                          answering={!!body}
+                        />
+                      ) : (
+                        current.traces?.[i] && <Trace steps={current.traces[i].trace ?? []} ms={current.traces[i].ms} live={false} />
+                      )}
                       {body && <Markdown>{body}</Markdown>}
                       {body && !(last && currentLive?.streaming) && (
-                        <div className="-ml-1.5 mt-1 flex">
-                          <CopyButton text={body} label="Copy response" className="text-slate-500 hover:bg-slate-100" />
+                        <div className="-ml-1.5 mt-1 flex items-center gap-1">
+                          <CopyButton text={copyText} label="Copy response" className="text-slate-500 hover:bg-slate-100" />
+                          {sources.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => setSourcesOpen(sources)}
+                              className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm text-slate-600 hover:bg-slate-100"
+                            >
+                              <DatasetIcon className="h-3.5 w-3.5" />
+                              Sources · {sources.length}
+                            </button>
+                          )}
                         </div>
                       )}
                       {last && currentLive && (
                         <div className="text-sm text-slate-500" aria-live="polite">
                           {/* Only while the agent is NOT writing: once deltas flow the text is the
                               progress indicator, and `streaming` stays true for the whole run. */}
-                          {currentLive.streaming &&
-                            (currentLive.tools.length > 0 || !body || current.turn?.stopRequested) && (
-                              <div className="flex items-center gap-2">
-                                <ThinkingOrb
-                                  state={currentLive.tools.length ? "searching" : currentLive.notice ? "connecting" : "solving"}
-                                  size={20}
-                                  theme="light"
-                                />
-                                {currentLive.tools.length
-                                  ? `${toolLabel(currentLive.tools.at(-1)!.name)}…`
-                                  : current.turn?.stopRequested
-                                    ? "Stopping…"
-                                    : "Thinking…"}
-                              </div>
-                            )}
+                          {/* The trace header carries progress; this line is only for stopping. */}
+                          {currentLive.streaming && current.turn?.stopRequested && (
+                            <div className="flex items-center gap-2">
+                              <ThinkingOrb state="connecting" size={20} theme="light" />
+                              Stopping…
+                            </div>
+                          )}
                           {/* Why the stream is quiet, or why observation stopped. */}
                           {currentLive.notice && <p className="mt-1 pl-7 text-xs text-slate-400">{currentLive.notice}</p>}
                         </div>
@@ -484,6 +532,7 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
           </div>
         )}
       </main>
+      {sourcesOpen && <SourcesPanel sources={sourcesOpen} onClose={() => setSourcesOpen(null)} />}
     </div>
   );
 }

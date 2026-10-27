@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { currentUser } from "../../auth";
 import { type Chat, mutate } from "../../users";
+import { traceOf } from "../../turns";
 
 // Display history + turn summaries. The browser renders from this, never from its own copy.
 export async function GET() {
@@ -21,7 +22,10 @@ export async function GET() {
         status: c.turns.at(-1)!.status,
         stopRequested: c.turns.at(-1)!.stopRequested,
         notice: c.turns.at(-1)!.notice,
+        created: c.turns.at(-1)!.created,
       },
+      // Trace panel per assistant message, keyed by the message index the turn owns.
+      traces: Object.fromEntries((c.turns ?? []).map((t) => [t.msgIndex, traceOf(t)])),
     })),
   );
 }

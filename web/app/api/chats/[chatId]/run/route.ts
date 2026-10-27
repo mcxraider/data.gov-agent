@@ -3,7 +3,7 @@
 import { currentUser } from "../../../../auth";
 import { ID } from "../../../../users";
 import { refresh, summary } from "../../../../runStore";
-import { render } from "../../../../turns";
+import { render, traceOf } from "../../../../turns";
 
 export async function GET(_: Request, { params }: { params: Promise<{ chatId: string }> }) {
   const user = await currentUser();
@@ -15,5 +15,5 @@ export async function GET(_: Request, { params }: { params: Promise<{ chatId: st
   const turn = chat.turns?.at(-1);
   if (!turn) return Response.json({ turn: null });
   const fresh = await refresh(user.username, chatId, turn);
-  return Response.json({ turn: summary(fresh), content: render(fresh) });
+  return Response.json({ turn: summary(fresh), content: render(fresh), ...traceOf(fresh) });
 }

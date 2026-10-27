@@ -103,7 +103,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 ```bash
 docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~67, live API
 docker compose run --rm indexer python test_corpus.py                    # 4
-cd web && npm test                                                       # 72; no runner, Node strips types
+cd web && npm test                                                       # 79; no runner, Node strips types
 sh services/hermes/test/test_preflight.sh                                # 13, no gateway needed
 ```
 

@@ -72,6 +72,12 @@ export function CopyButton({ text, label, className = "" }: { text: string; labe
   );
 }
 
+export const DatasetIcon = ({ className }: { className: string }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+    <path d="M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z" />
+  </svg>
+);
+
 type HastNode = { type: string; value?: string; tagName?: string; properties?: { className?: unknown }; children?: HastNode[] };
 const textOf = (n: HastNode): string => n.value ?? (n.children ?? []).map(textOf).join("");
 
@@ -80,6 +86,7 @@ function CodeBlock({ node }: { node?: HastNode }) {
   const code = node?.children?.find((c) => c.tagName === "code");
   const cls = ([] as unknown[]).concat(code?.properties?.className ?? []).map(String);
   const lang = cls.find((c) => c.startsWith("language-"))?.slice(9);
+  if (lang === "sources") return null; // data, not prose: ChatApp shows it behind the Sources button
   const label = !lang ? "Code" : lang === "sql" ? "SQL" : lang[0].toUpperCase() + lang.slice(1);
   const text = (code ? textOf(code) : "").replace(/\n$/, "");
   return (
@@ -131,9 +138,7 @@ const components: Components = {
         href={href}
         className="mx-0.5 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-xs text-slate-600 no-underline hover:bg-brand-light hover:text-brand"
       >
-        <svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden>
-          <path d="M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z" />
-        </svg>
+        <DatasetIcon className="h-3 w-3" />
         {children}
       </Link>
     ) : (

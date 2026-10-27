@@ -20,6 +20,9 @@ export type RunStatus =
   | "interrupted"
   | "unknown";
 
+// One tool call the agent made, for the trace panel. Epoch ms, from Hermes' event timestamps.
+export type Step = { id: string; tool: string; preview?: string; start: number; end?: number; error?: boolean };
+
 export type Turn = {
   requestId: string; // app-authored, one per intended user turn
   key: string; // Idempotency-Key; server-authored, reused verbatim on every retry
@@ -32,6 +35,8 @@ export type Turn = {
   output?: string; // authoritative final (or partial) markdown
   error?: string;
   partial?: boolean;
+  trace?: Step[];
+  finished?: number; // first time the turn was seen terminal; "Worked for" = finished - created
   stopRequested?: boolean;
   notice?: string;
   // Only set while the run is `unknown`: the exact identity `resolve-unknown` demands. Stored so

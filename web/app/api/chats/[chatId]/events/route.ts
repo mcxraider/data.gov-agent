@@ -40,7 +40,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ chatId: 
       const send = (e: AppEvent | Record<string, unknown>) => controller.enqueue(enc.encode(JSON.stringify(e) + "\n"));
       try {
         const translated = translateStream(observe(owned.runId!, Number.isFinite(lastSeq) ? lastSeq : undefined, abort.signal), {
-          save: (v) => reconcile(user.username, chatId, owned.requestId, v),
+          save: (v, steps) => reconcile(user.username, chatId, owned.requestId, v, steps),
           stop: async () => {
             await patch(user.username, chatId, owned.requestId, (t) => {
               t.stopRequested = true;

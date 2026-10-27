@@ -5,6 +5,7 @@ import { toolLabel } from "./toolLabel.ts";
 
 test("strips Hermes' mcp__<server>__ prefix before the label lookup", () => {
   assert.equal(toolLabel("mcp__qmd__query"), "Searching datasets");
+  assert.equal(toolLabel("mcp__qmd__query", true), "Searched datasets");
   assert.equal(toolLabel("mcp__datagov__run_pandas"), "Running pandas");
   assert.equal(toolLabel("mcp__datagov__run_sql"), "Querying with SQL");
   // The underscore in the tool's own name must survive.
@@ -15,6 +16,6 @@ test("strips Hermes' mcp__<server>__ prefix before the label lookup", () => {
 
 test("passes through un-namespaced and unknown tools", () => {
   assert.equal(toolLabel("run_pandas"), "Running pandas");
-  assert.equal(toolLabel("tool_search"), "tool_search");
+  assert.equal(toolLabel("web_fetch"), "web_fetch");
   assert.equal(toolLabel("mcp__qmd__something_new"), "something_new");
 });

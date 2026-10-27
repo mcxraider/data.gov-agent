@@ -2,7 +2,7 @@
 // the event stream need lives here, so status polling and terminal events share one code path.
 import { randomUUID } from "node:crypto";
 import { HermesError, type RunView, createRun, runStatus, stopRun } from "./hermes.ts";
-import { type Chat, type Turn, type User, liveChat, mutate } from "./users.ts";
+import { type Chat, type Step, type Turn, type User, liveChat, mutate } from "./users.ts";
 import { activeTurn, applyView, isSettled, render } from "./turns.ts";
 
 /** Preferences for the dispatch `instructions`. Subordinate to SOUL.md, which Hermes owns. */
@@ -108,6 +108,7 @@ const summary = (t: Turn) => ({
   status: t.status,
   stopRequested: t.stopRequested,
   notice: t.notice,
+  created: t.created,
 });
 export type TurnSummary = ReturnType<typeof summary>;
 
@@ -128,12 +129,12 @@ export async function patch(
 }
 
 /** Save a Hermes view against the turn. The one reconciliation path: polling and events share it. */
-export async function reconcile(username: string, chatId: string, requestId: string, v: RunView) {
+export async function reconcile(username: string, chatId: string, requestId: string, v: RunView, trace?: Step[]) {
   return mutate(username, (u) => {
     const chat = u.chats.find((c) => c.id === chatId);
     const turn = chat?.turns?.find((t) => t.requestId === requestId);
     if (!chat || !turn) return null;
-    applyView(chat, turn, v);
+    applyView(chat, turn, v, trace);
     return turn;
   });
 }
