@@ -28,6 +28,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 | `services/hermes/entrypoint.sh` | Copies config/SOUL in, writes `.env`, exports session transcripts on exit. |
 | `web/app` | Next.js browser + `/chat`. Dataset pages hit data.gov.sg directly. |
 | `web/app/users.ts` | Per-user JSON store. `mutate()` is the ONLY write path — serialized, atomic. |
+| `web/app/trace.ts` | `Step`, `Note`, `TraceItem`, `isNote`. Pure — no `node:fs`, so client components can import it. |
 | `web/app/auth.ts` | `currentUser()`. Split from the store so its tests need no Next runtime. |
 | `web/app/hermes.ts` | The only place that talks HTTP to the Hermes gateway (Runs API). |
 | `web/app/turns.ts` | Event translation + reconciliation. Pure; type-only imports, so `node --test` runs it. |
@@ -95,8 +96,10 @@ setup, and the API quirks. This file is only the things that bite while editing.
   read as "no tool RPC at all"; unset falls back to every tool in `SANDBOX_ALLOWED_TOOLS`,
   whatever `disabled_toolsets` says. Keep the two in step.
 - **Only `web` publishes a port, on `127.0.0.1`.** The other services' mappings are commented out
-  as diagnostics. The login is a shared password and an unsigned cookie — localhost is the
-  security boundary, not a convenience.
+  as diagnostics. The public edge is an ngrok tunnel to that port — never publish another service.
+  The session cookie is HMAC-signed (`signSession`/`verifySession` in `users.ts`); `currentUser()`
+  is the real check, the middleware only checks a cookie exists. The password is one shared
+  `APP_PASSWORD`: fine for trusted testers, not for strangers.
 
 ## Tests
 

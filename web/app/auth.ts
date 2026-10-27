@@ -1,10 +1,9 @@
 // The cookie -> user lookup. Split out of users.ts so the store (and its tests) need no Next runtime.
 import { cookies } from "next/headers";
-import { COOKIE, getUser } from "./users";
+import { COOKIE, getUser, verifySession } from "./users";
 
-// ponytail: unsigned username cookie. The password is shared, so anyone can already log in as
-// anyone; sign/encrypt the session when real auth arrives (Stage 9).
+// The cookie is signed (see signSession), so a forged `user=alice` resolves to nobody.
 export async function currentUser() {
-  const name = (await cookies()).get(COOKIE)?.value;
+  const name = verifySession((await cookies()).get(COOKIE)?.value);
   return name ? getUser(name) : null;
 }

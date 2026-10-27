@@ -1,6 +1,7 @@
 // Turn reconciliation and the app's own event contract. Pure functions with type-only imports, so
 // `node --test` can drive this file without a filesystem, a gateway, or Next's runtime.
-import type { Chat, RunStatus, Step, Turn, User } from "./users.ts";
+import type { Chat, RunStatus, Turn, User } from "./users.ts";
+import { type Step, type TraceItem, isNote } from "./trace.ts";
 import type { RunEvent, RunView } from "./hermes.ts";
 
 /** Hermes' terminal run statuses. `unknown` is deliberately absent: it is unresolved, not over. */
@@ -14,7 +15,7 @@ export type AppEvent =
   | { type: "text"; delta: string; seq?: number }
   | { type: "recovering"; text: string } // replay gap / stream loss: stop trusting deltas
   // Authoritative snapshot. Replaces whatever streamed, and is already saved server-side.
-  | { type: "final"; status: string; content: string; partial?: boolean; error?: string; trace?: Step[]; ms?: number }
+  | { type: "final"; status: string; content: string; partial?: boolean; error?: string; trace?: TraceItem[]; ms?: number }
   // Observation failed; execution may well be fine. The browser keeps its text and re-polls.
   | { type: "detached"; message: string };
 
@@ -28,7 +29,7 @@ export const finalEvent = (turn: Turn): AppEvent & { type: "final" } => ({
 });
 
 /** The trace panel's data for a turn: its steps and how long it worked. Omits what it lacks. */
-export const traceOf = (turn: Turn): { trace?: Step[]; ms?: number } => ({
+export const traceOf = (turn: Turn): { trace?: TraceItem[]; ms?: number } => ({
   ...(turn.trace?.length ? { trace: turn.trace } : {}),
   ...(turn.finished ? { ms: turn.finished - turn.created } : {}),
 });
@@ -67,7 +68,7 @@ export function render(turn: Turn): string {
  * Never downgrades. A later projection that omits `error`/`partial` (canonical polling does) must
  * not erase what a terminal event already told us.
  */
-export function applyView(chat: Chat, turn: Turn, v: RunView, trace?: Step[]): void {
+export function applyView(chat: Chat, turn: Turn, v: RunView, trace?: TraceItem[]): void {
   const wasTerminal = !!turn.status && TERMINAL.includes(turn.status);
   if (trace && trace.length > (turn.trace?.length ?? 0)) turn.trace = trace;
   if (TERMINAL.includes(v.status)) turn.finished ??= Date.now();
@@ -136,10 +137,11 @@ const TERMINAL_EVENTS = TERMINAL.map((s) => `run.${s}`);
  */
 export async function* translateStream(
   events: AsyncIterable<RunEvent>,
-  io: { save: (v: RunView, trace: Step[]) => Promise<Turn | null>; stop: () => Promise<void> },
+  io: { save: (v: RunView, trace: TraceItem[]) => Promise<Turn | null>; stop: () => Promise<void> },
 ): AsyncGenerator<AppEvent> {
   let seen = -1;
-  const steps: Step[] = []; // the observer replays from the start, so this is the whole trace
+  const steps: TraceItem[] = []; // the observer replays from the start, so this is the whole trace
+  let pending = ""; // text since the last tool call: narration if a tool follows, else the answer
   for await (const e of events) {
     if (typeof e.seq === "number") {
       if (e.seq <= seen) continue;
@@ -170,16 +172,22 @@ export async function* translateStream(
       continue;
     }
     for (const a of translate(e)) {
+      if (a.type === "text") pending += a.delta;
+      if (a.type === "tool" && !a.done) {
+        const note = pending.trim();
+        if (note) steps.push({ id: `note-${e.seq ?? steps.length}`, note, start: a.at ?? Date.now() });
+        pending = "";
+      }
       if (a.type === "tool") record(steps, a);
       yield a;
     }
   }
 }
 
-function record(steps: Step[], a: AppEvent & { type: "tool" }) {
+function record(steps: TraceItem[], a: AppEvent & { type: "tool" }) {
   const id = a.id ?? a.name;
   const at = a.at ?? Date.now();
-  const step = steps.find((s) => s.id === id && s.end === undefined);
+  const step = steps.find((s): s is Step => !isNote(s) && s.id === id && s.end === undefined);
   if (!a.done) steps.push({ id, tool: a.name, start: at, ...(a.preview ? { preview: a.preview } : {}) });
   else if (step) {
     step.end = at;

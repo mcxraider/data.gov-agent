@@ -191,6 +191,41 @@ sudo chown -R 1000:1000 data/charts data/cache   # if they are not
 On macOS with Colima the VM maps ownership, so this does not come up. A chart that renders in a
 tool result but 404s in the browser is this permission, not the chart code.
 
+## Exposing it through ngrok
+
+Only `web` (`127.0.0.1:3000`) goes through the tunnel. Hermes, qmd and datagov-mcp stay on the
+compose network; charts and chat state are read from `./data` on this machine, and every browser
+request is a relative `/api/...` path, so nothing else changes behind a public URL.
+
+```bash
+ngrok config add-authtoken <token>
+ngrok service install --config ~/Library/Application\ Support/ngrok/ngrok.yml   # survives reboots
+```
+
+with a tunnel in that config:
+
+```yaml
+tunnels:
+  web:
+    proto: http
+    addr: 127.0.0.1:3000
+    url: <your-static-domain>.ngrok-free.app
+```
+
+Then `ngrok service start`. For a one-off: `ngrok http 127.0.0.1:3000 --url <static-domain>`.
+`--basic-auth "user:pass"` adds a second gate in front of the app login if you want one.
+
+Keep the host up:
+
+- `sudo pmset -a sleep 0 disksleep 0` — a sleeping Mac is a dead URL.
+- Docker Desktop (or Colima) set to start at login; every service is `restart: unless-stopped`.
+
+Credentials:
+
+- **Rotate the password:** change `APP_PASSWORD` in `.env`, `docker compose up -d web`. Existing
+  sessions stay valid.
+- **Log everyone out:** change `SESSION_SECRET` and restart `web`.
+
 ## Known limits worth knowing
 
 - **A cache hit alone proves neither freshness nor provenance.** Current ingestion publishes

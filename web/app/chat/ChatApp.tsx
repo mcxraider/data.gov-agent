@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ThinkingOrb } from "thinking-orbs";
 import { Logo } from "../Logo";
 import type { AppEvent } from "../turns";
-import type { Step } from "../users";
+import { type Note, type TraceItem, isNote } from "../trace";
 import { CopyButton, DatasetIcon, Markdown } from "./Markdown";
 import { datagovUrl, parseSources, type Source } from "./sources";
 import { SourcesPanel } from "./SourcesPanel";
@@ -20,7 +20,7 @@ type TurnSummary = {
   notice?: string;
   created?: number;
 };
-type TraceView = { trace?: Step[]; ms?: number };
+type TraceView = { trace?: TraceItem[]; ms?: number };
 type ChatView = {
   id: string;
   title: string;
@@ -37,7 +37,7 @@ const UNRESOLVED = (t?: TurnSummary | null) =>
 // Per-chat live state. Keyed by chat id, so switching chats never mixes two turns' progress.
 type Live = {
   requestId: string;
-  steps: Step[]; // keyed by tool_call_id, so parallel same-name calls stack
+  steps: TraceItem[]; // tool steps keyed by tool_call_id, plus narration notes, in order
   startedAt: number;
   notice?: string;
   recovering?: boolean;
@@ -163,16 +163,30 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
               // Keyed on tool_call_id when Hermes supplies one; the name is the fallback.
               const id = e.id ?? e.name;
               const at = e.at ?? Date.now();
-              patchLive(chatId, (l) => ({
-                ...l,
-                steps: e.done
-                  ? l.steps.map((s) =>
-                      s.id === id && s.end === undefined ? { ...s, end: at, ...(e.error ? { error: true } : {}) } : s,
-                    )
-                  : l.steps.some((s) => s.id === id)
-                    ? l.steps
-                    : [...l.steps, { id, tool: e.name, start: at, ...(e.preview ? { preview: e.preview } : {}) }],
-              }));
+              patchLive(chatId, (l) => {
+                if (e.done)
+                  return {
+                    ...l,
+                    steps: l.steps.map((s) =>
+                      !isNote(s) && s.id === id && s.end === undefined
+                        ? { ...s, end: at, ...(e.error ? { error: true } : {}) }
+                        : s,
+                    ),
+                  };
+                if (l.steps.some((s) => s.id === id)) return l;
+                // Text followed by a tool call was narration, not the answer: file it in the trace
+                // (the server applies the same rule when it saves) and start the answer afresh.
+                const note = l.text.trim();
+                return {
+                  ...l,
+                  text: note ? "" : l.text,
+                  steps: [
+                    ...l.steps,
+                    ...(note ? [{ id: `note-${l.steps.length}`, note, start: at }] : []),
+                    { id, tool: e.name, start: at, ...(e.preview ? { preview: e.preview } : {}) },
+                  ],
+                };
+              });
             }
             else if (e.type === "status") patchLive(chatId, (l) => ({ ...l, notice: e.text }));
             else if (e.type === "recovering")
@@ -450,12 +464,29 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
                   ) : (
                     <div key={i} className="mb-10 text-[15px] text-slate-800">
                       {last && currentLive ? (
-                        <Trace
-                          steps={currentLive.steps}
-                          live={currentLive.streaming}
-                          startedAt={currentLive.startedAt}
-                          answering={!!body}
-                        />
+                        // Live: each narration closes the work before it, and the work that
+                        // follows gets its own "Working…" below the text. The saved trace merges
+                        // them back into one panel once the run ends.
+                        segments(currentLive.steps).map((seg, j, all) =>
+                          seg.note ? (
+                            <div key={seg.note.id}>
+                              {seg.steps.length > 0 && (
+                                <Trace steps={seg.steps} ms={seg.note.start - seg.steps[0].start} live={false} />
+                              )}
+                              <div className="mb-4">
+                                <Markdown>{seg.note.note}</Markdown>
+                              </div>
+                            </div>
+                          ) : (
+                            <Trace
+                              key="live"
+                              steps={seg.steps}
+                              live={currentLive.streaming}
+                              startedAt={all[j - 1]?.note?.start ?? currentLive.startedAt}
+                              answering={!!body}
+                            />
+                          ),
+                        )
                       ) : (
                         current.traces?.[i] && <Trace steps={current.traces[i].trace ?? []} ms={current.traces[i].ms} live={false} />
                       )}
@@ -535,4 +566,16 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
       {sourcesOpen && <SourcesPanel sources={sourcesOpen} onClose={() => setSourcesOpen(null)} />}
     </div>
   );
+}
+
+// Split a live trace at each narration note: every segment but the last ends with its note.
+function segments(items: TraceItem[]) {
+  const out: { steps: TraceItem[]; note?: Note }[] = [{ steps: [] }];
+  for (const i of items) {
+    if (isNote(i)) {
+      out.at(-1)!.note = i;
+      out.push({ steps: [] });
+    } else out.at(-1)!.steps.push(i);
+  }
+  return out;
 }

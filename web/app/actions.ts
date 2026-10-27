@@ -1,23 +1,26 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { currentUser } from "./auth";
-import { COOKIE, USERNAME, ensureUser, mutate } from "./users";
+import { COOKIE, USERNAME, ensureUser, mutate, safeEqual, signSession } from "./users";
 
-const PASSWORD = "123";
-
+// ponytail: one shared password for trusted testers. Per-user passwords before strangers get in.
 export async function login(form: FormData) {
   const username = String(form.get("username") ?? "").trim().toLowerCase();
   const next = String(form.get("next") ?? "/");
-  if (form.get("password") !== PASSWORD || !USERNAME.test(username)) {
+  const password = process.env.APP_PASSWORD ?? "";
+  // An unset APP_PASSWORD rejects everyone rather than accepting "".
+  if (!password || !safeEqual(String(form.get("password") ?? ""), password) || !USERNAME.test(username)) {
     redirect(`/login?error=1&next=${encodeURIComponent(next)}`);
   }
   await ensureUser(username);
-  (await cookies()).set(COOKIE, username, {
+  (await cookies()).set(COOKIE, signSession(username), {
     httpOnly: true,
     sameSite: "lax",
+    // ngrok terminates TLS and says so here; plain http://localhost sends nothing.
+    secure: (await headers()).get("x-forwarded-proto") === "https",
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
   });

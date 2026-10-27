@@ -115,3 +115,26 @@ test("activeTurn blocks only while an outcome is still owed", () => {
   assert.equal(activeTurn(chat({ ...base, admission: "admitted", status: "completed" }) as never), undefined);
   assert.equal(activeTurn(chat({ ...base, admission: "rejected" }) as never), undefined);
 });
+
+test("session cookie: round-trips, rejects forgeries, fails closed without a secret", () => {
+  const prev = process.env.SESSION_SECRET;
+  process.env.SESSION_SECRET = "x".repeat(32);
+  try {
+    const v = store.signSession("alice");
+    assert.equal(store.verifySession(v), "alice");
+    const sig = v.split(".")[1];
+    assert.equal(store.verifySession("alice"), null); // the old unsigned cookie
+    assert.equal(store.verifySession(`bob.${sig}`), null); // alice's signature on another name
+    assert.equal(store.verifySession(`alice.${sig.slice(0, -1)}0`), null);
+    assert.equal(store.verifySession(`.${sig}`), null);
+    assert.equal(store.verifySession(undefined), null);
+    process.env.SESSION_SECRET = "short";
+    assert.equal(store.verifySession(v), null);
+    assert.throws(() => store.signSession("alice"));
+    delete process.env.SESSION_SECRET;
+    assert.equal(store.verifySession(v), null);
+  } finally {
+    if (prev === undefined) delete process.env.SESSION_SECRET;
+    else process.env.SESSION_SECRET = prev;
+  }
+});

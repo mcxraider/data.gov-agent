@@ -65,6 +65,46 @@ cp .env.example .env     # then fill it in
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
 | `API_SERVER_KEY` | Bearer token between `web` and `hermes-api`. `openssl rand -hex 32`. Hermes refuses to start the API server on a key under 16 characters, so a placeholder fails closed. Distinct from `CUSTOM_KEY`. |
 | `HERMES_REPO_REF` | Hermes revision the image installs. A branch name follows its tip; pin a commit SHA for a reproducible build. |
+| `APP_PASSWORD` | Shared login password for the web app. Required; an unset value rejects every login. Use a long one (`openssl rand -base64 18`) — behind ngrok it is the only thing between the internet and the app, and logins are not rate-limited. |
+| `SESSION_SECRET` | Signs the session cookie. Required, at least 32 characters: `openssl rand -hex 32`. Rotating it logs everyone out. |
+
+### Hosting on a Mac (public URL through ngrok)
+
+The whole stack runs on one always-on Mac. Only `web` (`127.0.0.1:3000`) is exposed, through an
+ngrok tunnel; Hermes, qmd and datagov-mcp stay on the compose network. Charts and chat history
+live in `./data` on the Mac and every browser request is a relative `/api/...` path, so nothing
+changes behind the public URL.
+
+1. Fill in `.env`, including a long `APP_PASSWORD` and a `SESSION_SECRET`.
+2. Start the stack. Every service is `restart: unless-stopped`, so it comes back after a crash or
+   reboot.
+
+   ```bash
+   docker compose up -d --build --wait web
+   ```
+
+3. Check it locally: log in at http://localhost:3000 and ask for a chart ("plot HDB resale prices
+   by year"). Progress should stream and the chart should load.
+4. Keep the Mac awake and Docker running:
+
+   ```bash
+   sudo pmset -a sleep 0 disksleep 0
+   ```
+
+   and set Docker Desktop (or Colima) to start at login.
+5. Tunnel it. For a quick test:
+
+   ```bash
+   ngrok http 127.0.0.1:3000
+   ```
+
+   For a URL that survives reboots, run ngrok as a service with a static domain — see
+   [`docs/runbook.md`](docs/runbook.md#exposing-it-through-ngrok).
+6. On the public URL, log in, confirm in devtools that the session cookie is `Secure`, and repeat
+   the chart question. Share the URL and `APP_PASSWORD` with testers.
+
+To change the password, edit `APP_PASSWORD` and run `docker compose up -d web`; existing sessions
+stay valid. To log everyone out, change `SESSION_SECRET` and restart `web`.
 
 ## Run
 
@@ -154,7 +194,7 @@ installed at `/opt/hermes`, outside the persistent `/root/.hermes` state volume.
 **Only `web` publishes a port, and only on `127.0.0.1`.** qmd, the dataset service and the gateway
 are reachable only on the compose network; their host port mappings are commented out in
 `docker-compose.yml` as diagnostics. That is not incidental hardening: the app's login is a shared
-password and an unsigned cookie, so binding it to `0.0.0.0` would expose it to the network. Stage 9
+password (`APP_PASSWORD`), so binding it to `0.0.0.0` would expose it to the network. Stage 9
 of the deployment plan is what has to happen before widening access.
 
 Only qmd and Hermes receive model credentials; the dataset service receives only its optional
@@ -245,9 +285,10 @@ fork addition (`hermes-agent-TAP`), not upstream.
 
 The whole site sits behind a login (`web/middleware.ts`). Users are one JSON file each under
 `DATA_DIR/users`, holding profile and chat history together; the username is the filename, and
-`USERNAME = /^[a-z0-9_-]{1,32}$/` is the path-traversal guard. The password is a shared constant
-in `web/app/actions.ts` and the session cookie is unsigned — a prototype stance, marked as such
-in the code.
+`USERNAME = /^[a-z0-9_-]{1,32}$/` is the path-traversal guard. The password is one shared
+`APP_PASSWORD` and the session cookie is HMAC-signed with `SESSION_SECRET`, so a forged
+`user=<name>` cookie resolves to nobody. `currentUser()` is the real check; the middleware only
+checks that a cookie exists. Fine for trusted testers — per-user passwords come before strangers.
 
 `/chat` is live against `hermes-api`, through the native Runs API. The browser never sees a Hermes
 identifier or the gateway key: it posts `{chatId, requestId, message}` and reads NDJSON back.
@@ -394,7 +435,7 @@ All measured against production, all load-bearing in the code:
   for 24 hours after the last update. An outage longer than that leaves a turn that must be
   reconciled by hand — see the runbook. This is bounded recovery, not exactly-once execution
   across arbitrary crashes.
-- Web auth is prototype-grade: one shared password constant and an unsigned username cookie.
+- Web auth is prototype-grade: one shared `APP_PASSWORD` and an HMAC-signed session cookie — no per-user credentials.
 - A dataset cache hit proves **completeness but not freshness**. Ingestion writes to a temporary
   directory and publishes with one `os.replace`, so a failed or truncated download leaves no file
   to find — the historical truncated-cache P1 is closed. Nothing revalidates against the source,

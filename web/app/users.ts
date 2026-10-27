@@ -1,6 +1,9 @@
 // Server-only: one JSON file per user under DATA_DIR/users. Profile + chat history live together.
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import type { TraceItem } from "./trace.ts";
+export type { Note, Step, TraceItem } from "./trace.ts";
 
 export type Msg = { role: "user" | "assistant"; content: string };
 
@@ -20,8 +23,6 @@ export type RunStatus =
   | "interrupted"
   | "unknown";
 
-// One tool call the agent made, for the trace panel. Epoch ms, from Hermes' event timestamps.
-export type Step = { id: string; tool: string; preview?: string; start: number; end?: number; error?: boolean };
 
 export type Turn = {
   requestId: string; // app-authored, one per intended user turn
@@ -35,7 +36,7 @@ export type Turn = {
   output?: string; // authoritative final (or partial) markdown
   error?: string;
   partial?: boolean;
-  trace?: Step[];
+  trace?: TraceItem[]; // one ordered timeline of tool steps and narration
   finished?: number; // first time the turn was seen terminal; "Worked for" = finished - created
   stopRequested?: boolean;
   notice?: string;
@@ -72,6 +73,29 @@ export const COOKIE = "user";
 export const MAX_MESSAGE = 8000;
 const VERSION = 2;
 const DIR = path.join(process.env.DATA_DIR ?? "./data", "users");
+
+// The session cookie is `<username>.<hmac>`. Without the signature anyone could set `user=alice`.
+// A missing or short SESSION_SECRET verifies nothing: fail closed rather than sign with "".
+const mac = (name: string) => {
+  const secret = process.env.SESSION_SECRET ?? "";
+  return secret.length >= 32 ? createHmac("sha256", secret).update(name).digest("hex") : null;
+};
+export function signSession(username: string) {
+  const sig = mac(username);
+  if (!sig) throw new Error("SESSION_SECRET must be set (>= 32 chars)");
+  return `${username}.${sig}`;
+}
+export function verifySession(value: string | undefined): string | null {
+  const dot = value?.lastIndexOf(".") ?? -1;
+  if (!value || dot < 1) return null;
+  const name = value.slice(0, dot);
+  const want = mac(name);
+  return want && USERNAME.test(name) && safeEqual(value.slice(dot + 1), want) ? name : null;
+}
+
+// Hash both sides first, so unequal lengths compare in constant time instead of throwing.
+export const safeEqual = (a: string, b: string) =>
+  timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
 
 const file = (username: string) => path.join(DIR, `${username}.json`);
 

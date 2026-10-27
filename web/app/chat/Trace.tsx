@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { ThinkingOrb } from "thinking-orbs";
-import type { Step } from "../users";
+import { type Note, type Step, type TraceItem, isNote } from "../trace";
 import { formatMs, formatStep } from "./format";
 import { toolLabel } from "./toolLabel";
 
 // Consecutive calls of the same tool collapse into one row, like ChatGPT's "Searched 15 websites".
-function group(steps: Step[]) {
-  const rows: Step[][] = [];
-  for (const s of steps) {
+// A narration note is its own row and breaks a run.
+function group(items: TraceItem[]) {
+  const rows: (Step[] | Note)[] = [];
+  for (const s of items) {
     const last = rows.at(-1);
-    if (last && last[0].tool === s.tool) last.push(s);
+    if (isNote(s)) rows.push(s);
+    else if (Array.isArray(last) && last[0].tool === s.tool) last.push(s);
     else rows.push([s]);
   }
   return rows;
@@ -28,7 +30,7 @@ export function Trace({
   startedAt,
   answering = false,
 }: {
-  steps: Step[];
+  steps: TraceItem[];
   ms?: number;
   live: boolean;
   startedAt?: number;
@@ -55,7 +57,7 @@ export function Trace({
         aria-expanded={open}
         className="flex w-full items-center gap-1.5 border-b border-slate-200 pb-2 text-left text-sm text-slate-500 hover:text-slate-800"
       >
-        {live && <ThinkingOrb state={steps.some((s) => s.end === undefined) ? "searching" : "solving"} size={20} theme="light" />}
+        {live && <ThinkingOrb state={steps.some((s) => !isNote(s) && s.end === undefined) ? "searching" : "solving"} size={20} theme="light" />}
         <span>
           {live ? "Working" : "Worked"}
           {elapsed !== undefined && ` for ${formatMs(elapsed)}`}
@@ -75,6 +77,13 @@ export function Trace({
         <ol className="mt-3 space-y-2.5 border-l border-slate-200 pl-4 text-sm">
           {!steps.length && <li className="text-slate-500">Thinking…</li>}
           {group(steps).map((row) => {
+            if (!Array.isArray(row))
+              // What the agent said it would do next, as ChatGPT shows it: plain grey prose.
+              return (
+                <li key={row.id} className="whitespace-pre-wrap leading-6 text-slate-500">
+                  {row.note.replace(/\*\*/g, "")}
+                </li>
+              );
             const running = row.some((s) => s.end === undefined);
             const failed = row.some((s) => s.error);
             const end = running ? undefined : Math.max(...row.map((s) => s.end!));

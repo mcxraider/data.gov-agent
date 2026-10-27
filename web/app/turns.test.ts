@@ -254,3 +254,31 @@ test("applyView never shrinks a stored trace and stamps finished once", () => {
   assert.deepEqual(finalEvent(t).trace, long);
   assert.equal(finalEvent(t).ms, first - 100);
 });
+
+test("text before a tool call is saved as a narration note; text after the last one is the answer", async () => {
+  const traces: unknown[] = [];
+  const events: RunEvent[] = [
+    { event: "message.delta", delta: "I'll compare ", seq: 0 },
+    { event: "message.delta", delta: "the windows.", seq: 1 },
+    { event: "tool.started", tool: "mcp__datagov__run_sql", tool_call_id: "a", timestamp: 20, seq: 2 },
+    { event: "tool.completed", tool: "mcp__datagov__run_sql", tool_call_id: "a", timestamp: 21, seq: 3 },
+    { event: "message.delta", delta: "Yes, prices rose.", seq: 4 },
+    { event: "run.completed", output: "Yes, prices rose.", seq: 5 },
+  ];
+  const out = await drain(events, {
+    save: async (v, trace) => (traces.push(trace), turn({ status: v.status, output: v.output })),
+    stop: async () => {},
+  });
+  assert.deepEqual(traces, [
+    [
+      { id: "note-2", note: "I'll compare the windows.", start: 20000 },
+      { id: "a", tool: "mcp__datagov__run_sql", start: 20000, end: 21000 },
+    ],
+  ]);
+  // The wire contract is unchanged: the browser still sees every delta and applies the same rule.
+  assert.deepEqual(out.filter((e) => e.type === "text").map((e) => (e as { delta: string }).delta), [
+    "I'll compare ",
+    "the windows.",
+    "Yes, prices rose.",
+  ]);
+});

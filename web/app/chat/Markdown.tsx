@@ -150,7 +150,7 @@ const components: Components = {
 
 export function Markdown({ children }: { children: string }) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components} skipHtml>
       {children}
     </ReactMarkdown>
   );
