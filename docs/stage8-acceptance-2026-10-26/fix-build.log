@@ -1,0 +1,189 @@
+ Image wog-datagov-agent-hermes-api Building
+ Image wog-datagov-agent-web Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.30kB done
+#1 DONE 0.0s
+
+#2 [hermes-api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.58kB done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 380B done
+#3 DONE 0.0s
+
+#4 [web internal] load metadata for docker.io/library/node:22-slim
+#4 DONE 0.1s
+
+#5 [hermes-api internal] load metadata for docker.io/library/debian:bookworm-slim
+#5 ...
+
+#6 [web internal] load .dockerignore
+#6 transferring context: 59B done
+#6 DONE 0.0s
+
+#5 [hermes-api internal] load metadata for docker.io/library/debian:bookworm-slim
+#5 ...
+
+#7 [web build 1/6] FROM docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+#7 resolve docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d 0.1s done
+#7 DONE 0.1s
+
+#8 [web internal] load build context
+#8 transferring context: 28.92kB 0.0s done
+#8 DONE 0.0s
+
+#9 [web build 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [web build 3/6] COPY package.json ./
+#10 CACHED
+
+#11 [web build 4/6] RUN npm install
+#11 CACHED
+
+#12 [web build 5/6] COPY . .
+#12 DONE 0.2s
+
+#5 [hermes-api internal] load metadata for docker.io/library/debian:bookworm-slim
+#5 DONE 1.2s
+
+#13 [web build 6/6] RUN npm run build
+#13 ...
+
+#14 [hermes-api internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [hermes-api internal] load build context
+#15 DONE 0.0s
+
+#16 [hermes-api stage-0 1/7] FROM docker.io/library/debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8
+#16 resolve docker.io/library/debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 0.1s done
+#16 DONE 0.1s
+
+#15 [hermes-api internal] load build context
+#15 transferring context: 20.26kB 0.0s done
+#15 DONE 0.0s
+
+#17 [hermes-api stage-0 4/7] RUN apt-get update && apt-get install -y --no-install-recommends python3     && python3 -c 'import json, urllib.request'     && rm -rf /var/lib/apt/lists/*
+#17 CACHED
+
+#18 [hermes-api stage-0 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends curl ca-certificates git bash python3-minimal     && rm -rf /var/lib/apt/lists/*
+#18 CACHED
+
+#19 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#19 CACHED
+
+#20 [hermes-api stage-0 5/7] WORKDIR /app
+#20 CACHED
+
+#21 [hermes-api stage-0 6/7] COPY config.yaml SOUL.md entrypoint.sh preflight.sh preflight_mcp.py ./
+#21 DONE 0.1s
+
+#13 [web build 6/6] RUN npm run build
+#13 ...
+
+#22 [hermes-api stage-0 7/7] RUN chmod +x entrypoint.sh preflight.sh
+#22 DONE 0.4s
+
+#23 [hermes-api] exporting to image
+#23 exporting layers
+#23 exporting layers 0.2s done
+#23 exporting manifest sha256:5b2c278b5c7f834eb2bea8b195d94f2c319c6558028214a993ebb48366a926d2
+#23 exporting manifest sha256:5b2c278b5c7f834eb2bea8b195d94f2c319c6558028214a993ebb48366a926d2 0.0s done
+#23 exporting config sha256:a950af8aa5cc8aef3931e13e13672e163669f9e24e033bb5ca370f023685e0a6 0.0s done
+#23 exporting attestation manifest sha256:3e7e792242ce540ee7d502501405c31a981db8db734b565ae1617ec68445eba2 0.1s done
+#23 exporting manifest list sha256:420cce6c06c2a34666d284ecac1b29520c165d2ea5ad70a2fc7dcce26ac11687
+#23 exporting manifest list sha256:420cce6c06c2a34666d284ecac1b29520c165d2ea5ad70a2fc7dcce26ac11687 0.0s done
+#23 naming to docker.io/library/wog-datagov-agent-hermes-api:latest done
+#23 unpacking to docker.io/library/wog-datagov-agent-hermes-api:latest 0.1s done
+#23 DONE 0.5s
+
+#13 [web build 6/6] RUN npm run build
+#13 1.227
+#13 1.227 > build
+#13 1.227 > next build
+#13 1.227
+#13 ...
+
+#24 [hermes-api] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#13 [web build 6/6] RUN npm run build
+#13 2.987 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#13 2.987 This information is used to shape Next.js' roadmap and prioritize features.
+#13 2.987 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#13 2.987 https://nextjs.org/telemetry
+#13 2.987
+#13 3.092    ▲ Next.js 15.1.6
+#13 3.093
+#13 3.112    Creating an optimized production build ...
+#13 22.55  ✓ Compiled successfully
+#13 22.57    Linting and checking validity of types ...
+#13 27.33    Collecting page data ...
+#13 29.89    Generating static pages (0/10) ...
+#13 30.69    Generating static pages (2/10)
+#13 30.69    Generating static pages (4/10)
+#13 30.69    Generating static pages (7/10)
+#13 30.69  ✓ Generating static pages (10/10)
+#13 31.14    Finalizing page optimization ...
+#13 31.14    Collecting build traces ...
+#13 53.68
+#13 53.71 Route (app)                              Size     First Load JS
+#13 53.71 ┌ ƒ /                                    1.19 kB         110 kB
+#13 53.71 ├ ○ /_not-found                          979 B           106 kB
+#13 53.71 ├ ƒ /api/charts/[file]                   158 B           105 kB
+#13 53.71 ├ ƒ /api/chat                            158 B           105 kB
+#13 53.71 ├ ƒ /api/chats                           158 B           105 kB
+#13 53.71 ├ ƒ /api/chats/[chatId]/events           158 B           105 kB
+#13 53.71 ├ ƒ /api/chats/[chatId]/resolve          158 B           105 kB
+#13 53.71 ├ ƒ /api/chats/[chatId]/run              158 B           105 kB
+#13 53.71 ├ ƒ /api/chats/[chatId]/stop             158 B           105 kB
+#13 53.71 ├ ƒ /chat                                60 kB           169 kB
+#13 53.71 ├ ƒ /datasets                            1.19 kB         110 kB
+#13 53.71 ├ ƒ /datasets/[id]                       175 B           109 kB
+#13 53.71 ├ ƒ /login                               175 B           109 kB
+#13 53.71 └ ƒ /profile                             158 B           105 kB
+#13 53.71 + First Load JS shared by all            105 kB
+#13 53.71   ├ chunks/4bd1b696-59f48cbfcc663874.js  52.9 kB
+#13 53.71   ├ chunks/517-84f73bf55e6b489a.js       50.5 kB
+#13 53.71   └ other shared chunks (total)          1.91 kB
+#13 53.71
+#13 53.71
+#13 53.71 ƒ Middleware                             32 kB
+#13 53.71
+#13 53.71 ○  (Static)   prerendered as static content
+#13 53.71 ƒ  (Dynamic)  server-rendered on demand
+#13 53.71
+#13 DONE 54.6s
+
+#9 [web build 2/6] WORKDIR /app
+#9 CACHED
+
+#25 [web stage-1 3/5] COPY --from=build /app/.next/standalone ./
+#25 DONE 0.8s
+
+#26 [web stage-1 4/5] COPY --from=build /app/.next/static ./.next/static
+#26 DONE 0.1s
+
+#27 [web stage-1 5/5] COPY --from=build /app/public ./public
+#27 DONE 0.0s
+
+#28 [web] exporting to image
+#28 exporting layers
+#28 exporting layers 3.6s done
+#28 exporting manifest sha256:4c2cac9136be76b3b79a15c41433ac7605285beb4db2cd190a440ee205d6f24a 0.0s done
+#28 exporting config sha256:9829643563eb05d20fbd31fdbbb87907330be1ede006d394cf05be2cbf0e51db 0.0s done
+#28 exporting attestation manifest sha256:66fc19ccf160ba02305f551e835f89222df65aa5990571cd17db714e386b9459 0.0s done
+#28 exporting manifest list sha256:781c7372c15f74370211ca464a1b78c48973d5e9240bfd905b8e9fe6923ccc47 0.0s done
+#28 naming to docker.io/library/wog-datagov-agent-web:latest
+#28 naming to docker.io/library/wog-datagov-agent-web:latest done
+#28 unpacking to docker.io/library/wog-datagov-agent-web:latest
+#28 unpacking to docker.io/library/wog-datagov-agent-web:latest 0.9s done
+#28 DONE 4.7s
+
+#29 [web] resolving provenance for metadata file
+#29 DONE 0.0s
+ Image wog-datagov-agent-web Built
+ Image wog-datagov-agent-hermes-api Built

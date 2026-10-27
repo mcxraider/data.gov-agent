@@ -1,0 +1,10 @@
+Untagged: stage8-rebuild-web:latest
+Deleted: sha256:d9ef48852966cfcca043a3f5cee38439620304559f549dfe058ab1bb37a5ffc8
+Untagged: stage8-rebuild-indexer:latest
+Deleted: sha256:86857414c2434d83674e30500553ae6cd30ad08f87321df9fac2cd9022be9e44
+Untagged: stage8-rebuild-qmd:latest
+Deleted: sha256:313030f0d9c33dcab935af9208d71b03181268ff0cbef4679a1cb4e11a8ffc3e
+Untagged: stage8-rebuild-datagov-mcp:latest
+Deleted: sha256:1e2f4cc842468529e0dae31be8b2f6966d04c6d1532d4e20d215544c64c2b6e9
+Untagged: stage8-rebuild-hermes-api:latest
+Deleted: sha256:e781174075814105ac52b8344ddc8dd72fa77fac69e489b0c6a3ba19bdb29f2f

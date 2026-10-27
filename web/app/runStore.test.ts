@@ -97,6 +97,15 @@ test("status-only clarification requests also stop without discarding output", a
   assert.equal(calls.filter(c => c.path.endsWith("/stop")).length, 1);
 });
 
+test("canonical pending clarification controls are stopped even when status remains running", async () => {
+  await runs.admit(user, chatId, "req-1", "q");
+  reply = c => json(c.method === "GET"
+    ? { status: "running", pending_controls: [{ kind: "clarify", request_id: "prompt-1" }] } : {});
+  const fresh = await runs.refresh(user.username, chatId, await turnOf());
+  assert.equal(fresh.status, "stopping");
+  assert.equal(calls.filter(c => c.path.endsWith("/stop")).length, 1);
+});
+
 test("a turn is stored before any run is created", async () => {
   // The order matters more than the result: the question must be recoverable even if the
   // gateway call never returns.
@@ -174,6 +183,8 @@ test("capacity rejection surfaces as 429 and unblocks the chat", async () => {
   reply = () => json({ error: { code: "concurrency_limited" } }, 429);
   const res = await runs.admit(user, chatId, "req-1", "q");
   assert.equal(res.status, 429);
+  assert.match((res.body as { error: string }).error, /busy/);
+  assert.match((await reload()).chats[0].messages[1].content, /busy/);
   const turn = await turnOf();
   assert.equal(turn.admission, "rejected");
   // Rejected means nothing is owed, so the officer can ask again.
@@ -238,7 +249,9 @@ test("the dispatch payload carries only input, session and instructions", async 
   assert.deepEqual(Object.keys(body).sort(), ["input", "instructions", "session_id"]);
   // No conversation_history / previous_response_id: Hermes loads its own transcript.
   assert.equal(body.session_id, "app-1");
-  assert.match(String(body.instructions), /Jerry[\s\S]*analyst/);
+  // The display name is deliberately not sent: role and preferences only.
+  assert.doesNotMatch(String(body.instructions), /Jerry/);
+  assert.match(String(body.instructions), /analyst/);
 });
 
 // ---- Stage 5: restart, uncertainty and unknown-outcome recovery -------------------------------

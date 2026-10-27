@@ -1,0 +1,11 @@
+{
+  "http": 200,
+  "body": {
+    "turn": {
+      "requestId": "8d15d9d5-43d8-488a-a582-3951d8c79866",
+      "admission": "admitted",
+      "status": "completed"
+    },
+    "content": "stage8-a, restricting the same calculation to **4-room flats registered in 2024**, across all towns:\n\n| Flat type | Average resale price (S$) | Transaction count |\n|---|---:|---:|\n| 4 ROOM | **627,378.13** | **11,988** |\n\nCalculated from [Resale flat prices based on registration date from Jan-2017 onwards](/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc). The average is the arithmetic mean; no included prices were missing or invalid. HDB\u2019s published exclusions, including resales between relatives and of part shares, still apply.\n\nNo chart is included because this restriction leaves a single value rather than a trend or category comparison.\n\n## SQL\n\n`dataset_0` = `d_8b84c4ee58e3cfc0ece0d773c8ca6abc`.\n\n```sql\nSELECT COUNT(*) AS transaction_count,\n       COUNT(*) - COUNT(TRY_CAST(\"resale_price\" AS DOUBLE))\n         AS missing_or_invalid_price_count,\n       ROUND(AVG(TRY_CAST(\"resale_price\" AS DOUBLE)), 2)\n         AS average_price_sgd\nFROM dataset_0\nWHERE \"flat_type\" = '4 ROOM'\n  AND TRY_CAST(\"month\" || '-01' AS DATE) >= DATE '2024-01-01'\n  AND TRY_CAST(\"month\" || '-01' AS DATE) < DATE '2025-01-01';\n```\n\n## Sources\n- Resale flat prices based on registration date from Jan-2017 onwards \u2014 `d_8b84c4ee58e3cfc0ece0d773c8ca6abc` \u2014 [data.gov.sg](https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view)"
+  }
+}

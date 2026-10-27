@@ -1,0 +1,209 @@
+- alert
+- banner:
+  - link "data.gov.sg agent":
+    - /url: /
+    - generic: data.gov.sg agent
+  - navigation:
+    - link "Datasets":
+      - /url: /datasets
+    - link "Guide":
+      - /url: https://guide.data.gov.sg
+    - link "Feedback":
+      - /url: "#"
+    - generic "S":
+      - generic: S
+- main:
+  - link "← all datasets" [active]:
+    - /url: /datasets
+  - heading "Resale flat prices based on registration date from Jan-2017 onwards" [level=1]
+  - generic: CSV
+  - generic: d_8b84c4ee58e3cfc0ece0d773c8ca6abc
+  - paragraph: "Notes: 1. The approximate floor area includes any recess area purchased, space adding item under HDB’s upgrading programmes, roof terrace, etc. 2. The transactions exclude resale transactions that may not reflect the full market price such as resale between relatives and resale of part shares. 3. Resale prices should be taken as indicative only as the resale prices agreed between buyers and sellers are dependent on many factors."
+  - heading "Columns" [level=2]
+  - table:
+    - rowgroup:
+      - row "Name Title Type":
+        - columnheader "Name"
+        - columnheader "Title"
+        - columnheader "Type"
+    - rowgroup:
+      - row "month Month Month (YYYY-MM) · categorical":
+        - cell "month"
+        - cell "Month"
+        - cell "Month (YYYY-MM) · categorical"
+      - row "town Town Text · categorical":
+        - cell "town"
+        - cell "Town"
+        - cell "Text · categorical"
+      - row "flat_type Flat Type Text · categorical":
+        - cell "flat_type"
+        - cell "Flat Type"
+        - cell "Text · categorical"
+      - row "block Block Text · categorical":
+        - cell "block"
+        - cell "Block"
+        - cell "Text · categorical"
+      - row "street_name Street Name Text · categorical":
+        - cell "street_name"
+        - cell "Street Name"
+        - cell "Text · categorical"
+      - row "storey_range Storey Range Text · categorical":
+        - cell "storey_range"
+        - cell "Storey Range"
+        - cell "Text · categorical"
+      - row "floor_area_sqm Floor Area Sqm Text · categorical":
+        - cell "floor_area_sqm"
+        - cell "Floor Area Sqm"
+        - cell "Text · categorical"
+      - row "flat_model Flat Model Text · categorical":
+        - cell "flat_model"
+        - cell "Flat Model"
+        - cell "Text · categorical"
+      - row "lease_commence_date Lease Commence Date Text · categorical":
+        - cell "lease_commence_date"
+        - cell "Lease Commence Date"
+        - cell "Text · categorical"
+      - row "remaining_lease Remaining Lease Text · categorical":
+        - cell "remaining_lease"
+        - cell "Remaining Lease"
+        - cell "Text · categorical"
+      - row "resale_price Resale Price Numeric · categorical":
+        - cell "resale_price"
+        - cell "Resale Price"
+        - cell "Numeric · categorical"
+  - heading "Sample rows" [level=2]
+  - table:
+    - rowgroup:
+      - row "month town flat_type block street_name storey_range floor_area_sqm flat_model lease_commence_date remaining_lease resale_price":
+        - columnheader "month"
+        - columnheader "town"
+        - columnheader "flat_type"
+        - columnheader "block"
+        - columnheader "street_name"
+        - columnheader "storey_range"
+        - columnheader "floor_area_sqm"
+        - columnheader "flat_model"
+        - columnheader "lease_commence_date"
+        - columnheader "remaining_lease"
+        - columnheader "resale_price"
+    - rowgroup:
+      - row "2017-01 ANG MO KIO 2 ROOM 406 ANG MO KIO AVE 10 10 TO 12 44 Improved 1979 61 years 04 months 232000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "2 ROOM"
+        - cell "406"
+        - cell "ANG MO KIO AVE 10"
+        - cell "10 TO 12"
+        - cell "44"
+        - cell "Improved"
+        - cell "1979"
+        - cell "61 years 04 months"
+        - cell "232000"
+      - row "2017-01 ANG MO KIO 3 ROOM 108 ANG MO KIO AVE 4 01 TO 03 67 New Generation 1978 60 years 07 months 250000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "108"
+        - cell "ANG MO KIO AVE 4"
+        - cell "01 TO 03"
+        - cell "67"
+        - cell "New Generation"
+        - cell "1978"
+        - cell "60 years 07 months"
+        - cell "250000"
+      - row "2017-01 ANG MO KIO 3 ROOM 602 ANG MO KIO AVE 5 01 TO 03 67 New Generation 1980 62 years 05 months 262000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "602"
+        - cell "ANG MO KIO AVE 5"
+        - cell "01 TO 03"
+        - cell "67"
+        - cell "New Generation"
+        - cell "1980"
+        - cell "62 years 05 months"
+        - cell "262000"
+      - row "2017-01 ANG MO KIO 3 ROOM 465 ANG MO KIO AVE 10 04 TO 06 68 New Generation 1980 62 years 01 month 265000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "465"
+        - cell "ANG MO KIO AVE 10"
+        - cell "04 TO 06"
+        - cell "68"
+        - cell "New Generation"
+        - cell "1980"
+        - cell "62 years 01 month"
+        - cell "265000"
+      - row "2017-01 ANG MO KIO 3 ROOM 601 ANG MO KIO AVE 5 01 TO 03 67 New Generation 1980 62 years 05 months 265000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "601"
+        - cell "ANG MO KIO AVE 5"
+        - cell "01 TO 03"
+        - cell "67"
+        - cell "New Generation"
+        - cell "1980"
+        - cell "62 years 05 months"
+        - cell "265000"
+      - row "2017-01 ANG MO KIO 3 ROOM 150 ANG MO KIO AVE 5 01 TO 03 68 New Generation 1981 63 years 275000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "150"
+        - cell "ANG MO KIO AVE 5"
+        - cell "01 TO 03"
+        - cell "68"
+        - cell "New Generation"
+        - cell "1981"
+        - cell "63 years"
+        - cell "275000"
+      - row "2017-01 ANG MO KIO 3 ROOM 447 ANG MO KIO AVE 10 04 TO 06 68 New Generation 1979 61 years 06 months 280000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "447"
+        - cell "ANG MO KIO AVE 10"
+        - cell "04 TO 06"
+        - cell "68"
+        - cell "New Generation"
+        - cell "1979"
+        - cell "61 years 06 months"
+        - cell "280000"
+      - row "2017-01 ANG MO KIO 3 ROOM 218 ANG MO KIO AVE 1 04 TO 06 67 New Generation 1976 58 years 04 months 285000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "218"
+        - cell "ANG MO KIO AVE 1"
+        - cell "04 TO 06"
+        - cell "67"
+        - cell "New Generation"
+        - cell "1976"
+        - cell "58 years 04 months"
+        - cell "285000"
+      - row "2017-01 ANG MO KIO 3 ROOM 447 ANG MO KIO AVE 10 04 TO 06 68 New Generation 1979 61 years 06 months 285000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "447"
+        - cell "ANG MO KIO AVE 10"
+        - cell "04 TO 06"
+        - cell "68"
+        - cell "New Generation"
+        - cell "1979"
+        - cell "61 years 06 months"
+        - cell "285000"
+      - row "2017-01 ANG MO KIO 3 ROOM 571 ANG MO KIO AVE 3 01 TO 03 67 New Generation 1979 61 years 04 months 285000":
+        - cell "2017-01"
+        - cell "ANG MO KIO"
+        - cell "3 ROOM"
+        - cell "571"
+        - cell "ANG MO KIO AVE 3"
+        - cell "01 TO 03"
+        - cell "67"
+        - cell "New Generation"
+        - cell "1979"
+        - cell "61 years 04 months"
+        - cell "285000"

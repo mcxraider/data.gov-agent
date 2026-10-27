@@ -1,0 +1,100 @@
+{
+  "status": 200,
+  "body": {
+    "status": "ok",
+    "readiness": {
+      "status": "ok",
+      "checks": {
+        "state_db": {
+          "status": "ok"
+        },
+        "session_store": {
+          "status": "ok"
+        },
+        "config": {
+          "status": "ok"
+        },
+        "model": {
+          "status": "ok"
+        },
+        "disk": {
+          "status": "ok",
+          "used_percent": 42.4,
+          "free_bytes": 55182245888
+        },
+        "gateway": {
+          "status": "ok",
+          "state": "running",
+          "connected_platforms": 1,
+          "platforms": 1
+        },
+        "background_queues": {
+          "status": "ok",
+          "active_api_runs": 0,
+          "process_completions": 0,
+          "active_delegations": 0
+        }
+      }
+    },
+    "platform": "hermes-agent",
+    "version": "unknown",
+    "gateway_state": "running",
+    "platforms": {
+      "api_server": {
+        "state": "connected",
+        "error_code": null,
+        "error_message": null,
+        "updated_at": "2026-10-26T16:11:49.988451+00:00",
+        "writer_pid": 7,
+        "writer_start_time": 4139988,
+        "needs_attention": false,
+        "retrying_since": null,
+        "listener_base": "http://127.0.0.1:8642",
+        "metrics": {
+          "host": "0.0.0.0",
+          "port": 8642,
+          "active_runs": 0,
+          "stored_runs": 1,
+          "last_request_at": "2026-10-26T16:11:49.987738+00:00",
+          "last_heartbeat": "2026-10-26T16:11:56.386365+00:00",
+          "metrics_today": {
+            "day": "2026-10-26",
+            "requests": 1,
+            "messages": 1,
+            "tokens": 18013,
+            "latency_p95_ms": 13212.42
+          }
+        }
+      }
+    },
+    "api_server": {
+      "host": "0.0.0.0",
+      "port": 8642,
+      "active_runs": 0,
+      "stored_runs": 1,
+      "last_request_at": "2026-10-26T16:11:49.987738+00:00",
+      "last_heartbeat": "2026-10-26T16:11:56.386365+00:00",
+      "metrics_today": {
+        "day": "2026-10-26",
+        "requests": 1,
+        "messages": 1,
+        "tokens": 18013,
+        "latency_p95_ms": 13212.42
+      }
+    },
+    "metrics_today": {
+      "day": "2026-10-26",
+      "requests": 1,
+      "messages": 1,
+      "tokens": 18013,
+      "latency_p95_ms": 13212.42
+    },
+    "last_heartbeat": "2026-10-26T16:11:56.386365+00:00",
+    "active_agents": 0,
+    "gateway_busy": false,
+    "gateway_drainable": true,
+    "exit_reason": null,
+    "updated_at": "2026-10-26T16:11:55.760058+00:00",
+    "pid": 7
+  }
+}

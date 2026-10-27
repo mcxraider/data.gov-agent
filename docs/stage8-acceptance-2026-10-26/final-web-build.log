@@ -1,0 +1,115 @@
+ Image wog-datagov-agent-web Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.27kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 380B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:22-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 59B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+#5 resolve docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 10.31kB done
+#6 DONE 0.0s
+
+#7 [build 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [build 3/6] COPY package.json ./
+#8 CACHED
+
+#9 [build 4/6] RUN npm install
+#9 CACHED
+
+#10 [build 5/6] COPY . .
+#10 DONE 0.0s
+
+#11 [build 6/6] RUN npm run build
+#11 0.240
+#11 0.240 > build
+#11 0.240 > next build
+#11 0.240
+#11 0.958 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#11 0.958 This information is used to shape Next.js' roadmap and prioritize features.
+#11 0.958 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#11 0.958 https://nextjs.org/telemetry
+#11 0.958
+#11 1.033    ▲ Next.js 15.1.6
+#11 1.033
+#11 1.061    Creating an optimized production build ...
+#11 10.82  ✓ Compiled successfully
+#11 10.82    Linting and checking validity of types ...
+#11 13.27    Collecting page data ...
+#11 15.14    Generating static pages (0/10) ...
+#11 15.46    Generating static pages (2/10)
+#11 15.73    Generating static pages (4/10)
+#11 15.73    Generating static pages (7/10)
+#11 15.73  ✓ Generating static pages (10/10)
+#11 16.01    Finalizing page optimization ...
+#11 16.01    Collecting build traces ...
+#11 27.61
+#11 27.62 Route (app)                              Size     First Load JS
+#11 27.62 ┌ ƒ /                                    1.19 kB         110 kB
+#11 27.62 ├ ○ /_not-found                          979 B           106 kB
+#11 27.62 ├ ƒ /api/charts/[file]                   158 B           105 kB
+#11 27.62 ├ ƒ /api/chat                            158 B           105 kB
+#11 27.62 ├ ƒ /api/chats                           158 B           105 kB
+#11 27.62 ├ ƒ /api/chats/[chatId]/events           158 B           105 kB
+#11 27.62 ├ ƒ /api/chats/[chatId]/resolve          158 B           105 kB
+#11 27.62 ├ ƒ /api/chats/[chatId]/run              158 B           105 kB
+#11 27.62 ├ ƒ /api/chats/[chatId]/stop             158 B           105 kB
+#11 27.62 ├ ƒ /chat                                60 kB           169 kB
+#11 27.62 ├ ƒ /datasets                            1.19 kB         110 kB
+#11 27.62 ├ ƒ /datasets/[id]                       175 B           109 kB
+#11 27.62 ├ ƒ /login                               175 B           109 kB
+#11 27.62 └ ƒ /profile                             158 B           105 kB
+#11 27.62 + First Load JS shared by all            105 kB
+#11 27.62   ├ chunks/4bd1b696-59f48cbfcc663874.js  52.9 kB
+#11 27.62   ├ chunks/517-84f73bf55e6b489a.js       50.5 kB
+#11 27.62   └ other shared chunks (total)          1.91 kB
+#11 27.62
+#11 27.62
+#11 27.62 ƒ Middleware                             32 kB
+#11 27.62
+#11 27.62 ○  (Static)   prerendered as static content
+#11 27.62 ƒ  (Dynamic)  server-rendered on demand
+#11 27.62
+#11 DONE 27.8s
+
+#7 [build 2/6] WORKDIR /app
+#7 CACHED
+
+#12 [stage-1 3/5] COPY --from=build /app/.next/standalone ./
+#12 DONE 0.4s
+
+#13 [stage-1 4/5] COPY --from=build /app/.next/static ./.next/static
+#13 DONE 0.1s
+
+#14 [stage-1 5/5] COPY --from=build /app/public ./public
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.3s done
+#15 exporting manifest sha256:9c8c22e41db84e4f746099339c33816b671d3e2b09904071872082d0982fe596 done
+#15 exporting config sha256:e35239b7976196cc0ebb2223a3d4c570c14c7b0d2fac449c7d4743ff3ebec99c done
+#15 exporting attestation manifest sha256:572f1cda630ec5c04ab4b3c85c13c8578c6877dbcbabdefe2962763791b3d567 0.0s done
+#15 exporting manifest list sha256:80334e049a0584441df477188611acc8da3e3aace7b6706c19476851ad9b2385 done
+#15 naming to docker.io/library/wog-datagov-agent-web:latest done
+#15 unpacking to docker.io/library/wog-datagov-agent-web:latest
+#15 unpacking to docker.io/library/wog-datagov-agent-web:latest 0.3s done
+#15 DONE 1.7s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image wog-datagov-agent-web Built

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ThinkingOrb } from "thinking-orbs";
 import { Logo } from "../Logo";
 import type { AppEvent } from "../turns";
-import { Markdown } from "./Markdown";
+import { CopyButton, Markdown } from "./Markdown";
 import { toolLabel } from "./toolLabel";
 
 // What /api/chats returns: display history plus app-facing turn metadata. No Hermes identifiers.
@@ -274,7 +274,7 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
       if (fresh && UNRESOLVED(fresh) && fresh.status !== "unknown") observe(currentId, fresh.requestId);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentId]);
+  }, [currentId, current?.id, current?.turn?.requestId]);
 
   // Block body: newer Chrome's scrollIntoView returns a Promise, which React would treat as a cleanup.
   useEffect(() => {
@@ -414,22 +414,30 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
                   ) : (
                     <div key={i} className="mb-10 text-[15px] text-slate-800">
                       {body && <Markdown>{body}</Markdown>}
+                      {body && !(last && currentLive?.streaming) && (
+                        <div className="-ml-1.5 mt-1 flex">
+                          <CopyButton text={body} label="Copy response" className="text-slate-500 hover:bg-slate-100" />
+                        </div>
+                      )}
                       {last && currentLive && (
                         <div className="text-sm text-slate-500" aria-live="polite">
-                          {currentLive.streaming && (
-                            <div className="flex items-center gap-2">
-                              <ThinkingOrb
-                                state={currentLive.tools.length ? "searching" : currentLive.notice ? "connecting" : "solving"}
-                                size={20}
-                                theme="light"
-                              />
-                              {currentLive.tools.length
-                                ? `${toolLabel(currentLive.tools.at(-1)!.name)}…`
-                                : current.turn?.stopRequested
-                                  ? "Stopping…"
-                                  : "Thinking…"}
-                            </div>
-                          )}
+                          {/* Only while the agent is NOT writing: once deltas flow the text is the
+                              progress indicator, and `streaming` stays true for the whole run. */}
+                          {currentLive.streaming &&
+                            (currentLive.tools.length > 0 || !body || current.turn?.stopRequested) && (
+                              <div className="flex items-center gap-2">
+                                <ThinkingOrb
+                                  state={currentLive.tools.length ? "searching" : currentLive.notice ? "connecting" : "solving"}
+                                  size={20}
+                                  theme="light"
+                                />
+                                {currentLive.tools.length
+                                  ? `${toolLabel(currentLive.tools.at(-1)!.name)}…`
+                                  : current.turn?.stopRequested
+                                    ? "Stopping…"
+                                    : "Thinking…"}
+                              </div>
+                            )}
                           {/* Why the stream is quiet, or why observation stopped. */}
                           {currentLive.notice && <p className="mt-1 pl-7 text-xs text-slate-400">{currentLive.notice}</p>}
                         </div>

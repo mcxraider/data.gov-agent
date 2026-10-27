@@ -1,0 +1,10 @@
+[
+  {
+    "uid": 1000,
+    "cache_writable": true,
+    "charts_writable": true
+  },
+  {
+    "web_chart_mount_read_only": true
+  }
+]

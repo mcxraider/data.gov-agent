@@ -1,0 +1,1 @@
+{"event": "run.cancelled", "run_id": "run_9b88edc4459c4251aa0d02a16af8ce07", "timestamp": 1793030907.6206505, "completed": false, "partial": false, "interrupted": true, "turn_exit_reason": "interrupted_during_api_call", "seq": 0}

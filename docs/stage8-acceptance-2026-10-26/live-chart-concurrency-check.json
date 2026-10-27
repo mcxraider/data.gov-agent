@@ -1,0 +1,14 @@
+[
+  {
+    "chart": "b9252ce3a2e7.png",
+    "bytes": 14678,
+    "sha256": "18ee113d218800afbd1b8b0327bb43a9c6db550c991ab76723954b6dabd10055",
+    "stdout": "A-start\nA-end\n"
+  },
+  {
+    "chart": "065e2afc1d77.png",
+    "bytes": 12194,
+    "sha256": "70b547fbb43fc230d89d930294f2873660f151c1cd4f3013862f69c64ea98257",
+    "stdout": "B-start\nB-end\n"
+  }
+]

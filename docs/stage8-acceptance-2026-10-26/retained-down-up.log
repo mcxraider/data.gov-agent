@@ -1,0 +1,406 @@
+ Container stage8-cold-web-1 Stopping
+ Container stage8-cold-web-1 Stopped
+ Container stage8-cold-web-1 Removing
+ Container stage8-cold-web-1 Removed
+ Container stage8-cold-hermes-api-1 Stopping
+ Container stage8-cold-hermes-api-1 Stopped
+ Container stage8-cold-hermes-api-1 Removing
+ Container stage8-cold-hermes-api-1 Removed
+ Container stage8-cold-datagov-mcp-1 Stopping
+ Container stage8-cold-qmd-1 Stopping
+ Container stage8-cold-datagov-mcp-1 Stopped
+ Container stage8-cold-datagov-mcp-1 Removing
+ Container stage8-cold-datagov-mcp-1 Removed
+ Container stage8-cold-qmd-1 Stopped
+ Container stage8-cold-qmd-1 Removing
+ Container stage8-cold-qmd-1 Removed
+ Container stage8-cold-indexer-1 Stopping
+ Container stage8-cold-indexer-1 Stopped
+ Container stage8-cold-indexer-1 Removing
+ Container stage8-cold-indexer-1 Removed
+ Network stage8-cold_default Removing
+ Network stage8-cold_default Removed
+ Image wog-datagov-agent-datagov-mcp Building
+ Image wog-datagov-agent-hermes-api Building
+ Image wog-datagov-agent-web Building
+ Image wog-datagov-agent-indexer Building
+ Image wog-datagov-agent-qmd Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.32kB done
+#1 DONE 0.0s
+
+#2 [hermes-api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 2.58kB done
+#2 DONE 0.0s
+
+#3 [qmd internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.59kB done
+#3 DONE 0.0s
+
+#4 [datagov-mcp internal] load build definition from Dockerfile
+#4 transferring dockerfile: 772B done
+#4 DONE 0.0s
+
+#5 [indexer internal] load build definition from Dockerfile
+#5 transferring dockerfile: 222B done
+#5 DONE 0.0s
+
+#6 [web internal] load build definition from Dockerfile
+#6 transferring dockerfile: 380B done
+#6 DONE 0.0s
+
+#7 [qmd internal] load metadata for docker.io/oven/bun:1.4.4
+#7 DONE 0.0s
+
+#8 [qmd internal] load metadata for docker.io/library/node:22-slim
+#8 DONE 0.0s
+
+#9 [qmd internal] load build context
+#9 DONE 0.0s
+
+#10 [datagov-mcp internal] load metadata for docker.io/library/python:3.12-slim
+#10 DONE 0.0s
+
+#11 [qmd bun 1/1] FROM docker.io/oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d
+#11 resolve docker.io/oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d 0.0s done
+#11 DONE 0.0s
+
+#12 [datagov-mcp internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#13 [web stage-1  1/14] FROM docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+#13 resolve docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d 0.0s done
+#13 DONE 0.0s
+
+#14 [web internal] load .dockerignore
+#14 transferring context: 59B done
+#14 DONE 0.1s
+
+#15 [indexer internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.0s
+
+#16 [indexer internal] load build context
+#16 transferring context: 71B done
+#16 DONE 0.0s
+
+#17 [web internal] load build context
+#17 transferring context: 20.01kB 0.0s done
+#17 DONE 0.0s
+
+#18 [web build 2/6] WORKDIR /app
+#18 CACHED
+
+#19 [web build 3/6] COPY package.json ./
+#19 CACHED
+
+#20 [web build 4/6] RUN npm install
+#20 CACHED
+
+#21 [indexer 1/4] FROM docker.io/library/python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704
+#21 resolve docker.io/library/python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704 0.0s done
+#21 DONE 0.0s
+
+#22 [indexer 3/4] RUN pip install --no-cache-dir "httpx>=0.27"
+#22 CACHED
+
+#23 [indexer 4/4] COPY build_corpus.py test_corpus.py ./
+#23 CACHED
+
+#24 [datagov-mcp internal] load build context
+#24 transferring context: 235B done
+#24 DONE 0.0s
+
+#25 [datagov-mcp 5/6] COPY datagov.py dataset_errors.py geojson_data.py xlsx_data.py server.py test_server.py ./
+#25 CACHED
+
+#26 [datagov-mcp 4/6] RUN pip install --no-cache-dir     "fastmcp>=2.0" "httpx>=0.27" "pandas>=2.2" "matplotlib>=3.9" "duckdb>=1.4,<2" "openpyxl>=3.1,<4" "ijson>=3.4,<4" "pyarrow>=17" "pytest>=8"
+#26 CACHED
+
+#27 [datagov-mcp 3/6] COPY pyproject.toml .
+#27 CACHED
+
+#28 [datagov-mcp 2/4] WORKDIR /app
+#28 CACHED
+
+#29 [datagov-mcp 6/6] RUN useradd -u 1000 -m app && chown -R 1000:1000 /app
+#29 CACHED
+
+#30 [datagov-mcp] exporting to image
+#30 exporting layers
+#30 ...
+
+#31 [web build 5/6] COPY . .
+#31 DONE 0.1s
+
+#30 [datagov-mcp] exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:95fc10078a2d7a2287c7e7d80d0ad99a8c0fb579b5d3a20962fec080b6860a48 done
+#30 exporting config sha256:e1c84a074469756ce52cd964e479889e32757ef969e213fa486f68d02179fbf5 done
+#30 exporting attestation manifest sha256:62984461eb712ff6fa7483e2041c82f0aa33c082f7b32ed696933d68e0def7d0 0.0s done
+#30 exporting manifest list sha256:2774b50a20e2d408350742e40edaa8511e5545b4e375039dddbb791c1497b2fc 0.0s done
+#30 naming to docker.io/library/wog-datagov-agent-datagov-mcp:latest
+#30 naming to docker.io/library/wog-datagov-agent-datagov-mcp:latest 0.0s done
+#30 unpacking to docker.io/library/wog-datagov-agent-datagov-mcp:latest 0.0s done
+#30 DONE 0.2s
+
+#32 [indexer] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:7afe4079212a3068328e0b460f1d88a0f151962e033048544a9219e4d58ab873 0.0s done
+#32 exporting config sha256:ee809e3f9f98f892fe628a78e875dbe431c325523c5b7018bebd3af33998d802 done
+#32 exporting attestation manifest sha256:b23c83251b3c305669a87a2939b4673ad6139a92497857af622b9ee8b67c446b 0.0s done
+#32 exporting manifest list sha256:0c32ea9fea858f078d0936f316ec58826bb817e9b3daca334861563bb8bb0d1d 0.0s done
+#32 naming to docker.io/library/wog-datagov-agent-indexer:latest done
+#32 unpacking to docker.io/library/wog-datagov-agent-indexer:latest 0.0s done
+#32 DONE 0.2s
+
+#33 [indexer] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [datagov-mcp] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#9 [qmd internal] load build context
+#9 ...
+
+#35 [hermes-api internal] load metadata for docker.io/library/debian:bookworm-slim
+#35 DONE 0.9s
+
+#36 [hermes-api internal] load .dockerignore
+#36 transferring context: 2B done
+#36 DONE 0.0s
+
+#37 [hermes-api stage-0 1/7] FROM docker.io/library/debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8
+#37 resolve docker.io/library/debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 0.0s done
+#37 DONE 0.0s
+
+#38 [hermes-api internal] load build context
+#38 transferring context: 161B done
+#38 DONE 0.0s
+
+#39 [hermes-api stage-0 5/7] WORKDIR /app
+#39 CACHED
+
+#40 [hermes-api stage-0 6/7] COPY config.yaml SOUL.md entrypoint.sh preflight.sh preflight_mcp.py ./
+#40 CACHED
+
+#41 [hermes-api stage-0 4/7] RUN apt-get update && apt-get install -y --no-install-recommends python3     && python3 -c 'import json, urllib.request'     && rm -rf /var/lib/apt/lists/*
+#41 CACHED
+
+#42 [hermes-api stage-0 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends curl ca-certificates git bash python3-minimal     && rm -rf /var/lib/apt/lists/*
+#42 CACHED
+
+#43 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#43 CACHED
+
+#44 [hermes-api stage-0 7/7] RUN chmod +x entrypoint.sh preflight.sh
+#44 CACHED
+
+#45 [hermes-api] exporting to image
+#45 exporting layers done
+#45 exporting manifest sha256:e3d8d5937141d4c4491eb1ef5eb9ca05761759f2174e932927f355937a2dde39 done
+#45 exporting config sha256:dcf93a0caef459b0479661d8b859c4a73d04b696ce71c74b6546466e00d8ba49 done
+#45 exporting attestation manifest sha256:cad1e989aa6a2224e3d26afac49763c88f825e0350946398e2a2cdbd56dcffe6 0.0s done
+#45 exporting manifest list sha256:6ffd74b3acfcc392fbc7477ceee9dc774953c2d91a2b43b984cce0b26e787b83 done
+#45 naming to docker.io/library/wog-datagov-agent-hermes-api:latest done
+#45 unpacking to docker.io/library/wog-datagov-agent-hermes-api:latest done
+#45 DONE 0.1s
+
+#46 [web build 6/6] RUN npm run build
+#46 0.408
+#46 0.408 > build
+#46 0.408 > next build
+#46 0.408
+#46 ...
+
+#47 [hermes-api] resolving provenance for metadata file
+#47 DONE 0.0s
+
+#46 [web build 6/6] RUN npm run build
+#46 1.126 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#46 1.126 This information is used to shape Next.js' roadmap and prioritize features.
+#46 1.126 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#46 1.126 https://nextjs.org/telemetry
+#46 1.126
+#46 1.226    ▲ Next.js 15.1.6
+#46 1.226
+#46 1.242    Creating an optimized production build ...
+#46 ...
+
+#9 [qmd internal] load build context
+#9 transferring context: 42B 9.5s
+#9 ...
+
+#46 [web build 6/6] RUN npm run build
+#46 14.51  ✓ Compiled successfully
+#46 14.53    Linting and checking validity of types ...
+#46 18.81    Collecting page data ...
+#46 ...
+
+#9 [qmd internal] load build context
+#9 transferring context: 2.69kB 19.3s done
+#9 DONE 19.3s
+
+#48 [qmd stage-1  6/14] RUN --mount=type=secret,id=network_ca     SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca     bun install --frozen-lockfile --ignore-scripts
+#48 CACHED
+
+#49 [qmd stage-1  7/14] COPY qmd-TAP/src ./src
+#49 CACHED
+
+#50 [qmd stage-1  9/14] COPY qmd-TAP/bin ./bin
+#50 CACHED
+
+#51 [qmd stage-1 12/14] WORKDIR /app
+#51 CACHED
+
+#52 [qmd stage-1 13/14] COPY govtech-TAP-submission/services/qmd/index.yml govtech-TAP-submission/services/qmd/entrypoint.sh ./
+#52 CACHED
+
+#53 [qmd stage-1  3/14] COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+#53 CACHED
+
+#54 [qmd stage-1 10/14] COPY qmd-TAP/tsconfig*.json ./
+#54 CACHED
+
+#55 [qmd stage-1  8/14] COPY qmd-TAP/scripts ./scripts
+#55 CACHED
+
+#56 [qmd stage-1 11/14] RUN --mount=type=secret,id=network_ca     export SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca;     npm_config_nodedir=/usr/local npm rebuild && npm run build     && ln -s /opt/qmd/bin/qmd /usr/local/bin/qmd
+#56 CACHED
+
+#57 [qmd stage-1  2/14] RUN apt-get update     && apt-get install -y --no-install-recommends sqlite3 libsqlite3-dev curl ca-certificates python3 make g++ git     && rm -rf /var/lib/apt/lists/*
+#57 CACHED
+
+#58 [qmd stage-1  4/14] WORKDIR /opt/qmd
+#58 CACHED
+
+#59 [qmd stage-1  5/14] COPY qmd-TAP/package.json qmd-TAP/bun.lock ./
+#59 CACHED
+
+#60 [qmd stage-1 14/14] RUN chmod +x entrypoint.sh
+#60 CACHED
+
+#61 [qmd] exporting to image
+#61 exporting layers 0.0s done
+#61 exporting manifest sha256:44359e7dddee8ee7d5fa15dd9818361834dd728e16254467a1519af4e5294f04 done
+#61 exporting config sha256:353c530e0244ee6cf756479a1deb50ce0db7af9c570bdb89a5e158787abc440e done
+#61 exporting attestation manifest sha256:87d60764a1625dbd71268c525f7564c37f7800c5321364383b71ac17f7c776a7 0.0s done
+#61 exporting manifest list sha256:9bccc6b77f6c7d1fd59d9e5a7f04a0f61081ec95e596aad974e262d6670ec6f0 done
+#61 naming to docker.io/library/wog-datagov-agent-qmd:latest done
+#61 unpacking to docker.io/library/wog-datagov-agent-qmd:latest 0.0s done
+#61 DONE 0.1s
+
+#62 [qmd] resolving provenance for metadata file
+#62 DONE 0.1s
+
+#46 [web build 6/6] RUN npm run build
+#46 21.44    Generating static pages (0/10) ...
+#46 21.80    Generating static pages (2/10)
+#46 22.10    Generating static pages (4/10)
+#46 22.10    Generating static pages (7/10)
+#46 22.10  ✓ Generating static pages (10/10)
+#46 22.52    Finalizing page optimization ...
+#46 22.52    Collecting build traces ...
+#46 34.72
+#46 34.73 Route (app)                              Size     First Load JS
+#46 34.73 ┌ ƒ /                                    1.19 kB         110 kB
+#46 34.73 ├ ○ /_not-found                          979 B           106 kB
+#46 34.73 ├ ƒ /api/charts/[file]                   158 B           105 kB
+#46 34.73 ├ ƒ /api/chat                            158 B           105 kB
+#46 34.73 ├ ƒ /api/chats                           158 B           105 kB
+#46 34.73 ├ ƒ /api/chats/[chatId]/events           158 B           105 kB
+#46 34.73 ├ ƒ /api/chats/[chatId]/resolve          158 B           105 kB
+#46 34.73 ├ ƒ /api/chats/[chatId]/run              158 B           105 kB
+#46 34.73 ├ ƒ /api/chats/[chatId]/stop             158 B           105 kB
+#46 34.73 ├ ƒ /chat                                60 kB           169 kB
+#46 34.73 ├ ƒ /datasets                            1.19 kB         110 kB
+#46 34.73 ├ ƒ /datasets/[id]                       175 B           109 kB
+#46 34.73 ├ ƒ /login                               175 B           109 kB
+#46 34.73 └ ƒ /profile                             158 B           105 kB
+#46 34.73 + First Load JS shared by all            105 kB
+#46 34.73   ├ chunks/4bd1b696-59f48cbfcc663874.js  52.9 kB
+#46 34.73   ├ chunks/517-84f73bf55e6b489a.js       50.5 kB
+#46 34.73   └ other shared chunks (total)          1.91 kB
+#46 34.73
+#46 34.73
+#46 34.73 ƒ Middleware                             32 kB
+#46 34.73
+#46 34.73 ○  (Static)   prerendered as static content
+#46 34.73 ƒ  (Dynamic)  server-rendered on demand
+#46 34.73
+#46 DONE 35.1s
+
+#18 [web build 2/6] WORKDIR /app
+#18 CACHED
+
+#63 [web stage-1 3/5] COPY --from=build /app/.next/standalone ./
+#63 DONE 0.6s
+
+#64 [web stage-1 4/5] COPY --from=build /app/.next/static ./.next/static
+#64 DONE 0.1s
+
+#65 [web stage-1 5/5] COPY --from=build /app/public ./public
+#65 DONE 0.0s
+
+#66 [web] exporting to image
+#66 exporting layers
+#66 exporting layers 1.4s done
+#66 exporting manifest sha256:a69d95256df72fa1907aaf776c1869457785494e5fe345f402dbaf932155adce done
+#66 exporting config sha256:d3650ad881121b7b66bf02ffe02fbc21b8b8c1701a0d4f65df5b03a8a3ebfb37 done
+#66 exporting attestation manifest sha256:17503e60cc930ea78c51bc547ffa048a35bf6bd2d16e2a6bc161433bee67ce68 done
+#66 exporting manifest list sha256:b737f560f00fe8f7bbf7dab1b5c0602a0c2800051a0a8a4fe5b533766b9e1279 done
+#66 naming to docker.io/library/wog-datagov-agent-web:latest done
+#66 unpacking to docker.io/library/wog-datagov-agent-web:latest
+#66 unpacking to docker.io/library/wog-datagov-agent-web:latest 0.5s done
+#66 DONE 2.0s
+
+#67 [web] resolving provenance for metadata file
+#67 DONE 0.0s
+ Image wog-datagov-agent-hermes-api Built
+ Image wog-datagov-agent-web Built
+ Image wog-datagov-agent-datagov-mcp Built
+ Image wog-datagov-agent-indexer Built
+ Image wog-datagov-agent-qmd Built
+ Network stage8-cold_default Creating
+ Network stage8-cold_default Creating
+ Network stage8-cold_default Created
+ Network stage8-cold_default Created
+ Container stage8-cold-datagov-mcp-1 Creating
+ Container stage8-cold-indexer-1 Creating
+ Container stage8-cold-datagov-mcp-1 Created
+ Container stage8-cold-indexer-1 Created
+ Container stage8-cold-qmd-1 Creating
+ Container stage8-cold-qmd-1 Created
+ Container stage8-cold-hermes-api-1 Creating
+ Container stage8-cold-hermes-api-1 Created
+ Container stage8-cold-web-1 Creating
+ Container stage8-cold-web-1 Created
+ Container stage8-cold-indexer-1 Starting
+ Container stage8-cold-datagov-mcp-1 Starting
+ Container stage8-cold-indexer-1 Started
+ Container stage8-cold-indexer-1 Waiting
+ Container stage8-cold-datagov-mcp-1 Started
+ Container stage8-cold-indexer-1 Exited
+ Container stage8-cold-qmd-1 Starting
+ Container stage8-cold-qmd-1 Started
+ Container stage8-cold-qmd-1 Waiting
+ Container stage8-cold-datagov-mcp-1 Waiting
+ Container stage8-cold-datagov-mcp-1 Healthy
+ Container stage8-cold-qmd-1 Healthy
+ Container stage8-cold-hermes-api-1 Starting
+ Container stage8-cold-hermes-api-1 Started
+ Container stage8-cold-hermes-api-1 Waiting
+ Container stage8-cold-hermes-api-1 Healthy
+ Container stage8-cold-web-1 Starting
+ Container stage8-cold-web-1 Started
+ Container stage8-cold-qmd-1 Waiting
+ Container stage8-cold-datagov-mcp-1 Waiting
+ Container stage8-cold-hermes-api-1 Waiting
+ Container stage8-cold-web-1 Waiting
+ Container stage8-cold-indexer-1 Waiting
+ Container stage8-cold-hermes-api-1 Healthy
+ Container stage8-cold-qmd-1 Healthy
+ Container stage8-cold-indexer-1 Exited
+ Container stage8-cold-datagov-mcp-1 Healthy
+ Container stage8-cold-web-1 Healthy

@@ -93,6 +93,9 @@ export async function runStatus(runId: string): Promise<RunView> {
 export function view(json: Record<string, unknown>): RunView {
   const out: RunView = { status: String(json.status ?? "unknown") as RunStatus };
   if (json.last_event === "clarification.request" || json.last_event === "approval.request") out.needsControl = true;
+  if (Array.isArray(json.pending_controls) && json.pending_controls.some(
+    c => c && ["approval", "clarify", "clarification"].includes(c.kind),
+  )) out.needsControl = true;
   if (typeof json.output === "string" && json.output) out.output = json.output;
   if (typeof json.error === "string" && json.error) out.error = json.error;
   if (json.partial === true) out.partial = true;

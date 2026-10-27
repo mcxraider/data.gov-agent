@@ -1,0 +1,33 @@
+qmd-1  | 2026-10-26T16:15:29.759790520Z Updating 1 collection(s)...
+qmd-1  | 2026-10-26T16:15:29.759838488Z
+qmd-1  | 2026-10-26T16:15:29.759842113Z [1/1] datagov (**/*.md)
+qmd-1  | 2026-10-26T16:15:29.761111468Z Collection: /data/corpus (**/*.md)
+qmd-1  | 2026-10-26T16:15:30.505596194Z
+qmd-1  | 2026-10-26T16:15:30.505621661Z Indexed: 0 new, 0 updated, 4664 unchanged, 0 removed
+qmd-1  | 2026-10-26T16:15:30.505633194Z
+qmd-1  | 2026-10-26T16:15:30.642229918Z ✓ All collections updated.
+qmd-1  | 2026-10-26T16:15:30.642258541Z
+qmd-1  | 2026-10-26T16:15:30.642260730Z Run 'qmd embed' to update embeddings (4622 unique hashes need vectors)
+qmd-1  | 2026-10-26T16:15:30.891674435Z ✓ All content hashes already have embeddings.
+qmd-1  | 2026-10-26T16:15:31.341691641Z qmd: index ready (BM25 + vectors); starting MCP on :8181
+qmd-1  | 2026-10-26T16:15:31.592012774Z responseMode: 'json' drops mid-call notifications. subscriptions/listen streams are always served over SSE regardless; other notifications emitted before a result are dropped.
+qmd-1  | 2026-10-26T16:15:31.602343042Z QMD MCP server listening on http://0.0.0.0:8181/mcp
+qmd-1  | 2026-10-26T16:15:31.602374490Z Warning: bound to 0.0.0.0 with no QMD_ALLOWED_HOSTS — Host validation is off and the index is readable by anyone who can reach this port.
+qmd-1  | 2026-10-26T16:15:34.081035162Z 16:15:34.080 GET /health (1ms)
+qmd-1  | 2026-10-26T16:15:40.681284996Z 16:15:40.679 HEAD /mcp HEAD (3ms)
+qmd-1  | 2026-10-26T16:15:40.682097330Z 16:15:40.681 GET /mcp GET (0ms)
+qmd-1  | 2026-10-26T16:15:40.830344992Z 16:15:40.830 POST /mcp initialize (124ms)
+qmd-1  | 2026-10-26T16:15:40.844966536Z 16:15:40.844 POST /mcp notifications/initialized (9ms)
+qmd-1  | 2026-10-26T16:15:40.854980210Z 16:15:40.854 POST /mcp tools/list (6ms)
+qmd-1  | 2026-10-26T16:15:42.672866056Z 16:15:42.672 POST /mcp initialize (8ms)
+qmd-1  | 2026-10-26T16:15:42.679727453Z 16:15:42.679 POST /mcp notifications/initialized (5ms)
+qmd-1  | 2026-10-26T16:15:43.999033235Z 16:15:43.998 GET /health (0ms)
+qmd-1  | 2026-10-26T16:15:46.987713014Z 16:15:46.987 POST /mcp tools/call query (4306ms)
+qmd-1  | 2026-10-26T16:15:53.957980801Z 16:15:53.956 GET /health (0ms)
+qmd-1  | 2026-10-26T16:15:56.164867523Z 16:15:56.164 POST /mcp tools/call query (2105ms)
+qmd-1  | 2026-10-26T16:16:03.878597537Z 16:16:03.878 GET /health (0ms)
+qmd-1  | 2026-10-26T16:16:13.789939082Z 16:16:13.789 GET /health (0ms)
+qmd-1  | 2026-10-26T16:16:23.699570503Z 16:16:23.699 GET /health (1ms)
+qmd-1  | 2026-10-26T16:16:33.617925708Z 16:16:33.617 GET /health (0ms)
+qmd-1  | 2026-10-26T16:16:43.545218382Z 16:16:43.544 GET /health (0ms)
+qmd-1  | 2026-10-26T16:16:53.460013449Z 16:16:53.459 GET /health (0ms)

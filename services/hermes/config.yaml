@@ -10,6 +10,11 @@ model:
   provider: wog
   model: ${CUSTOM_MODEL}
 
+# Replace the generic API plain-text assumption; the browser contract lives in SOUL.md.
+platform_hints:
+  api_server:
+    replace: "This API serves the data.gov.sg browser. Its rendering contract is defined in SOUL.md."
+
 terminal:
   backend: local # the container is already the sandbox
 

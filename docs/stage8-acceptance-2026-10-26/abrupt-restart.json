@@ -1,0 +1,50 @@
+{
+  "chat": "4e1aef37-f504-4361-844f-84249dd0a59c",
+  "session": "app-92c6a2ed-f454-45d2-bc33-3f8a3fbfae3f",
+  "run": "run_04587a9113dd47119f4a3599c61e8aaa",
+  "before": {
+    "status": 200,
+    "body": {
+      "object": "hermes.run",
+      "model": "hermes-agent",
+      "created_at": 1793031074.9935522,
+      "pending_controls": [],
+      "run_id": "run_04587a9113dd47119f4a3599c61e8aaa",
+      "status": "running",
+      "session_id": "app-92c6a2ed-f454-45d2-bc33-3f8a3fbfae3f",
+      "admission_id": "f17c3f30f77c4241b5d33959343231c1",
+      "execution_generation": 1,
+      "output": "",
+      "usage": {}
+    }
+  },
+  "after": [
+    200,
+    {
+      "turn": {
+        "requestId": "795b92af-3d3c-4399-af50-9552a335152a",
+        "admission": "admitted",
+        "status": "unknown"
+      },
+      "content": "**Outcome unknown** \u2014 the backend restarted and cannot say whether this finished. Recheck before asking again."
+    }
+  ],
+  "new_turn_blocked": [
+    409,
+    {
+      "error": "This chat is still working on the previous question."
+    }
+  ],
+  "acknowledgement": [
+    200,
+    {
+      "turn": {
+        "requestId": "795b92af-3d3c-4399-af50-9552a335152a",
+        "admission": "admitted",
+        "status": "interrupted"
+      },
+      "content": "**Interrupted** \u2014 the agent backend restarted mid-answer."
+    }
+  ],
+  "stored_turn_count": 1
+}

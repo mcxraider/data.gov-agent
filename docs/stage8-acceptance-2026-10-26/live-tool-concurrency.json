@@ -1,0 +1,20 @@
+[
+  {
+    "status": "ok",
+    "stdout": "A-start\nA-end\n",
+    "result": "",
+    "error": null,
+    "code": "import time\nprint('A-start')\ntime.sleep(0.2)\nplt.figure()\nplt.bar([1,2],[1,2])\nplt.title('A')\nprint('A-end')",
+    "sql": null,
+    "chart": "/data/charts/b9252ce3a2e7.png"
+  },
+  {
+    "status": "ok",
+    "stdout": "B-start\nB-end\n",
+    "result": "",
+    "error": null,
+    "code": "import time\nprint('B-start')\ntime.sleep(0.2)\nplt.figure()\nplt.bar([1,2],[3,2])\nplt.title('B')\nprint('B-end')",
+    "sql": null,
+    "chart": "/data/charts/065e2afc1d77.png"
+  }
+]

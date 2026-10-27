@@ -1,0 +1,21 @@
+ok   healthy --quick
+ok   quick waits for full startup success
+ok   healthy, full startup check
+ok   a dead gateway is caught
+ok   degraded disk is named, not rounded up
+ok   session_store retrying is caught
+ok   a memory-only ledger is refused
+ok   a missing Runs capability is refused
+ok   unauthenticated capabilities fails
+ok   no unknown-resolution warns but passes
+ok   a failed preflight run is caught
+ok   an unknown preflight run is caught
+ok   an answer citing no dataset is caught
+ok   a 429 on admission is caught
+--- 14 passed, 0 failed
+preflight: qmd retrieval and datagov schema succeeded
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

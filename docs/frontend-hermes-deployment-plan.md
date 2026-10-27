@@ -451,6 +451,8 @@ Graceful shutdown reaches Hermes and preserves state; default host exposure is w
 
 ## Stage 8 — Run acceptance and publish the local runbook
 
+**Completed 27 October 2026:** [results, repairs and evidence](stage8-acceptance-2026-10-26/README.md). Stage 9 remains pending.
+
 **Outcome:** the local integration has reproducible evidence for correctness and failure recovery,
 and another developer can start and operate it from the documentation.
 

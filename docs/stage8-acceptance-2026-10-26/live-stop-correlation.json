@@ -1,0 +1,16 @@
+{
+  "chat": "f7d600f8-eeb8-4a5d-8a23-3ecae2193910",
+  "session": "app-7069d1b3-538f-4a7f-b8bc-b233fd0ba48c",
+  "turns": [
+    {
+      "requestId": "7550e153-5175-49e5-b7a8-aa7ebabe3bf0",
+      "msgIndex": 1,
+      "created": 1793030904092,
+      "admission": "admitted",
+      "runId": "run_9b88edc4459c4251aa0d02a16af8ce07",
+      "status": "cancelled",
+      "stopRequested": true,
+      "output": "Operation interrupted: waiting for model response (3.3s elapsed)."
+    }
+  ]
+}

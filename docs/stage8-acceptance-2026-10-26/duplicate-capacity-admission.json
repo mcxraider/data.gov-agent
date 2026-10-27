@@ -1,0 +1,43 @@
+{
+  "replies": [
+    [
+      202,
+      {
+        "requestId": "60803f8c-577e-497b-8557-c361842bcfec",
+        "admission": "admitted",
+        "status": "queued"
+      }
+    ],
+    [
+      202,
+      {
+        "requestId": "60803f8c-577e-497b-8557-c361842bcfec",
+        "admission": "admitted",
+        "status": "queued"
+      }
+    ]
+  ],
+  "capacity": [
+    429,
+    {
+      "requestId": "282e046e-971b-4f6f-b051-e1b63701449d",
+      "admission": "rejected",
+      "status": "failed",
+      "error": "The agent is busy. Try again in a moment."
+    }
+  ],
+  "altered_duplicate": [
+    409,
+    {
+      "error": "requestId reused with different input"
+    }
+  ],
+  "different_submission": [
+    409,
+    {
+      "error": "This chat is still working on the previous question."
+    }
+  ],
+  "session": "app-c1fcfa2d-993a-458d-94e4-b386e0ca0783",
+  "run": "run_bc332e7d3794478794466895ac0a8e0c"
+}

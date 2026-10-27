@@ -1,0 +1,15 @@
+{
+  "chat": "1e313320-4322-4306-b2c5-16a3ab0b23f2",
+  "session": "app-216e410e-b7e3-4611-9479-4189b7d4d341",
+  "turns": [
+    {
+      "requestId": "d795f0f8-7079-432c-abb5-21388a7501dd",
+      "msgIndex": 1,
+      "created": 1793031048004,
+      "admission": "admitted",
+      "runId": "run_fdab52114f164923a43d98aca00b9db6",
+      "status": "completed",
+      "output": "stage8-a, the main datasets cover different aspects of dengue:\n\nWeekly Number of Dengue and Dengue Haemorrhagic Fever Cases \u2014 Ministry of Health. Weekly lab-confirmed case counts for 2014\u20132018; the best match for historical weekly case trends.\n\nDengue Clusters (GEOJSON) \u2014 National Environment Agency. Active cluster boundaries with case counts and locality information; useful for geographical monitoring, rather than a national weekly time series.\n\nDengue Outbreak Statistics \u2014 National Environment Agency. Yearly dengue incidence rates; useful for annual comparisons, but rates are not raw case counts.\n\nThe search also found regional \u201cDengue (Cases)\u201d datasets for Central, North East, North West, South East and South West. Their indexed descriptions do not establish their time coverage.\n\nSources\n\nWeekly Number of Dengue and Dengue Haemorrhagic Fever Cases \u2014 d_ac1eecf0886ff0bceefbc51556247015\nhttps://data.gov.sg/datasets/d_ac1eecf0886ff0bceefbc51556247015/view\n\nDengue Clusters (GEOJSON) \u2014 d_dbfabf16158d1b0e1c420627c0819168\nhttps://data.gov.sg/datasets/d_dbfabf16158d1b0e1c420627c0819168/view\n\nDengue Outbreak Statistics \u2014 d_8763ae810003718ad638e719ec9118df\nhttps://data.gov.sg/datasets/d_8763ae810003718ad638e719ec9118df/view"
+    }
+  ]
+}

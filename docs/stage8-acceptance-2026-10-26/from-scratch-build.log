@@ -1,0 +1,1943 @@
+ Image stage8-rebuild-hermes-api Building
+ Image stage8-rebuild-web Building
+ Image stage8-rebuild-indexer Building
+ Image stage8-rebuild-qmd Building
+ Image stage8-rebuild-datagov-mcp Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.44kB done
+#1 DONE 0.0s
+
+#2 [indexer internal] load build definition from Dockerfile
+#2 transferring dockerfile: 222B done
+#2 DONE 0.0s
+
+#3 [datagov-mcp internal] load build definition from Dockerfile
+#3 transferring dockerfile: 772B done
+#3 DONE 0.0s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 380B done
+#4 DONE 0.0s
+
+#5 [hermes-api internal] load build definition from Dockerfile
+#5 transferring dockerfile: 2.58kB done
+#5 DONE 0.0s
+
+#6 [qmd internal] load build definition from Dockerfile
+#6 transferring dockerfile: 1.59kB done
+#6 DONE 0.0s
+
+#7 [qmd internal] load metadata for docker.io/library/node:22-slim
+#7 DONE 0.0s
+
+#8 [qmd internal] load metadata for docker.io/oven/bun:1.4.4
+#8 DONE 0.0s
+
+#9 [datagov-mcp internal] load metadata for docker.io/library/python:3.12-slim
+#9 DONE 0.0s
+
+#10 [web internal] load .dockerignore
+#10 transferring context: 59B done
+#10 DONE 0.0s
+
+#11 [indexer internal] load .dockerignore
+#11 transferring context: 2B done
+#11 DONE 0.0s
+
+#12 [datagov-mcp internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#13 [web build 2/6] WORKDIR /app
+#13 CACHED
+
+#14 [qmd stage-1  1/14] FROM docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
+#14 resolve docker.io/library/node:22-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d 0.0s done
+#14 CACHED
+
+#15 [datagov-mcp internal] load build context
+#15 DONE 0.0s
+
+#16 [qmd bun 1/1] FROM docker.io/oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d
+#16 resolve docker.io/oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d 0.0s done
+#16 CACHED
+
+#17 [indexer internal] load build context
+#17 transferring context: 71B done
+#17 DONE 0.0s
+
+#18 [web internal] load build context
+#18 transferring context: 3.17kB done
+#18 DONE 0.0s
+
+#19 [datagov-mcp 1/4] FROM docker.io/library/python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704
+#19 resolve docker.io/library/python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704
+#19 resolve docker.io/library/python:3.12-slim@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704 0.1s done
+#19 DONE 0.1s
+
+#20 [datagov-mcp 2/4] WORKDIR /app
+#20 CACHED
+
+#21 [web build 3/6] COPY package.json ./
+#21 DONE 0.1s
+
+#15 [datagov-mcp internal] load build context
+#15 transferring context: 235B done
+#15 DONE 0.0s
+
+#22 [datagov-mcp 3/6] COPY pyproject.toml .
+#22 DONE 0.0s
+
+#23 [web build 4/6] RUN npm install
+#23 ...
+
+#24 [indexer 3/4] RUN pip install --no-cache-dir "httpx>=0.27"
+#24 2.060 Collecting httpx>=0.27
+#24 2.173   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#24 2.212 Collecting anyio (from httpx>=0.27)
+#24 2.232   Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+#24 2.264 Collecting certifi (from httpx>=0.27)
+#24 2.282   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+#24 2.310 Collecting httpcore==1.* (from httpx>=0.27)
+#24 2.329   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#24 2.369 Collecting idna (from httpx>=0.27)
+#24 2.386   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#24 2.419 Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27)
+#24 2.454   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#24 2.579 Collecting typing_extensions>=4.16.0 (from anyio->httpx>=0.27)
+#24 2.607   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#24 2.652 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#24 2.718 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#24 2.762 Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+#24 3.057 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#24 3.073 Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+#24 3.104 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#24 3.127 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#24 3.201 Installing collected packages: typing_extensions, idna, h11, certifi, httpcore, anyio, httpx
+#24 3.531 Successfully installed anyio-4.15.1 certifi-2026.10.23 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 typing_extensions-4.16.0
+#24 3.531 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#24 3.665
+#24 3.665 [notice] A new release of pip is available: 25.0.1 -> 26.2.2
+#24 3.665 [notice] To update, run: pip install --upgrade pip
+#24 DONE 3.8s
+
+#25 [indexer 4/4] COPY build_corpus.py test_corpus.py ./
+#25 DONE 0.1s
+
+#26 [indexer] exporting to image
+#26 exporting layers
+#26 exporting layers 0.5s done
+#26 exporting manifest sha256:8b18ac3eea3d481edc685c11eb2fe9a5ce5ae35ff754c15ca74a30409f9b7be6 done
+#26 exporting config sha256:5e4a39ddd3cb3bfa29319e4942b7cd5b33b6c6c27ef83f70ebd18ad595f9e3aa done
+#26 exporting attestation manifest sha256:81a6363f8e3bf27368d9a3ffb424306b8a18a081abb720c4247909ba5ffa364b
+#26 exporting attestation manifest sha256:81a6363f8e3bf27368d9a3ffb424306b8a18a081abb720c4247909ba5ffa364b 0.0s done
+#26 exporting manifest list sha256:86857414c2434d83674e30500553ae6cd30ad08f87321df9fac2cd9022be9e44 done
+#26 naming to docker.io/library/stage8-rebuild-indexer:latest done
+#26 unpacking to docker.io/library/stage8-rebuild-indexer:latest
+#26 unpacking to docker.io/library/stage8-rebuild-indexer:latest 0.3s done
+#26 DONE 0.9s
+
+#27 [datagov-mcp 4/6] RUN pip install --no-cache-dir     "fastmcp>=2.0" "httpx>=0.27" "pandas>=2.2" "matplotlib>=3.9" "duckdb>=1.4,<2" "openpyxl>=3.1,<4" "ijson>=3.4,<4" "pyarrow>=17" "pytest>=8"
+#27 2.007 Collecting fastmcp>=2.0
+#27 2.114   Downloading fastmcp-4.1.4-py3-none-any.whl.metadata (9.5 kB)
+#27 2.156 Collecting httpx>=0.27
+#27 2.174   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#27 2.296 Collecting pandas>=2.2
+#27 2.315   Downloading pandas-3.1.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (18 kB)
+#27 2.472 Collecting matplotlib>=3.9
+#27 2.500   Downloading matplotlib-3.11.2-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (80 kB)
+#27 2.714 Collecting duckdb<2,>=1.4
+#27 2.744   Downloading duckdb-1.5.6-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (4.2 kB)
+#27 2.773 Collecting openpyxl<4,>=3.1
+#27 2.792   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#27 2.865 Collecting ijson<4,>=3.4
+#27 2.898   Downloading ijson-3.6.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (23 kB)
+#27 2.993 Collecting pyarrow>=17
+#27 3.009   Downloading pyarrow-26.0.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.0 kB)
+#27 3.088 Collecting pytest>=8
+#27 3.118   Downloading pytest-9.1.1-py3-none-any.whl.metadata (7.6 kB)
+#27 3.172 Collecting fastmcp-slim==4.1.4 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.194   Downloading fastmcp_slim-4.1.4-py3-none-any.whl.metadata (11 kB)
+#27 3.248 Collecting mcp-types<3.0.0,>=2.0.0 (from fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.267   Downloading mcp_types-2.3.0-py3-none-any.whl.metadata (1.9 kB)
+#27 3.298 Collecting platformdirs>=4.0.0 (from fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.313   Downloading platformdirs-4.13.5-py3-none-any.whl.metadata (5.5 kB)
+#27 3.343 Collecting pydantic-settings>=2.0.0 (from fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.360   Downloading pydantic_settings-2.16.1-py3-none-any.whl.metadata (4.0 kB)
+#27 3.640 Collecting pydantic>=2.12.0 (from pydantic[email]>=2.12.0->fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.661   Downloading pydantic-2.14.1-py3-none-any.whl.metadata (133 kB)
+#27 3.707 Collecting python-dotenv>=1.1.0 (from fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.722   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#27 3.839 Collecting rich>=13.9.4 (from fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.857   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+#27 3.916 Collecting typing-extensions>=4.0.0 (from fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.938   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#27 3.978 Collecting authlib>=1.6.11 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 3.997   Downloading authlib-1.9.1-py2.py3-none-any.whl.metadata (10 kB)
+#27 4.030 Collecting exceptiongroup>=1.2.2 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.050   Downloading exceptiongroup-1.3.1-py3-none-any.whl.metadata (6.7 kB)
+#27 4.076 Collecting httpx2>=2.5.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.096   Downloading httpx2-2.16.0-py3-none-any.whl.metadata (10 kB)
+#27 4.135 Collecting mcp<3.0.0,>=2.3.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.157   Downloading mcp-2.3.0-py3-none-any.whl.metadata (6.6 kB)
+#27 4.206 Collecting opentelemetry-api>=1.28.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.257   Downloading opentelemetry_api-1.45.1-py3-none-any.whl.metadata (1.4 kB)
+#27 4.285 Collecting py-key-value-aio<0.5.0,>=0.4.4 (from py-key-value-aio[filetree,memory]<0.5.0,>=0.4.4; extra == "client"->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.312   Downloading py_key_value_aio-0.4.6-py3-none-any.whl.metadata (16 kB)
+#27 4.386 Collecting starlette>=1.0.1 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.404   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#27 4.444 Collecting certifi>=2026.10.19 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.470   Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+#27 4.549 Collecting cyclopts>=4.0.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.577   Downloading cyclopts-5.3.1-py3-none-any.whl.metadata (12 kB)
+#27 4.669 Collecting griffelib>=2.0.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.707   Downloading griffelib-2.4.1-py3-none-any.whl.metadata (1.9 kB)
+#27 4.749 Collecting joserfc>=1.5.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.767   Downloading joserfc-1.7.7-py3-none-any.whl.metadata (3.2 kB)
+#27 4.790 Collecting jsonref>=1.1.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.809   Downloading jsonref-1.1.0-py3-none-any.whl.metadata (2.7 kB)
+#27 ...
+
+#28 [indexer] resolving provenance for metadata file
+#28 DONE 0.0s
+
+#27 [datagov-mcp 4/6] RUN pip install --no-cache-dir     "fastmcp>=2.0" "httpx>=0.27" "pandas>=2.2" "matplotlib>=3.9" "duckdb>=1.4,<2" "openpyxl>=3.1,<4" "ijson>=3.4,<4" "pyarrow>=17" "pytest>=8"
+#27 4.836 Collecting jsonschema-path>=0.3.4 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.857   Downloading jsonschema_path-0.5.0-py3-none-any.whl.metadata (8.1 kB)
+#27 4.894 Collecting openapi-pydantic>=0.6.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 4.924   Downloading openapi_pydantic-0.6.0-py3-none-any.whl.metadata (12 kB)
+#27 5.021 Collecting packaging>=24.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.039   Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+#27 5.067 Collecting pyperclip>=1.9.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.088   Downloading pyperclip-1.11.0-py3-none-any.whl.metadata (2.4 kB)
+#27 5.113 Collecting python-multipart>=0.0.26 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.136   Downloading python_multipart-0.0.32-py3-none-any.whl.metadata (2.1 kB)
+#27 5.209 Collecting pyyaml<7.0,>=6.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.245   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.4 kB)
+#27 5.289 Collecting uncalled-for>=0.4.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.331   Downloading uncalled_for-0.4.1-py3-none-any.whl.metadata (3.3 kB)
+#27 5.390 Collecting uvicorn>=0.35 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.409   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#27 5.543 Collecting watchfiles>=1.0.0 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.560   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.9 kB)
+#27 5.788 Collecting websockets>=15.0.1 (from fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 5.850   Downloading websockets-17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.3 kB)
+#27 5.884 Collecting anyio (from httpx>=0.27)
+#27 5.904   Downloading anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+#27 5.933 Collecting httpcore==1.* (from httpx>=0.27)
+#27 5.954   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#27 5.980 Collecting idna (from httpx>=0.27)
+#27 5.995   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#27 6.015 Collecting h11>=0.16 (from httpcore==1.*->httpx>=0.27)
+#27 6.033   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#27 6.296 Collecting numpy>=2.0.2 (from pandas>=2.2)
+#27 6.333   Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+#27 6.391 Collecting python-dateutil>=2.9.0 (from pandas>=2.2)
+#27 6.457   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+#27 6.573 Collecting contourpy>=1.0.1 (from matplotlib>=3.9)
+#27 6.625   Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (3.8 kB)
+#27 6.664 Collecting cycler>=0.10 (from matplotlib>=3.9)
+#27 6.725   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+#27 7.184 Collecting fonttools>=4.28.2 (from matplotlib>=3.9)
+#27 7.221   Downloading fonttools-4.67.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (137 kB)
+#27 7.418 Collecting kiwisolver>=1.3.1 (from matplotlib>=3.9)
+#27 7.575   Downloading kiwisolver-1.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (5.2 kB)
+#27 7.847 Collecting pillow>=9 (from matplotlib>=3.9)
+#27 7.878   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.1 kB)
+#27 7.932 Collecting pyparsing>=3 (from matplotlib>=3.9)
+#27 7.959   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#27 7.990 Collecting et-xmlfile (from openpyxl<4,>=3.1)
+#27 8.013   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#27 8.052 Collecting iniconfig>=1.0.1 (from pytest>=8)
+#27 7.973   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#27 8.010 Collecting pluggy<2,>=1.5 (from pytest>=8)
+#27 8.036   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#27 8.072 Collecting pygments>=2.7.2 (from pytest>=8)
+#27 8.092   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#27 8.139 Collecting six>=1.6 (from python-dateutil>=2.9.0->pandas>=2.2)
+#27 8.161   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#27 8.187 Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.2)
+#27 8.209   Downloading tzdata-2026.5-py2.py3-none-any.whl.metadata (1.4 kB)
+#27 8.455 Collecting cryptography>=45.0.1 (from authlib>=1.6.11->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 8.546   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_aarch64.whl.metadata (4.4 kB)
+#27 8.590 Collecting attrs>=23.1.0 (from cyclopts>=4.0.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 8.629   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#27 8.693 Collecting docstring-parser<4.0,>=0.15 (from cyclopts>=4.0.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 8.747   Downloading docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+#27 8.771 Collecting rich-rst<3,>=2.0.1 (from cyclopts>=4.0.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 8.790   Downloading rich_rst-2.2.0-py3-none-any.whl.metadata (5.0 kB)
+#27 8.826 Collecting httpcore2==2.16.0 (from httpx2>=2.5.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 8.846   Downloading httpcore2-2.16.0-py3-none-any.whl.metadata (27 kB)
+#27 8.907 Collecting truststore>=0.10 (from httpx2>=2.5.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 8.955   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#27 8.988 Collecting pathable<0.7.0,>=0.6.0 (from jsonschema-path>=0.3.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.005   Downloading pathable-0.6.0-py3-none-any.whl.metadata (7.2 kB)
+#27 9.043 Collecting referencing<0.38.0 (from jsonschema-path>=0.3.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.063   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#27 9.102 Collecting jsonschema>=4.20.0 (from mcp<3.0.0,>=2.3.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.129   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#27 9.159 Collecting pyjwt>=2.10.1 (from pyjwt[crypto]>=2.10.1->mcp<3.0.0,>=2.3.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.188   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#27 9.230 Collecting sse-starlette>=3.0.0 (from mcp<3.0.0,>=2.3.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.280   Downloading sse_starlette-3.6.0-py3-none-any.whl.metadata (15 kB)
+#27 9.306 Collecting typing-inspection>=0.4.1 (from mcp<3.0.0,>=2.3.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.325   Downloading typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+#27 9.372 Collecting beartype>=0.20.0 (from py-key-value-aio<0.5.0,>=0.4.4->py-key-value-aio[filetree,memory]<0.5.0,>=0.4.4; extra == "client"->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.395   Downloading beartype-0.23.1-py3-none-any.whl.metadata (35 kB)
+#27 9.454 Collecting aiofile>=3.12.3 (from py-key-value-aio[filetree,memory]<0.5.0,>=0.4.4; extra == "client"->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.495   Downloading aiofile-3.12.3-py3-none-any.whl.metadata (17 kB)
+#27 9.559 Collecting cachetools>=5.0.0 (from py-key-value-aio[filetree,memory]<0.5.0,>=0.4.4; extra == "client"->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.575   Downloading cachetools-7.2.6-py3-none-any.whl.metadata (5.5 kB)
+#27 9.597 Collecting annotated-types>=0.6.0 (from pydantic>=2.12.0->pydantic[email]>=2.12.0->fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 9.616   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#27 ...
+
+#29 [hermes-api internal] load metadata for docker.io/library/debian:bookworm-slim
+#29 ...
+
+#30 [qmd internal] load build context
+#30 transferring context: 42B 8.1s
+#30 ...
+
+#31 [qmd stage-1  2/14] RUN apt-get update     && apt-get install -y --no-install-recommends sqlite3 libsqlite3-dev curl ca-certificates python3 make g++ git     && rm -rf /var/lib/apt/lists/*
+#31 0.344 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#31 0.408 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#31 0.440 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#31 0.471 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#31 1.548 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#31 1.557 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [356 kB]
+#31 2.341 Fetched 9294 kB in 2s (4402 kB/s)
+#31 2.341 Reading package lists...
+#31 2.776 Reading package lists...
+#31 3.403 Building dependency tree...
+#31 3.529 Reading state information...
+#31 3.716 The following additional packages will be installed:
+#31 3.716   binutils binutils-aarch64-linux-gnu binutils-common cpp cpp-12 g++-12 gcc
+#31 3.717   gcc-12 git-man libasan8 libatomic1 libbinutils libbrotli1 libc-dev-bin
+#31 3.717   libc6-dev libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libcurl3-gnutls
+#31 3.717   libcurl4 liberror-perl libexpat1 libgcc-12-dev libgdbm-compat4 libgdbm6
+#31 3.717   libgomp1 libgprofng0 libgssapi-krb5-2 libhwasan0 libisl23 libitm1
+#31 3.717   libjansson4 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+#31 3.717   libldap-2.5-0 liblsan0 libmpc3 libmpfr6 libncursesw6 libnghttp2-14
+#31 3.717   libnsl-dev libnsl2 libperl5.36 libpsl5 libpython3-stdlib
+#31 3.717   libpython3.11-minimal libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2
+#31 3.717   libsasl2-modules-db libsqlite3-0 libssh2-1 libssl3 libstdc++-12-dev
+#31 3.717   libtirpc-common libtirpc-dev libtirpc3 libtsan2 libubsan1 linux-libc-dev
+#31 3.717   media-types openssl perl perl-modules-5.36 python3-minimal python3.11
+#31 3.717   python3.11-minimal readline-common rpcsvc-proto
+#31 3.720 Suggested packages:
+#31 3.720   binutils-doc cpp-doc gcc-12-locales cpp-12-doc gcc-12-doc gcc-multilib
+#31 3.720   manpages-dev autoconf automake libtool flex bison gdb gcc-doc gettext-base
+#31 3.720   git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui gitk gitweb
+#31 3.720   git-cvs git-mediawiki git-svn glibc-doc gdbm-l10n krb5-doc krb5-user
+#31 3.720   sensible-utils sqlite3-doc libstdc++-12-doc make-doc perl-doc
+#31 3.720   libterm-readline-gnu-perl | libterm-readline-perl-perl
+#31 3.720   libtap-harness-archive-perl python3-doc python3-tk python3-venv
+#31 3.720   python3.11-venv python3.11-doc binfmt-support readline-doc
+#31 3.720 Recommended packages:
+#31 3.720   patch less ssh-client manpages manpages-dev libc-devtools krb5-locales
+#31 3.720   libldap-common libgpm2 publicsuffix libsasl2-modules netbase
+#31 4.057 The following NEW packages will be installed:
+#31 4.057   binutils binutils-aarch64-linux-gnu binutils-common ca-certificates cpp
+#31 4.057   cpp-12 curl g++ g++-12 gcc gcc-12 git git-man libasan8 libatomic1
+#31 4.057   libbinutils libbrotli1 libc-dev-bin libc6-dev libcc1-0 libcrypt-dev
+#31 4.057   libctf-nobfd0 libctf0 libcurl3-gnutls libcurl4 liberror-perl libexpat1
+#31 4.057   libgcc-12-dev libgdbm-compat4 libgdbm6 libgomp1 libgprofng0 libgssapi-krb5-2
+#31 4.057   libhwasan0 libisl23 libitm1 libjansson4 libk5crypto3 libkeyutils1 libkrb5-3
+#31 4.057   libkrb5support0 libldap-2.5-0 liblsan0 libmpc3 libmpfr6 libncursesw6
+#31 4.057   libnghttp2-14 libnsl-dev libnsl2 libperl5.36 libpsl5 libpython3-stdlib
+#31 4.057   libpython3.11-minimal libpython3.11-stdlib libreadline8 librtmp1 libsasl2-2
+#31 4.057   libsasl2-modules-db libsqlite3-0 libsqlite3-dev libssh2-1 libssl3
+#31 4.057   libstdc++-12-dev libtirpc-common libtirpc-dev libtirpc3 libtsan2 libubsan1
+#31 4.057   linux-libc-dev make media-types openssl perl perl-modules-5.36 python3
+#31 4.057   python3-minimal python3.11 python3.11-minimal readline-common rpcsvc-proto
+#31 4.057   sqlite3
+#31 4.137 0 upgraded, 81 newly installed, 0 to remove and 1 not upgraded.
+#31 4.137 Need to get 86.6 MB of archives.
+#31 4.137 After this operation, 388 MB of additional disk space will be used.
+#31 4.137 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#31 4.546 Get:2 http://deb.debian.org/debian bookworm/main arm64 libgdbm6 arm64 1.23-3 [70.9 kB]
+#31 4.554 Get:3 http://deb.debian.org/debian bookworm/main arm64 libgdbm-compat4 arm64 1.23-3 [48.0 kB]
+#31 4.573 Get:4 http://deb.debian.org/debian-security bookworm-security/main arm64 libperl5.36 arm64 5.36.0-7+deb12u4 [4002 kB]
+#31 5.255 Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 perl arm64 5.36.0-7+deb12u4 [239 kB]
+#31 5.284 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 libssl3 arm64 3.0.22-1~deb12u2 [1829 kB]
+#31 5.692 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 libpython3.11-minimal arm64 3.11.2-6+deb12u9 [814 kB]
+#31 5.788 Get:8 http://deb.debian.org/debian-security bookworm-security/main arm64 libexpat1 arm64 2.5.0-1+deb12u5 [91.7 kB]
+#31 5.798 Get:9 http://deb.debian.org/debian-security bookworm-security/main arm64 python3.11-minimal arm64 3.11.2-6+deb12u9 [1862 kB]
+#31 6.174 Get:10 http://deb.debian.org/debian bookworm/main arm64 python3-minimal arm64 3.11.2-1+b1 [26.3 kB]
+#31 6.177 Get:11 http://deb.debian.org/debian bookworm/main arm64 media-types all 10.0.0 [26.1 kB]
+#31 6.179 Get:12 http://deb.debian.org/debian bookworm/main arm64 libncursesw6 arm64 6.4-4 [122 kB]
+#31 6.191 Get:13 http://deb.debian.org/debian bookworm/main arm64 libkrb5support0 arm64 1.20.1-2+deb12u5 [32.6 kB]
+#31 6.194 Get:14 http://deb.debian.org/debian bookworm/main arm64 libk5crypto3 arm64 1.20.1-2+deb12u5 [79.9 kB]
+#31 6.200 Get:15 http://deb.debian.org/debian bookworm/main arm64 libkeyutils1 arm64 1.6.3-2 [8844 B]
+#31 6.201 Get:16 http://deb.debian.org/debian bookworm/main arm64 libkrb5-3 arm64 1.20.1-2+deb12u5 [316 kB]
+#31 6.222 Get:17 http://deb.debian.org/debian bookworm/main arm64 libgssapi-krb5-2 arm64 1.20.1-2+deb12u5 [124 kB]
+#31 6.228 Get:18 http://deb.debian.org/debian bookworm/main arm64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
+#31 6.236 Get:19 http://deb.debian.org/debian bookworm/main arm64 libtirpc3 arm64 1.3.3+ds-1 [80.9 kB]
+#31 6.243 Get:20 http://deb.debian.org/debian bookworm/main arm64 libnsl2 arm64 1.3.0-2 [36.9 kB]
+#31 6.255 Get:21 http://deb.debian.org/debian bookworm/main arm64 readline-common all 8.2-1.3 [69.0 kB]
+#31 6.262 Get:22 http://deb.debian.org/debian bookworm/main arm64 libreadline8 arm64 8.2-1.3 [155 kB]
+#31 6.272 Get:23 http://deb.debian.org/debian bookworm/main arm64 libsqlite3-0 arm64 3.40.1-2+deb12u2 [786 kB]
+#31 6.328 Get:24 http://deb.debian.org/debian-security bookworm-security/main arm64 libpython3.11-stdlib arm64 3.11.2-6+deb12u9 [1750 kB]
+#31 6.494 Get:25 http://deb.debian.org/debian-security bookworm-security/main arm64 python3.11 arm64 3.11.2-6+deb12u9 [575 kB]
+#31 6.559 Get:26 http://deb.debian.org/debian bookworm/main arm64 libpython3-stdlib arm64 3.11.2-1+b1 [9296 B]
+#31 6.560 Get:27 http://deb.debian.org/debian bookworm/main arm64 python3 arm64 3.11.2-1+b1 [26.3 kB]
+#31 6.562 Get:28 http://deb.debian.org/debian-security bookworm-security/main arm64 openssl arm64 3.0.22-1~deb12u2 [1410 kB]
+#31 6.701 Get:29 http://deb.debian.org/debian-security bookworm-security/main arm64 ca-certificates all 20250419~deb12u2 [161 kB]
+#31 6.710 Get:30 http://deb.debian.org/debian bookworm/main arm64 binutils-common arm64 2.40-2 [2487 kB]
+#31 6.938 Get:31 http://deb.debian.org/debian bookworm/main arm64 libbinutils arm64 2.40-2 [645 kB]
+#31 7.052 Get:32 http://deb.debian.org/debian bookworm/main arm64 libctf-nobfd0 arm64 2.40-2 [144 kB]
+#31 7.060 Get:33 http://deb.debian.org/debian bookworm/main arm64 libctf0 arm64 2.40-2 [79.2 kB]
+#31 7.086 Get:34 http://deb.debian.org/debian bookworm/main arm64 libgprofng0 arm64 2.40-2 [680 kB]
+#31 7.226 Get:35 http://deb.debian.org/debian bookworm/main arm64 libjansson4 arm64 2.14-2 [40.2 kB]
+#31 7.231 Get:36 http://deb.debian.org/debian bookworm/main arm64 binutils-aarch64-linux-gnu arm64 2.40-2 [2637 kB]
+#31 7.530 Get:37 http://deb.debian.org/debian bookworm/main arm64 binutils arm64 2.40-2 [64.9 kB]
+#31 7.538 Get:38 http://deb.debian.org/debian bookworm/main arm64 libisl23 arm64 0.25-1.1 [610 kB]
+#31 7.593 Get:39 http://deb.debian.org/debian bookworm/main arm64 libmpfr6 arm64 4.2.0-1 [600 kB]
+#31 7.731 Get:40 http://deb.debian.org/debian bookworm/main arm64 libmpc3 arm64 1.3.1-1 [49.2 kB]
+#31 7.742 Get:41 http://deb.debian.org/debian bookworm/main arm64 cpp-12 arm64 12.2.0-14+deb12u1 [8228 kB]
+#31 8.358 Get:42 http://deb.debian.org/debian bookworm/main arm64 cpp arm64 4:12.2.0-3 [6832 B]
+#31 8.360 Get:43 http://deb.debian.org/debian-security bookworm-security/main arm64 libbrotli1 arm64 1.0.9-2+deb12u1 [267 kB]
+#31 8.397 Get:44 http://deb.debian.org/debian bookworm/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg-10 [20.8 kB]
+#31 8.400 Get:45 http://deb.debian.org/debian bookworm/main arm64 libsasl2-2 arm64 2.1.28+dfsg-10 [58.0 kB]
+#31 8.406 Get:46 http://deb.debian.org/debian bookworm/main arm64 libldap-2.5-0 arm64 2.5.13+dfsg-5 [171 kB]
+#31 8.420 Get:47 http://deb.debian.org/debian bookworm/main arm64 libnghttp2-14 arm64 1.52.0-1+deb12u3 [69.0 kB]
+#31 8.425 Get:48 http://deb.debian.org/debian bookworm/main arm64 libpsl5 arm64 0.21.2-1 [58.6 kB]
+#31 8.428 Get:49 http://deb.debian.org/debian bookworm/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b2 [59.4 kB]
+#31 8.432 Get:50 http://deb.debian.org/debian-security bookworm-security/main arm64 libssh2-1 arm64 1.10.0-3+deb12u1 [169 kB]
+#31 8.441 Get:51 http://deb.debian.org/debian bookworm/main arm64 libcurl4 arm64 7.88.1-10+deb12u15 [367 kB]
+#31 8.461 Get:52 http://deb.debian.org/debian bookworm/main arm64 curl arm64 7.88.1-10+deb12u15 [310 kB]
+#31 8.476 Get:53 http://deb.debian.org/debian bookworm/main arm64 libcc1-0 arm64 12.2.0-14+deb12u1 [37.7 kB]
+#31 8.478 Get:54 http://deb.debian.org/debian bookworm/main arm64 libgomp1 arm64 12.2.0-14+deb12u1 [104 kB]
+#31 8.483 Get:55 http://deb.debian.org/debian bookworm/main arm64 libitm1 arm64 12.2.0-14+deb12u1 [24.0 kB]
+#31 8.485 Get:56 http://deb.debian.org/debian bookworm/main arm64 libatomic1 arm64 12.2.0-14+deb12u1 [9568 B]
+#31 8.492 Get:57 http://deb.debian.org/debian bookworm/main arm64 libasan8 arm64 12.2.0-14+deb12u1 [2096 kB]
+#31 8.741 Get:58 http://deb.debian.org/debian bookworm/main arm64 liblsan0 arm64 12.2.0-14+deb12u1 [926 kB]
+#31 8.912 Get:59 http://deb.debian.org/debian bookworm/main arm64 libtsan2 arm64 12.2.0-14+deb12u1 [2178 kB]
+#31 9.242 Get:60 http://deb.debian.org/debian bookworm/main arm64 libubsan1 arm64 12.2.0-14+deb12u1 [862 kB]
+#31 9.352 Get:61 http://deb.debian.org/debian bookworm/main arm64 libhwasan0 arm64 12.2.0-14+deb12u1 [999 kB]
+#31 9.509 Get:62 http://deb.debian.org/debian bookworm/main arm64 libgcc-12-dev arm64 12.2.0-14+deb12u1 [956 kB]
+#31 9.698 Get:63 http://deb.debian.org/debian bookworm/main arm64 gcc-12 arm64 12.2.0-14+deb12u1 [16.3 MB]
+#31 ...
+
+#27 [datagov-mcp 4/6] RUN pip install --no-cache-dir     "fastmcp>=2.0" "httpx>=0.27" "pandas>=2.2" "matplotlib>=3.9" "duckdb>=1.4,<2" "openpyxl>=3.1,<4" "ijson>=3.4,<4" "pyarrow>=17" "pytest>=8"
+#27 10.75 Collecting pydantic-core==2.50.1 (from pydantic>=2.12.0->pydantic[email]>=2.12.0->fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 10.77   Downloading pydantic_core-2.50.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.5 kB)
+#27 10.82 Collecting email-validator>=2.0.0 (from pydantic[email]>=2.12.0->fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 10.84   Downloading email_validator-2.3.0-py3-none-any.whl.metadata (26 kB)
+#27 10.88 Collecting markdown-it-py>=2.2.0 (from rich>=13.9.4->fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 10.90   Downloading markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+#27 10.95 Collecting click>=7.0 (from uvicorn>=0.35->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 10.97   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+#27 11.06 Collecting caio~=0.12.0 (from aiofile>=3.12.3->py-key-value-aio[filetree,memory]<0.5.0,>=0.4.4; extra == "client"->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 11.09   Downloading caio-0.12.10-cp312-cp312-manylinux_2_34_aarch64.whl.metadata (4.6 kB)
+#27 11.25 Collecting cffi>=2.0.0 (from cryptography>=45.0.1->authlib>=1.6.11->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 11.27   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.5 kB)
+#27 11.30 Collecting dnspython>=2.0.0 (from email-validator>=2.0.0->pydantic[email]>=2.12.0->fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 11.32   Downloading dnspython-2.9.0-py3-none-any.whl.metadata (5.7 kB)
+#27 11.36 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.20.0->mcp<3.0.0,>=2.3.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 11.39   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#27 11.66 Collecting rpds-py>=0.25.0 (from jsonschema>=4.20.0->mcp<3.0.0,>=2.3.0->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 11.68   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.1 kB)
+#27 11.71 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.9.4->fastmcp-slim==4.1.4->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 11.73   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#27 11.87 Collecting pycparser (from cffi>=2.0.0->cryptography>=45.0.1->authlib>=1.6.11->fastmcp-slim[client,server]==4.1.4->fastmcp>=2.0)
+#27 11.89   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#27 11.94 Downloading fastmcp-4.1.4-py3-none-any.whl (8.2 kB)
+#27 11.97 Downloading fastmcp_slim-4.1.4-py3-none-any.whl (935 kB)
+#27 12.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 935.7/935.7 kB 8.8 MB/s eta 0:00:00
+#27 12.10 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#27 12.13 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#27 12.17 Downloading pandas-3.1.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
+#27 13.27    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 10.4 MB/s eta 0:00:00
+#27 13.29 Downloading matplotlib-3.11.2-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (10.7 MB)
+#27 14.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 14.4 MB/s eta 0:00:00
+#27 14.05 Downloading duckdb-1.5.6-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (19.5 MB)
+#27 ...
+
+#30 [qmd internal] load build context
+#30 transferring context: 2.69kB 15.0s done
+#30 DONE 15.0s
+
+#31 [qmd stage-1  2/14] RUN apt-get update     && apt-get install -y --no-install-recommends sqlite3 libsqlite3-dev curl ca-certificates python3 make g++ git     && rm -rf /var/lib/apt/lists/*
+#31 12.17 Get:64 http://deb.debian.org/debian bookworm/main arm64 gcc arm64 4:12.2.0-3 [5244 B]
+#31 12.17 Get:65 http://deb.debian.org/debian bookworm/main arm64 libc-dev-bin arm64 2.36-9+deb12u14 [47.2 kB]
+#31 12.18 Get:66 http://deb.debian.org/debian-security bookworm-security/main arm64 linux-libc-dev arm64 6.1.190-1 [2385 kB]
+#31 12.44 Get:67 http://deb.debian.org/debian bookworm/main arm64 libcrypt-dev arm64 1:4.4.33-2 [121 kB]
+#31 12.46 Get:68 http://deb.debian.org/debian bookworm/main arm64 libtirpc-dev arm64 1.3.3+ds-1 [194 kB]
+#31 12.48 Get:69 http://deb.debian.org/debian bookworm/main arm64 libnsl-dev arm64 1.3.0-2 [66.1 kB]
+#31 12.49 Get:70 http://deb.debian.org/debian bookworm/main arm64 rpcsvc-proto arm64 1.4.3-1 [59.7 kB]
+#31 12.50 Get:71 http://deb.debian.org/debian bookworm/main arm64 libc6-dev arm64 2.36-9+deb12u14 [1436 kB]
+#31 12.68 Get:72 http://deb.debian.org/debian bookworm/main arm64 libstdc++-12-dev arm64 12.2.0-14+deb12u1 [2007 kB]
+#31 12.89 Get:73 http://deb.debian.org/debian bookworm/main arm64 g++-12 arm64 12.2.0-14+deb12u1 [9072 kB]
+#31 14.42 Get:74 http://deb.debian.org/debian bookworm/main arm64 g++ arm64 4:12.2.0-3 [1336 B]
+#31 14.42 Get:75 http://deb.debian.org/debian bookworm/main arm64 libcurl3-gnutls arm64 7.88.1-10+deb12u15 [362 kB]
+#31 14.47 Get:76 http://deb.debian.org/debian bookworm/main arm64 liberror-perl all 0.17029-2 [29.0 kB]
+#31 14.47 Get:77 http://deb.debian.org/debian bookworm/main arm64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#31 14.90 Get:78 http://deb.debian.org/debian bookworm/main arm64 git arm64 1:2.39.5-0+deb12u3 [7153 kB]
+#31 15.86 Get:79 http://deb.debian.org/debian bookworm/main arm64 libsqlite3-dev arm64 3.40.1-2+deb12u2 [979 kB]
+#31 15.96 Get:80 http://deb.debian.org/debian bookworm/main arm64 make arm64 4.3-4.1 [391 kB]
+#31 15.98 Get:81 http://deb.debian.org/debian bookworm/main arm64 sqlite3 arm64 3.40.1-2+deb12u2 [342 kB]
+#31 16.10 debconf: delaying package configuration, since apt-utils is not installed
+#31 16.11 Fetched 86.6 MB in 12s (7194 kB/s)
+#31 16.12 Selecting previously unselected package perl-modules-5.36.
+#31 16.12 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6090 files and directories currently installed.)
+#31 16.14 Preparing to unpack .../0-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#31 16.14 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#31 16.31 Selecting previously unselected package libgdbm6:arm64.
+#31 16.31 Preparing to unpack .../1-libgdbm6_1.23-3_arm64.deb ...
+#31 16.31 Unpacking libgdbm6:arm64 (1.23-3) ...
+#31 16.32 Selecting previously unselected package libgdbm-compat4:arm64.
+#31 16.32 Preparing to unpack .../2-libgdbm-compat4_1.23-3_arm64.deb ...
+#31 16.33 Unpacking libgdbm-compat4:arm64 (1.23-3) ...
+#31 16.34 Selecting previously unselected package libperl5.36:arm64.
+#31 16.34 Preparing to unpack .../3-libperl5.36_5.36.0-7+deb12u4_arm64.deb ...
+#31 16.34 Unpacking libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#31 16.56 Selecting previously unselected package perl.
+#31 ...
+
+#29 [hermes-api internal] load metadata for docker.io/library/debian:bookworm-slim
+#29 DONE 16.6s
+
+#32 [hermes-api internal] load .dockerignore
+#32 transferring context: 2B done
+#32 DONE 0.0s
+
+#33 [hermes-api stage-0 1/7] FROM docker.io/library/debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8
+#33 resolve docker.io/library/debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 done
+#33 CACHED
+
+#34 [hermes-api internal] load build context
+#34 transferring context: 161B done
+#34 DONE 0.0s
+
+#31 [qmd stage-1  2/14] RUN apt-get update     && apt-get install -y --no-install-recommends sqlite3 libsqlite3-dev curl ca-certificates python3 make g++ git     && rm -rf /var/lib/apt/lists/*
+#31 16.56 Preparing to unpack .../4-perl_5.36.0-7+deb12u4_arm64.deb ...
+#31 16.57 Unpacking perl (5.36.0-7+deb12u4) ...
+#31 16.59 Selecting previously unselected package libssl3:arm64.
+#31 16.59 Preparing to unpack .../5-libssl3_3.0.22-1~deb12u2_arm64.deb ...
+#31 16.59 Unpacking libssl3:arm64 (3.0.22-1~deb12u2) ...
+#31 16.71 Selecting previously unselected package libpython3.11-minimal:arm64.
+#31 16.71 Preparing to unpack .../6-libpython3.11-minimal_3.11.2-6+deb12u9_arm64.deb ...
+#31 16.71 Unpacking libpython3.11-minimal:arm64 (3.11.2-6+deb12u9) ...
+#31 16.77 Selecting previously unselected package libexpat1:arm64.
+#31 16.77 Preparing to unpack .../7-libexpat1_2.5.0-1+deb12u5_arm64.deb ...
+#31 16.77 Unpacking libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#31 16.78 Selecting previously unselected package python3.11-minimal.
+#31 16.78 Preparing to unpack .../8-python3.11-minimal_3.11.2-6+deb12u9_arm64.deb ...
+#31 16.79 Unpacking python3.11-minimal (3.11.2-6+deb12u9) ...
+#31 16.89 Setting up libssl3:arm64 (3.0.22-1~deb12u2) ...
+#31 16.89 Setting up libpython3.11-minimal:arm64 (3.11.2-6+deb12u9) ...
+#31 16.90 Setting up libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#31 16.90 Setting up python3.11-minimal (3.11.2-6+deb12u9) ...
+#31 17.30 Selecting previously unselected package python3-minimal.
+#31 17.30 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8429 files and directories currently installed.)
+#31 17.31 Preparing to unpack .../00-python3-minimal_3.11.2-1+b1_arm64.deb ...
+#31 17.31 Unpacking python3-minimal (3.11.2-1+b1) ...
+#31 17.33 Selecting previously unselected package media-types.
+#31 17.33 Preparing to unpack .../01-media-types_10.0.0_all.deb ...
+#31 17.33 Unpacking media-types (10.0.0) ...
+#31 17.40 Selecting previously unselected package libncursesw6:arm64.
+#31 17.40 Preparing to unpack .../02-libncursesw6_6.4-4_arm64.deb ...
+#31 17.40 Unpacking libncursesw6:arm64 (6.4-4) ...
+#31 17.42 Selecting previously unselected package libkrb5support0:arm64.
+#31 17.42 Preparing to unpack .../03-libkrb5support0_1.20.1-2+deb12u5_arm64.deb ...
+#31 17.42 Unpacking libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
+#31 17.44 Selecting previously unselected package libk5crypto3:arm64.
+#31 17.44 Preparing to unpack .../04-libk5crypto3_1.20.1-2+deb12u5_arm64.deb ...
+#31 17.44 Unpacking libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
+#31 17.47 Selecting previously unselected package libkeyutils1:arm64.
+#31 17.47 Preparing to unpack .../05-libkeyutils1_1.6.3-2_arm64.deb ...
+#31 17.47 Unpacking libkeyutils1:arm64 (1.6.3-2) ...
+#31 17.50 Selecting previously unselected package libkrb5-3:arm64.
+#31 17.50 Preparing to unpack .../06-libkrb5-3_1.20.1-2+deb12u5_arm64.deb ...
+#31 17.51 Unpacking libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
+#31 17.55 Selecting previously unselected package libgssapi-krb5-2:arm64.
+#31 17.56 Preparing to unpack .../07-libgssapi-krb5-2_1.20.1-2+deb12u5_arm64.deb ...
+#31 17.56 Unpacking libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
+#31 17.58 Selecting previously unselected package libtirpc-common.
+#31 17.58 Preparing to unpack .../08-libtirpc-common_1.3.3+ds-1_all.deb ...
+#31 17.59 Unpacking libtirpc-common (1.3.3+ds-1) ...
+#31 17.60 Selecting previously unselected package libtirpc3:arm64.
+#31 17.61 Preparing to unpack .../09-libtirpc3_1.3.3+ds-1_arm64.deb ...
+#31 17.61 Unpacking libtirpc3:arm64 (1.3.3+ds-1) ...
+#31 17.63 Selecting previously unselected package libnsl2:arm64.
+#31 17.63 Preparing to unpack .../10-libnsl2_1.3.0-2_arm64.deb ...
+#31 17.63 Unpacking libnsl2:arm64 (1.3.0-2) ...
+#31 17.65 Selecting previously unselected package readline-common.
+#31 17.65 Preparing to unpack .../11-readline-common_8.2-1.3_all.deb ...
+#31 17.65 Unpacking readline-common (8.2-1.3) ...
+#31 17.67 Selecting previously unselected package libreadline8:arm64.
+#31 17.67 Preparing to unpack .../12-libreadline8_8.2-1.3_arm64.deb ...
+#31 17.67 Unpacking libreadline8:arm64 (8.2-1.3) ...
+#31 17.70 Selecting previously unselected package libsqlite3-0:arm64.
+#31 17.70 Preparing to unpack .../13-libsqlite3-0_3.40.1-2+deb12u2_arm64.deb ...
+#31 17.70 Unpacking libsqlite3-0:arm64 (3.40.1-2+deb12u2) ...
+#31 17.75 Selecting previously unselected package libpython3.11-stdlib:arm64.
+#31 17.75 Preparing to unpack .../14-libpython3.11-stdlib_3.11.2-6+deb12u9_arm64.deb ...
+#31 17.76 Unpacking libpython3.11-stdlib:arm64 (3.11.2-6+deb12u9) ...
+#31 17.89 Selecting previously unselected package python3.11.
+#31 17.89 Preparing to unpack .../15-python3.11_3.11.2-6+deb12u9_arm64.deb ...
+#31 17.90 Unpacking python3.11 (3.11.2-6+deb12u9) ...
+#31 17.92 Selecting previously unselected package libpython3-stdlib:arm64.
+#31 17.92 Preparing to unpack .../16-libpython3-stdlib_3.11.2-1+b1_arm64.deb ...
+#31 17.92 Unpacking libpython3-stdlib:arm64 (3.11.2-1+b1) ...
+#31 17.93 Setting up python3-minimal (3.11.2-1+b1) ...
+#31 18.01 Selecting previously unselected package python3.
+#31 18.01 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8937 files and directories currently installed.)
+#31 18.02 Preparing to unpack .../00-python3_3.11.2-1+b1_arm64.deb ...
+#31 18.02 Unpacking python3 (3.11.2-1+b1) ...
+#31 18.03 Selecting previously unselected package openssl.
+#31 18.03 Preparing to unpack .../01-openssl_3.0.22-1~deb12u2_arm64.deb ...
+#31 18.03 Unpacking openssl (3.0.22-1~deb12u2) ...
+#31 18.11 Selecting previously unselected package ca-certificates.
+#31 18.11 Preparing to unpack .../02-ca-certificates_20250419~deb12u2_all.deb ...
+#31 18.11 Unpacking ca-certificates (20250419~deb12u2) ...
+#31 18.13 Selecting previously unselected package binutils-common:arm64.
+#31 18.13 Preparing to unpack .../03-binutils-common_2.40-2_arm64.deb ...
+#31 18.13 Unpacking binutils-common:arm64 (2.40-2) ...
+#31 18.27 Selecting previously unselected package libbinutils:arm64.
+#31 18.27 Preparing to unpack .../04-libbinutils_2.40-2_arm64.deb ...
+#31 18.27 Unpacking libbinutils:arm64 (2.40-2) ...
+#31 18.32 Selecting previously unselected package libctf-nobfd0:arm64.
+#31 18.32 Preparing to unpack .../05-libctf-nobfd0_2.40-2_arm64.deb ...
+#31 18.32 Unpacking libctf-nobfd0:arm64 (2.40-2) ...
+#31 18.34 Selecting previously unselected package libctf0:arm64.
+#31 18.34 Preparing to unpack .../06-libctf0_2.40-2_arm64.deb ...
+#31 18.34 Unpacking libctf0:arm64 (2.40-2) ...
+#31 18.36 Selecting previously unselected package libgprofng0:arm64.
+#31 18.36 Preparing to unpack .../07-libgprofng0_2.40-2_arm64.deb ...
+#31 18.36 Unpacking libgprofng0:arm64 (2.40-2) ...
+#31 18.40 Selecting previously unselected package libjansson4:arm64.
+#31 18.41 Preparing to unpack .../08-libjansson4_2.14-2_arm64.deb ...
+#31 18.41 Unpacking libjansson4:arm64 (2.14-2) ...
+#31 18.42 Selecting previously unselected package binutils-aarch64-linux-gnu.
+#31 18.42 Preparing to unpack .../09-binutils-aarch64-linux-gnu_2.40-2_arm64.deb ...
+#31 18.42 Unpacking binutils-aarch64-linux-gnu (2.40-2) ...
+#31 18.59 Selecting previously unselected package binutils.
+#31 18.59 Preparing to unpack .../10-binutils_2.40-2_arm64.deb ...
+#31 18.59 Unpacking binutils (2.40-2) ...
+#31 18.61 Selecting previously unselected package libisl23:arm64.
+#31 18.61 Preparing to unpack .../11-libisl23_0.25-1.1_arm64.deb ...
+#31 18.61 Unpacking libisl23:arm64 (0.25-1.1) ...
+#31 18.65 Selecting previously unselected package libmpfr6:arm64.
+#31 18.65 Preparing to unpack .../12-libmpfr6_4.2.0-1_arm64.deb ...
+#31 18.65 Unpacking libmpfr6:arm64 (4.2.0-1) ...
+#31 18.68 Selecting previously unselected package libmpc3:arm64.
+#31 18.68 Preparing to unpack .../13-libmpc3_1.3.1-1_arm64.deb ...
+#31 18.68 Unpacking libmpc3:arm64 (1.3.1-1) ...
+#31 18.69 Selecting previously unselected package cpp-12.
+#31 18.69 Preparing to unpack .../14-cpp-12_12.2.0-14+deb12u1_arm64.deb ...
+#31 18.69 Unpacking cpp-12 (12.2.0-14+deb12u1) ...
+#31 19.13 Selecting previously unselected package cpp.
+#31 19.13 Preparing to unpack .../15-cpp_4%3a12.2.0-3_arm64.deb ...
+#31 19.13 Unpacking cpp (4:12.2.0-3) ...
+#31 19.15 Selecting previously unselected package libbrotli1:arm64.
+#31 19.15 Preparing to unpack .../16-libbrotli1_1.0.9-2+deb12u1_arm64.deb ...
+#31 19.15 Unpacking libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#31 19.18 Selecting previously unselected package libsasl2-modules-db:arm64.
+#31 19.18 Preparing to unpack .../17-libsasl2-modules-db_2.1.28+dfsg-10_arm64.deb ...
+#31 19.18 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg-10) ...
+#31 19.19 Selecting previously unselected package libsasl2-2:arm64.
+#31 19.20 Preparing to unpack .../18-libsasl2-2_2.1.28+dfsg-10_arm64.deb ...
+#31 19.20 Unpacking libsasl2-2:arm64 (2.1.28+dfsg-10) ...
+#31 19.21 Selecting previously unselected package libldap-2.5-0:arm64.
+#31 19.21 Preparing to unpack .../19-libldap-2.5-0_2.5.13+dfsg-5_arm64.deb ...
+#31 19.22 Unpacking libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#31 19.24 Selecting previously unselected package libnghttp2-14:arm64.
+#31 19.24 Preparing to unpack .../20-libnghttp2-14_1.52.0-1+deb12u3_arm64.deb ...
+#31 19.24 Unpacking libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#31 19.26 Selecting previously unselected package libpsl5:arm64.
+#31 19.26 Preparing to unpack .../21-libpsl5_0.21.2-1_arm64.deb ...
+#31 19.26 Unpacking libpsl5:arm64 (0.21.2-1) ...
+#31 19.27 Selecting previously unselected package librtmp1:arm64.
+#31 19.27 Preparing to unpack .../22-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_arm64.deb ...
+#31 19.28 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#31 19.29 Selecting previously unselected package libssh2-1:arm64.
+#31 19.29 Preparing to unpack .../23-libssh2-1_1.10.0-3+deb12u1_arm64.deb ...
+#31 19.30 Unpacking libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#31 19.32 Selecting previously unselected package libcurl4:arm64.
+#31 19.32 Preparing to unpack .../24-libcurl4_7.88.1-10+deb12u15_arm64.deb ...
+#31 19.32 Unpacking libcurl4:arm64 (7.88.1-10+deb12u15) ...
+#31 19.35 Selecting previously unselected package curl.
+#31 19.35 Preparing to unpack .../25-curl_7.88.1-10+deb12u15_arm64.deb ...
+#31 19.35 Unpacking curl (7.88.1-10+deb12u15) ...
+#31 19.38 Selecting previously unselected package libcc1-0:arm64.
+#31 19.38 Preparing to unpack .../26-libcc1-0_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.38 Unpacking libcc1-0:arm64 (12.2.0-14+deb12u1) ...
+#31 19.39 Selecting previously unselected package libgomp1:arm64.
+#31 19.39 Preparing to unpack .../27-libgomp1_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.39 Unpacking libgomp1:arm64 (12.2.0-14+deb12u1) ...
+#31 19.41 Selecting previously unselected package libitm1:arm64.
+#31 19.41 Preparing to unpack .../28-libitm1_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.41 Unpacking libitm1:arm64 (12.2.0-14+deb12u1) ...
+#31 19.42 Selecting previously unselected package libatomic1:arm64.
+#31 19.42 Preparing to unpack .../29-libatomic1_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.42 Unpacking libatomic1:arm64 (12.2.0-14+deb12u1) ...
+#31 19.43 Selecting previously unselected package libasan8:arm64.
+#31 19.43 Preparing to unpack .../30-libasan8_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.43 Unpacking libasan8:arm64 (12.2.0-14+deb12u1) ...
+#31 19.58 Selecting previously unselected package liblsan0:arm64.
+#31 19.58 Preparing to unpack .../31-liblsan0_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.58 Unpacking liblsan0:arm64 (12.2.0-14+deb12u1) ...
+#31 19.64 Selecting previously unselected package libtsan2:arm64.
+#31 19.64 Preparing to unpack .../32-libtsan2_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.65 Unpacking libtsan2:arm64 (12.2.0-14+deb12u1) ...
+#31 19.77 Selecting previously unselected package libubsan1:arm64.
+#31 19.77 Preparing to unpack .../33-libubsan1_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.77 Unpacking libubsan1:arm64 (12.2.0-14+deb12u1) ...
+#31 19.82 Selecting previously unselected package libhwasan0:arm64.
+#31 19.82 Preparing to unpack .../34-libhwasan0_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.82 Unpacking libhwasan0:arm64 (12.2.0-14+deb12u1) ...
+#31 19.89 Selecting previously unselected package libgcc-12-dev:arm64.
+#31 19.89 Preparing to unpack .../35-libgcc-12-dev_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.89 Unpacking libgcc-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#31 19.96 Selecting previously unselected package gcc-12.
+#31 19.96 Preparing to unpack .../36-gcc-12_12.2.0-14+deb12u1_arm64.deb ...
+#31 19.96 Unpacking gcc-12 (12.2.0-14+deb12u1) ...
+#31 20.52 Selecting previously unselected package gcc.
+#31 20.52 Preparing to unpack .../37-gcc_4%3a12.2.0-3_arm64.deb ...
+#31 20.52 Unpacking gcc (4:12.2.0-3) ...
+#31 20.53 Selecting previously unselected package libc-dev-bin.
+#31 20.53 Preparing to unpack .../38-libc-dev-bin_2.36-9+deb12u14_arm64.deb ...
+#31 20.54 Unpacking libc-dev-bin (2.36-9+deb12u14) ...
+#31 20.55 Selecting previously unselected package linux-libc-dev:arm64.
+#31 20.55 Preparing to unpack .../39-linux-libc-dev_6.1.190-1_arm64.deb ...
+#31 20.55 Unpacking linux-libc-dev:arm64 (6.1.190-1) ...
+#31 20.63 Selecting previously unselected package libcrypt-dev:arm64.
+#31 20.63 Preparing to unpack .../40-libcrypt-dev_1%3a4.4.33-2_arm64.deb ...
+#31 20.63 Unpacking libcrypt-dev:arm64 (1:4.4.33-2) ...
+#31 20.65 Selecting previously unselected package libtirpc-dev:arm64.
+#31 20.65 Preparing to unpack .../41-libtirpc-dev_1.3.3+ds-1_arm64.deb ...
+#31 20.65 Unpacking libtirpc-dev:arm64 (1.3.3+ds-1) ...
+#31 20.67 Selecting previously unselected package libnsl-dev:arm64.
+#31 20.67 Preparing to unpack .../42-libnsl-dev_1.3.0-2_arm64.deb ...
+#31 20.67 Unpacking libnsl-dev:arm64 (1.3.0-2) ...
+#31 20.68 Selecting previously unselected package rpcsvc-proto.
+#31 20.68 Preparing to unpack .../43-rpcsvc-proto_1.4.3-1_arm64.deb ...
+#31 20.68 Unpacking rpcsvc-proto (1.4.3-1) ...
+#31 20.70 Selecting previously unselected package libc6-dev:arm64.
+#31 20.70 Preparing to unpack .../44-libc6-dev_2.36-9+deb12u14_arm64.deb ...
+#31 20.70 Unpacking libc6-dev:arm64 (2.36-9+deb12u14) ...
+#31 20.78 Selecting previously unselected package libstdc++-12-dev:arm64.
+#31 20.78 Preparing to unpack .../45-libstdc++-12-dev_12.2.0-14+deb12u1_arm64.deb ...
+#31 20.79 Unpacking libstdc++-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#31 20.91 Selecting previously unselected package g++-12.
+#31 20.91 Preparing to unpack .../46-g++-12_12.2.0-14+deb12u1_arm64.deb ...
+#31 20.91 Unpacking g++-12 (12.2.0-14+deb12u1) ...
+#31 21.52 Selecting previously unselected package g++.
+#31 21.52 Preparing to unpack .../47-g++_4%3a12.2.0-3_arm64.deb ...
+#31 21.52 Unpacking g++ (4:12.2.0-3) ...
+#31 21.55 Selecting previously unselected package libcurl3-gnutls:arm64.
+#31 21.55 Preparing to unpack .../48-libcurl3-gnutls_7.88.1-10+deb12u15_arm64.deb ...
+#31 21.56 Unpacking libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#31 21.61 Selecting previously unselected package liberror-perl.
+#31 21.61 Preparing to unpack .../49-liberror-perl_0.17029-2_all.deb ...
+#31 21.61 Unpacking liberror-perl (0.17029-2) ...
+#31 21.67 Selecting previously unselected package git-man.
+#31 21.68 Preparing to unpack .../50-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#31 21.68 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#31 21.80 Selecting previously unselected package git.
+#31 21.80 Preparing to unpack .../51-git_1%3a2.39.5-0+deb12u3_arm64.deb ...
+#31 21.81 Unpacking git (1:2.39.5-0+deb12u3) ...
+#31 22.22 Selecting previously unselected package libsqlite3-dev:arm64.
+#31 22.22 Preparing to unpack .../52-libsqlite3-dev_3.40.1-2+deb12u2_arm64.deb ...
+#31 22.22 Unpacking libsqlite3-dev:arm64 (3.40.1-2+deb12u2) ...
+#31 22.31 Selecting previously unselected package make.
+#31 22.31 Preparing to unpack .../53-make_4.3-4.1_arm64.deb ...
+#31 22.31 Unpacking make (4.3-4.1) ...
+#31 22.46 Selecting previously unselected package sqlite3.
+#31 22.46 Preparing to unpack .../54-sqlite3_3.40.1-2+deb12u2_arm64.deb ...
+#31 22.47 Unpacking sqlite3 (3.40.1-2+deb12u2) ...
+#31 22.50 Setting up media-types (10.0.0) ...
+#31 22.51 Setting up libkeyutils1:arm64 (1.6.3-2) ...
+#31 22.52 Setting up libpsl5:arm64 (0.21.2-1) ...
+#31 22.52 Setting up libtirpc-common (1.3.3+ds-1) ...
+#31 22.53 Setting up libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#31 22.54 Setting up libsqlite3-0:arm64 (3.40.1-2+deb12u2) ...
+#31 22.54 Setting up binutils-common:arm64 (2.40-2) ...
+#31 22.55 Setting up libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#31 22.55 Setting up linux-libc-dev:arm64 (6.1.190-1) ...
+#31 22.55 Setting up libctf-nobfd0:arm64 (2.40-2) ...
+#31 22.56 Setting up libgomp1:arm64 (12.2.0-14+deb12u1) ...
+#31 22.57 Setting up libjansson4:arm64 (2.14-2) ...
+#31 22.58 Setting up libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
+#31 22.58 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg-10) ...
+#31 22.59 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#31 22.59 Setting up rpcsvc-proto (1.4.3-1) ...
+#31 22.60 Setting up make (4.3-4.1) ...
+#31 22.60 Setting up libmpfr6:arm64 (4.2.0-1) ...
+#31 22.61 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#31 22.61 Setting up libmpc3:arm64 (1.3.1-1) ...
+#31 22.62 Setting up libatomic1:arm64 (12.2.0-14+deb12u1) ...
+#31 22.63 Setting up libncursesw6:arm64 (6.4-4) ...
+#31 22.64 Setting up libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
+#31 22.64 Setting up libsasl2-2:arm64 (2.1.28+dfsg-10) ...
+#31 22.65 Setting up libubsan1:arm64 (12.2.0-14+deb12u1) ...
+#31 22.65 Setting up libhwasan0:arm64 (12.2.0-14+deb12u1) ...
+#31 22.66 Setting up libcrypt-dev:arm64 (1:4.4.33-2) ...
+#31 22.67 Setting up libasan8:arm64 (12.2.0-14+deb12u1) ...
+#31 22.67 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#31 22.68 Setting up libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#31 22.69 Setting up libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
+#31 22.69 Setting up libtsan2:arm64 (12.2.0-14+deb12u1) ...
+#31 22.70 Setting up libbinutils:arm64 (2.40-2) ...
+#31 22.70 Setting up libisl23:arm64 (0.25-1.1) ...
+#31 22.71 Setting up libc-dev-bin (2.36-9+deb12u14) ...
+#31 22.71 Setting up openssl (3.0.22-1~deb12u2) ...
+#31 22.72 Setting up readline-common (8.2-1.3) ...
+#31 22.73 Setting up libcc1-0:arm64 (12.2.0-14+deb12u1) ...
+#31 22.74 Setting up liblsan0:arm64 (12.2.0-14+deb12u1) ...
+#31 22.74 Setting up libitm1:arm64 (12.2.0-14+deb12u1) ...
+#31 22.75 Setting up libgdbm6:arm64 (1.23-3) ...
+#31 22.75 Setting up libctf0:arm64 (2.40-2) ...
+#31 22.76 Setting up cpp-12 (12.2.0-14+deb12u1) ...
+#31 22.76 Setting up libreadline8:arm64 (8.2-1.3) ...
+#31 22.77 Setting up libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#31 22.78 Setting up ca-certificates (20250419~deb12u2) ...
+#31 22.85 debconf: unable to initialize frontend: Dialog
+#31 22.85 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#31 22.85 debconf: falling back to frontend: Readline
+#31 22.85 debconf: unable to initialize frontend: Readline
+#31 22.85 debconf: (This frontend requires a controlling tty.)
+#31 22.85 debconf: falling back to frontend: Teletype
+#31 23.28 Updating certificates in /etc/ssl/certs...
+#31 23.68 148 added, 0 removed; done.
+#31 23.71 Setting up libgprofng0:arm64 (2.40-2) ...
+#31 23.72 Setting up libgcc-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#31 23.73 Setting up libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
+#31 23.74 Setting up libgdbm-compat4:arm64 (1.23-3) ...
+#31 23.75 Setting up cpp (4:12.2.0-3) ...
+#31 23.77 Setting up libcurl4:arm64 (7.88.1-10+deb12u15) ...
+#31 23.78 Setting up curl (7.88.1-10+deb12u15) ...
+#31 23.79 Setting up libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#31 23.80 Setting up sqlite3 (3.40.1-2+deb12u2) ...
+#31 23.81 Setting up libtirpc3:arm64 (1.3.3+ds-1) ...
+#31 23.82 Setting up binutils-aarch64-linux-gnu (2.40-2) ...
+#31 23.83 Setting up libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#31 23.83 Setting up binutils (2.40-2) ...
+#31 23.84 Setting up perl (5.36.0-7+deb12u4) ...
+#31 23.85 Setting up libtirpc-dev:arm64 (1.3.3+ds-1) ...
+#31 23.86 Setting up gcc-12 (12.2.0-14+deb12u1) ...
+#31 23.87 Setting up libnsl2:arm64 (1.3.0-2) ...
+#31 23.88 Setting up libpython3.11-stdlib:arm64 (3.11.2-6+deb12u9) ...
+#31 23.89 Setting up gcc (4:12.2.0-3) ...
+#31 23.91 Setting up liberror-perl (0.17029-2) ...
+#31 23.92 Setting up git (1:2.39.5-0+deb12u3) ...
+#31 23.93 Setting up libnsl-dev:arm64 (1.3.0-2) ...
+#31 23.94 Setting up libc6-dev:arm64 (2.36-9+deb12u14) ...
+#31 23.94 Setting up libpython3-stdlib:arm64 (3.11.2-1+b1) ...
+#31 23.95 Setting up python3.11 (3.11.2-6+deb12u9) ...
+#31 24.69 Setting up libstdc++-12-dev:arm64 (12.2.0-14+deb12u1) ...
+#31 24.70 Setting up python3 (3.11.2-1+b1) ...
+#31 24.72 running python rtupdate hooks for python3.11...
+#31 24.72 running python post-rtupdate hooks for python3.11...
+#31 24.80 Setting up libsqlite3-dev:arm64 (3.40.1-2+deb12u2) ...
+#31 24.81 Setting up g++-12 (12.2.0-14+deb12u1) ...
+#31 24.82 Setting up g++ (4:12.2.0-3) ...
+#31 24.83 update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+#31 24.84 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#31 24.89 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#31 24.90 Updating certificates in /etc/ssl/certs...
+#31 25.57 0 added, 0 removed; done.
+#31 25.57 Running hooks in /etc/ca-certificates/update.d...
+#31 25.57 done.
+#31 ...
+
+#27 [datagov-mcp 4/6] RUN pip install --no-cache-dir     "fastmcp>=2.0" "httpx>=0.27" "pandas>=2.2" "matplotlib>=3.9" "duckdb>=1.4,<2" "openpyxl>=3.1,<4" "ijson>=3.4,<4" "pyarrow>=17" "pytest>=8"
+#27 15.58    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.5/19.5 MB 12.7 MB/s eta 0:00:00
+#27 15.60 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#27 15.64 Downloading ijson-3.6.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (150 kB)
+#27 15.70 Downloading pyarrow-26.0.0-cp312-cp312-manylinux_2_28_aarch64.whl (50.9 MB)
+#27 19.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.9/50.9 MB 13.6 MB/s eta 0:00:00
+#27 19.51 Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+#27 19.56 Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+#27 19.59 Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (356 kB)
+#27 19.62 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#27 19.65 Downloading fonttools-4.67.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (5.4 MB)
+#27 20.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.4/5.4 MB 15.1 MB/s eta 0:00:00
+#27 20.03 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#27 20.06 Downloading kiwisolver-1.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (1.3 MB)
+#27 20.13    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 19.9 MB/s eta 0:00:00
+#27 20.15 Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.7 MB)
+#27 20.97    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 19.0 MB/s eta 0:00:00
+#27 20.99 Downloading packaging-26.3-py3-none-any.whl (129 kB)
+#27 21.03 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (6.5 MB)
+#27 21.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 21.9 MB/s eta 0:00:00
+#27 21.35 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#27 21.37 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#27 21.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 13.3 MB/s eta 0:00:00
+#27 21.49 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#27 21.54 Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#27 21.57 Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+#27 21.60 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#27 21.63 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#27 21.66 Downloading authlib-1.9.1-py2.py3-none-any.whl (266 kB)
+#27 21.69 Downloading cyclopts-5.3.1-py3-none-any.whl (297 kB)
+#27 21.72 Downloading exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+#27 21.77 Downloading griffelib-2.4.1-py3-none-any.whl (172 kB)
+#27 21.80 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#27 21.83 Downloading httpx2-2.16.0-py3-none-any.whl (97 kB)
+#27 21.85 Downloading httpcore2-2.16.0-py3-none-any.whl (85 kB)
+#27 21.88 Downloading joserfc-1.7.7-py3-none-any.whl (71 kB)
+#27 21.92 Downloading jsonref-1.1.0-py3-none-any.whl (9.4 kB)
+#27 21.94 Downloading jsonschema_path-0.5.0-py3-none-any.whl (24 kB)
+#27 21.97 Downloading mcp-2.3.0-py3-none-any.whl (368 kB)
+#27 22.05 Downloading mcp_types-2.3.0-py3-none-any.whl (69 kB)
+#27 22.08 Downloading openapi_pydantic-0.6.0-py3-none-any.whl (96 kB)
+#27 22.11 Downloading opentelemetry_api-1.45.1-py3-none-any.whl (60 kB)
+#27 22.14 Downloading platformdirs-4.13.5-py3-none-any.whl (32 kB)
+#27 22.16 Downloading py_key_value_aio-0.4.6-py3-none-any.whl (171 kB)
+#27 22.20 Downloading pydantic-2.14.1-py3-none-any.whl (488 kB)
+#27 22.29 Downloading pydantic_core-2.50.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (2.0 MB)
+#27 22.50    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 10.0 MB/s eta 0:00:00
+#27 22.52 Downloading pydantic_settings-2.16.1-py3-none-any.whl (80 kB)
+#27 22.55 Downloading pyperclip-1.11.0-py3-none-any.whl (11 kB)
+#27 22.58 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#27 22.59 Downloading python_multipart-0.0.32-py3-none-any.whl (30 kB)
+#27 22.62 Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (775 kB)
+#27 22.68    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 775.1/775.1 kB 14.6 MB/s eta 0:00:00
+#27 22.73 Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+#27 22.77 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#27 22.80 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#27 22.83 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#27 22.98 Downloading uncalled_for-0.4.1-py3-none-any.whl (14 kB)
+#27 23.00 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#27 23.03 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (454 kB)
+#27 23.08 Downloading websockets-17.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (227 kB)
+#27 23.12 Downloading tzdata-2026.5-py2.py3-none-any.whl (347 kB)
+#27 23.18 Downloading aiofile-3.12.3-py3-none-any.whl (22 kB)
+#27 23.20 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#27 23.23 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#27 23.25 Downloading beartype-0.23.1-py3-none-any.whl (1.6 MB)
+#27 23.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 18.3 MB/s eta 0:00:00
+#27 23.36 Downloading cachetools-7.2.6-py3-none-any.whl (19 kB)
+#27 23.38 Downloading click-8.5.0-py3-none-any.whl (125 kB)
+#27 23.40 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_aarch64.whl (4.7 MB)
+#27 23.65    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 19.3 MB/s eta 0:00:00
+#27 23.67 Downloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+#27 23.69 Downloading email_validator-2.3.0-py3-none-any.whl (35 kB)
+#27 23.70 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#27 23.73 Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+#27 23.75 Downloading pathable-0.6.0-py3-none-any.whl (18 kB)
+#27 23.77 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#27 23.79 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#27 23.81 Downloading rich_rst-2.2.0-py3-none-any.whl (279 kB)
+#27 23.85 Downloading sse_starlette-3.6.0-py3-none-any.whl (17 kB)
+#27 23.87 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#27 23.89 Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+#27 23.92 Downloading caio-0.12.10-cp312-cp312-manylinux_2_34_aarch64.whl (164 kB)
+#27 24.03 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (222 kB)
+#27 24.07 Downloading dnspython-2.9.0-py3-none-any.whl (354 kB)
+#27 24.13 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#27 24.16 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#27 24.19 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (373 kB)
+#27 24.24 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#27 24.70 Installing collected packages: pyperclip, websockets, uncalled-for, tzdata, typing-extensions, truststore, six, rpds-py, pyyaml, python-multipart, python-dotenv, pyparsing, pyjwt, pygments, pycparser, pyarrow, pluggy, platformdirs, pillow, pathable, packaging, numpy, mdurl, kiwisolver, jsonref, iniconfig, ijson, idna, h11, griffelib, fonttools, et-xmlfile, duckdb, docstring-parser, dnspython, cycler, click, certifi, caio, cachetools, beartype, attrs, annotated-types, uvicorn, typing-inspection, referencing, python-dateutil, pytest, pydantic-core, py-key-value-aio, opentelemetry-api, openpyxl, markdown-it-py, httpcore2, httpcore, exceptiongroup, email-validator, contourpy, cffi, anyio, aiofile, watchfiles, starlette, rich, pydantic, pandas, matplotlib, jsonschema-specifications, jsonschema-path, httpx2, httpx, cryptography, sse-starlette, rich-rst, pydantic-settings, openapi-pydantic, mcp-types, jsonschema, joserfc, mcp, fastmcp-slim, cyclopts, authlib, fastmcp
+#27 ...
+
+#31 [qmd stage-1  2/14] RUN apt-get update     && apt-get install -y --no-install-recommends sqlite3 libsqlite3-dev curl ca-certificates python3 make g++ git     && rm -rf /var/lib/apt/lists/*
+#31 DONE 26.4s
+
+#35 [hermes-api stage-0 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends curl ca-certificates git bash python3-minimal     && rm -rf /var/lib/apt/lists/*
+#35 0.320 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#35 0.668 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#35 0.880 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#35 1.034 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#35 5.108 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#35 5.133 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [356 kB]
+#35 6.039 Fetched 9294 kB in 6s (1569 kB/s)
+#35 6.039 Reading package lists...
+#35 6.632 Reading package lists...
+#35 7.094 Building dependency tree...
+#35 7.224 Reading state information...
+#35 7.387 bash is already the newest version (5.2.15-2+b13).
+#35 7.387 bash set to manually installed.
+#35 7.387 The following additional packages will be installed:
+#35 7.387   git-man libbrotli1 libcurl3-gnutls libcurl4 liberror-perl libexpat1
+#35 7.387   libgdbm-compat4 libgdbm6 libgssapi-krb5-2 libk5crypto3 libkeyutils1
+#35 7.387   libkrb5-3 libkrb5support0 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5
+#35 7.387   libpython3.11-minimal librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1
+#35 7.387   libssl3 openssl perl perl-modules-5.36 python3.11-minimal
+#35 7.388 Suggested packages:
+#35 7.388   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#35 7.388   gitk gitweb git-cvs git-mediawiki git-svn gdbm-l10n krb5-doc krb5-user
+#35 7.388   sensible-utils perl-doc libterm-readline-gnu-perl
+#35 7.388   | libterm-readline-perl-perl make libtap-harness-archive-perl binfmt-support
+#35 7.388 Recommended packages:
+#35 7.388   patch less ssh-client krb5-locales libldap-common publicsuffix
+#35 7.388   libpython3.11-stdlib libsasl2-modules netbase python3.11
+#35 7.508 The following NEW packages will be installed:
+#35 7.508   ca-certificates curl git git-man libbrotli1 libcurl3-gnutls libcurl4
+#35 7.508   liberror-perl libexpat1 libgdbm-compat4 libgdbm6 libgssapi-krb5-2
+#35 7.508   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap-2.5-0
+#35 7.508   libnghttp2-14 libperl5.36 libpsl5 libpython3.11-minimal librtmp1 libsasl2-2
+#35 7.508   libsasl2-modules-db libssh2-1 libssl3 openssl perl perl-modules-5.36
+#35 7.509   python3-minimal python3.11-minimal
+#35 7.613 0 upgraded, 31 newly installed, 0 to remove and 1 not upgraded.
+#35 7.613 Need to get 25.1 MB of archives.
+#35 7.613 After this operation, 128 MB of additional disk space will be used.
+#35 7.613 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#35 7.989 Get:2 http://deb.debian.org/debian bookworm/main arm64 libgdbm6 arm64 1.23-3 [70.9 kB]
+#35 8.035 Get:3 http://deb.debian.org/debian bookworm/main arm64 libgdbm-compat4 arm64 1.23-3 [48.0 kB]
+#35 8.047 Get:4 http://deb.debian.org/debian-security bookworm-security/main arm64 libperl5.36 arm64 5.36.0-7+deb12u4 [4002 kB]
+#35 8.547 Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 perl arm64 5.36.0-7+deb12u4 [239 kB]
+#35 8.565 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 libssl3 arm64 3.0.22-1~deb12u2 [1829 kB]
+#35 8.758 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 libpython3.11-minimal arm64 3.11.2-6+deb12u9 [814 kB]
+#35 8.828 Get:8 http://deb.debian.org/debian-security bookworm-security/main arm64 libexpat1 arm64 2.5.0-1+deb12u5 [91.7 kB]
+#35 8.833 Get:9 http://deb.debian.org/debian-security bookworm-security/main arm64 python3.11-minimal arm64 3.11.2-6+deb12u9 [1862 kB]
+#35 9.034 Get:10 http://deb.debian.org/debian bookworm/main arm64 python3-minimal arm64 3.11.2-1+b1 [26.3 kB]
+#35 9.036 Get:11 http://deb.debian.org/debian-security bookworm-security/main arm64 openssl arm64 3.0.22-1~deb12u2 [1410 kB]
+#35 9.403 Get:12 http://deb.debian.org/debian-security bookworm-security/main arm64 ca-certificates all 20250419~deb12u2 [161 kB]
+#35 9.420 Get:13 http://deb.debian.org/debian-security bookworm-security/main arm64 libbrotli1 arm64 1.0.9-2+deb12u1 [267 kB]
+#35 9.492 Get:14 http://deb.debian.org/debian bookworm/main arm64 libkrb5support0 arm64 1.20.1-2+deb12u5 [32.6 kB]
+#35 9.493 Get:15 http://deb.debian.org/debian bookworm/main arm64 libk5crypto3 arm64 1.20.1-2+deb12u5 [79.9 kB]
+#35 9.519 Get:16 http://deb.debian.org/debian bookworm/main arm64 libkeyutils1 arm64 1.6.3-2 [8844 B]
+#35 9.519 Get:17 http://deb.debian.org/debian bookworm/main arm64 libkrb5-3 arm64 1.20.1-2+deb12u5 [316 kB]
+#35 9.545 Get:18 http://deb.debian.org/debian bookworm/main arm64 libgssapi-krb5-2 arm64 1.20.1-2+deb12u5 [124 kB]
+#35 9.561 Get:19 http://deb.debian.org/debian bookworm/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg-10 [20.8 kB]
+#35 9.561 Get:20 http://deb.debian.org/debian bookworm/main arm64 libsasl2-2 arm64 2.1.28+dfsg-10 [58.0 kB]
+#35 9.584 Get:21 http://deb.debian.org/debian bookworm/main arm64 libldap-2.5-0 arm64 2.5.13+dfsg-5 [171 kB]
+#35 9.634 Get:22 http://deb.debian.org/debian bookworm/main arm64 libnghttp2-14 arm64 1.52.0-1+deb12u3 [69.0 kB]
+#35 9.641 Get:23 http://deb.debian.org/debian bookworm/main arm64 libpsl5 arm64 0.21.2-1 [58.6 kB]
+#35 9.649 Get:24 http://deb.debian.org/debian bookworm/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b2 [59.4 kB]
+#35 9.657 Get:25 http://deb.debian.org/debian-security bookworm-security/main arm64 libssh2-1 arm64 1.10.0-3+deb12u1 [169 kB]
+#35 9.744 Get:26 http://deb.debian.org/debian bookworm/main arm64 libcurl4 arm64 7.88.1-10+deb12u15 [367 kB]
+#35 9.857 Get:27 http://deb.debian.org/debian bookworm/main arm64 curl arm64 7.88.1-10+deb12u15 [310 kB]
+#35 ...
+
+#36 [qmd stage-1  3/14] COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+#36 DONE 0.4s
+
+#35 [hermes-api stage-0 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends curl ca-certificates git bash python3-minimal     && rm -rf /var/lib/apt/lists/*
+#35 9.921 Get:28 http://deb.debian.org/debian bookworm/main arm64 libcurl3-gnutls arm64 7.88.1-10+deb12u15 [362 kB]
+#35 9.983 Get:29 http://deb.debian.org/debian bookworm/main arm64 liberror-perl all 0.17029-2 [29.0 kB]
+#35 9.984 Get:30 http://deb.debian.org/debian bookworm/main arm64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#35 ...
+
+#37 [qmd stage-1  4/14] WORKDIR /opt/qmd
+#37 DONE 0.1s
+
+#38 [qmd stage-1  5/14] COPY qmd-TAP/package.json qmd-TAP/bun.lock ./
+#38 DONE 0.1s
+
+#35 [hermes-api stage-0 2/7] RUN apt-get update     && apt-get install -y --no-install-recommends curl ca-certificates git bash python3-minimal     && rm -rf /var/lib/apt/lists/*
+#35 10.25 Get:31 http://deb.debian.org/debian bookworm/main arm64 git arm64 1:2.39.5-0+deb12u3 [7153 kB]
+#35 11.79 debconf: delaying package configuration, since apt-utils is not installed
+#35 11.82 Fetched 25.1 MB in 4s (6064 kB/s)
+#35 11.84 Selecting previously unselected package perl-modules-5.36.
+#35 11.84 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 6090 files and directories currently installed.)
+#35 11.84 Preparing to unpack .../0-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#35 11.85 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#35 12.14 Selecting previously unselected package libgdbm6:arm64.
+#35 12.14 Preparing to unpack .../1-libgdbm6_1.23-3_arm64.deb ...
+#35 12.14 Unpacking libgdbm6:arm64 (1.23-3) ...
+#35 12.16 Selecting previously unselected package libgdbm-compat4:arm64.
+#35 12.16 Preparing to unpack .../2-libgdbm-compat4_1.23-3_arm64.deb ...
+#35 12.17 Unpacking libgdbm-compat4:arm64 (1.23-3) ...
+#35 12.19 Selecting previously unselected package libperl5.36:arm64.
+#35 12.19 Preparing to unpack .../3-libperl5.36_5.36.0-7+deb12u4_arm64.deb ...
+#35 12.19 Unpacking libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#35 12.52 Selecting previously unselected package perl.
+#35 12.52 Preparing to unpack .../4-perl_5.36.0-7+deb12u4_arm64.deb ...
+#35 12.53 Unpacking perl (5.36.0-7+deb12u4) ...
+#35 12.57 Selecting previously unselected package libssl3:arm64.
+#35 12.57 Preparing to unpack .../5-libssl3_3.0.22-1~deb12u2_arm64.deb ...
+#35 12.58 Unpacking libssl3:arm64 (3.0.22-1~deb12u2) ...
+#35 12.70 Selecting previously unselected package libpython3.11-minimal:arm64.
+#35 12.70 Preparing to unpack .../6-libpython3.11-minimal_3.11.2-6+deb12u9_arm64.deb ...
+#35 12.71 Unpacking libpython3.11-minimal:arm64 (3.11.2-6+deb12u9) ...
+#35 12.78 Selecting previously unselected package libexpat1:arm64.
+#35 12.78 Preparing to unpack .../7-libexpat1_2.5.0-1+deb12u5_arm64.deb ...
+#35 12.78 Unpacking libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#35 12.80 Selecting previously unselected package python3.11-minimal.
+#35 12.80 Preparing to unpack .../8-python3.11-minimal_3.11.2-6+deb12u9_arm64.deb ...
+#35 12.81 Unpacking python3.11-minimal (3.11.2-6+deb12u9) ...
+#35 12.95 Setting up libssl3:arm64 (3.0.22-1~deb12u2) ...
+#35 12.95 Setting up libpython3.11-minimal:arm64 (3.11.2-6+deb12u9) ...
+#35 12.96 Setting up libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#35 12.97 Setting up python3.11-minimal (3.11.2-6+deb12u9) ...
+#35 13.50 Selecting previously unselected package python3-minimal.
+#35 13.50 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8429 files and directories currently installed.)
+#35 13.50 Preparing to unpack .../00-python3-minimal_3.11.2-1+b1_arm64.deb ...
+#35 13.50 Unpacking python3-minimal (3.11.2-1+b1) ...
+#35 13.54 Selecting previously unselected package openssl.
+#35 13.55 Preparing to unpack .../01-openssl_3.0.22-1~deb12u2_arm64.deb ...
+#35 13.55 Unpacking openssl (3.0.22-1~deb12u2) ...
+#35 13.67 Selecting previously unselected package ca-certificates.
+#35 13.67 Preparing to unpack .../02-ca-certificates_20250419~deb12u2_all.deb ...
+#35 13.67 Unpacking ca-certificates (20250419~deb12u2) ...
+#35 13.71 Selecting previously unselected package libbrotli1:arm64.
+#35 13.71 Preparing to unpack .../03-libbrotli1_1.0.9-2+deb12u1_arm64.deb ...
+#35 13.71 Unpacking libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#35 13.75 Selecting previously unselected package libkrb5support0:arm64.
+#35 13.75 Preparing to unpack .../04-libkrb5support0_1.20.1-2+deb12u5_arm64.deb ...
+#35 13.76 Unpacking libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
+#35 13.79 Selecting previously unselected package libk5crypto3:arm64.
+#35 13.79 Preparing to unpack .../05-libk5crypto3_1.20.1-2+deb12u5_arm64.deb ...
+#35 13.79 Unpacking libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
+#35 13.84 Selecting previously unselected package libkeyutils1:arm64.
+#35 13.84 Preparing to unpack .../06-libkeyutils1_1.6.3-2_arm64.deb ...
+#35 13.84 Unpacking libkeyutils1:arm64 (1.6.3-2) ...
+#35 13.91 Selecting previously unselected package libkrb5-3:arm64.
+#35 13.91 Preparing to unpack .../07-libkrb5-3_1.20.1-2+deb12u5_arm64.deb ...
+#35 13.91 Unpacking libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
+#35 13.99 Selecting previously unselected package libgssapi-krb5-2:arm64.
+#35 13.99 Preparing to unpack .../08-libgssapi-krb5-2_1.20.1-2+deb12u5_arm64.deb ...
+#35 13.99 Unpacking libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
+#35 14.01 Selecting previously unselected package libsasl2-modules-db:arm64.
+#35 14.01 Preparing to unpack .../09-libsasl2-modules-db_2.1.28+dfsg-10_arm64.deb ...
+#35 14.01 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg-10) ...
+#35 14.04 Selecting previously unselected package libsasl2-2:arm64.
+#35 14.04 Preparing to unpack .../10-libsasl2-2_2.1.28+dfsg-10_arm64.deb ...
+#35 14.04 Unpacking libsasl2-2:arm64 (2.1.28+dfsg-10) ...
+#35 14.09 Selecting previously unselected package libldap-2.5-0:arm64.
+#35 14.09 Preparing to unpack .../11-libldap-2.5-0_2.5.13+dfsg-5_arm64.deb ...
+#35 14.09 Unpacking libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#35 14.12 Selecting previously unselected package libnghttp2-14:arm64.
+#35 14.13 Preparing to unpack .../12-libnghttp2-14_1.52.0-1+deb12u3_arm64.deb ...
+#35 14.13 Unpacking libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#35 14.15 Selecting previously unselected package libpsl5:arm64.
+#35 14.15 Preparing to unpack .../13-libpsl5_0.21.2-1_arm64.deb ...
+#35 14.15 Unpacking libpsl5:arm64 (0.21.2-1) ...
+#35 14.17 Selecting previously unselected package librtmp1:arm64.
+#35 14.17 Preparing to unpack .../14-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_arm64.deb ...
+#35 14.18 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#35 14.20 Selecting previously unselected package libssh2-1:arm64.
+#35 14.20 Preparing to unpack .../15-libssh2-1_1.10.0-3+deb12u1_arm64.deb ...
+#35 14.21 Unpacking libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#35 14.24 Selecting previously unselected package libcurl4:arm64.
+#35 14.24 Preparing to unpack .../16-libcurl4_7.88.1-10+deb12u15_arm64.deb ...
+#35 14.24 Unpacking libcurl4:arm64 (7.88.1-10+deb12u15) ...
+#35 14.28 Selecting previously unselected package curl.
+#35 14.28 Preparing to unpack .../17-curl_7.88.1-10+deb12u15_arm64.deb ...
+#35 14.28 Unpacking curl (7.88.1-10+deb12u15) ...
+#35 14.32 Selecting previously unselected package libcurl3-gnutls:arm64.
+#35 14.32 Preparing to unpack .../18-libcurl3-gnutls_7.88.1-10+deb12u15_arm64.deb ...
+#35 14.32 Unpacking libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#35 14.35 Selecting previously unselected package liberror-perl.
+#35 14.35 Preparing to unpack .../19-liberror-perl_0.17029-2_all.deb ...
+#35 14.35 Unpacking liberror-perl (0.17029-2) ...
+#35 14.37 Selecting previously unselected package git-man.
+#35 14.37 Preparing to unpack .../20-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#35 14.37 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#35 14.46 Selecting previously unselected package git.
+#35 14.46 Preparing to unpack .../21-git_1%3a2.39.5-0+deb12u3_arm64.deb ...
+#35 14.47 Unpacking git (1:2.39.5-0+deb12u3) ...
+#35 14.84 Setting up libkeyutils1:arm64 (1.6.3-2) ...
+#35 14.85 Setting up libpsl5:arm64 (0.21.2-1) ...
+#35 14.85 Setting up libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#35 14.86 Setting up libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#35 14.86 Setting up libkrb5support0:arm64 (1.20.1-2+deb12u5) ...
+#35 14.86 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg-10) ...
+#35 14.87 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#35 14.87 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#35 14.88 Setting up libk5crypto3:arm64 (1.20.1-2+deb12u5) ...
+#35 14.88 Setting up libsasl2-2:arm64 (2.1.28+dfsg-10) ...
+#35 14.88 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#35 14.89 Setting up libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#35 14.89 Setting up python3-minimal (3.11.2-1+b1) ...
+#35 15.05 Setting up libkrb5-3:arm64 (1.20.1-2+deb12u5) ...
+#35 15.06 Setting up openssl (3.0.22-1~deb12u2) ...
+#35 15.07 Setting up libgdbm6:arm64 (1.23-3) ...
+#35 15.07 Setting up libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#35 15.08 Setting up ca-certificates (20250419~deb12u2) ...
+#35 15.13 debconf: unable to initialize frontend: Dialog
+#35 15.13 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#35 15.13 debconf: falling back to frontend: Readline
+#35 15.14 debconf: unable to initialize frontend: Readline
+#35 15.14 debconf: (This frontend requires a controlling tty.)
+#35 15.14 debconf: falling back to frontend: Teletype
+#35 15.38 Updating certificates in /etc/ssl/certs...
+#35 15.98 148 added, 0 removed; done.
+#35 16.00 Setting up libgssapi-krb5-2:arm64 (1.20.1-2+deb12u5) ...
+#35 16.00 Setting up libgdbm-compat4:arm64 (1.23-3) ...
+#35 16.01 Setting up libcurl4:arm64 (7.88.1-10+deb12u15) ...
+#35 16.01 Setting up curl (7.88.1-10+deb12u15) ...
+#35 16.02 Setting up libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#35 16.02 Setting up libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#35 16.03 Setting up perl (5.36.0-7+deb12u4) ...
+#35 16.04 Setting up liberror-perl (0.17029-2) ...
+#35 16.05 Setting up git (1:2.39.5-0+deb12u3) ...
+#35 16.05 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#35 16.06 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#35 16.07 Updating certificates in /etc/ssl/certs...
+#35 16.33 0 added, 0 removed; done.
+#35 16.33 Running hooks in /etc/ca-certificates/update.d...
+#35 16.33 done.
+#35 DONE 16.8s
+
+#39 [qmd stage-1  6/14] RUN --mount=type=secret,id=network_ca     SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca     bun install --frozen-lockfile --ignore-scripts
+#39 0.190 bun install v1.4.4 (38afee6c8)
+#39 ...
+
+#40 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#40 0.357
+#40 0.357 ┌─────────────────────────────────────────────────────────┐
+#40 0.357 │             ☤ Hermes Agent Installer                    │
+#40 0.357 ├─────────────────────────────────────────────────────────┤
+#40 0.357 │  An open source AI agent by Nous Research.              │
+#40 0.357 └─────────────────────────────────────────────────────────┘
+#40 0.357
+#40 0.363 ✓ prerequisites ok (git, curl)
+#40 0.368 → Cloning https://github.com/mcxraider/hermes-agent-TAP.git (main) into /opt/hermes
+#40 0.371 Cloning into '/opt/.hermes-clone-UPGxYW/tree'...
+#40 ...
+
+#23 [web build 4/6] RUN npm install
+#23 37.50 npm warn deprecated next@15.1.6: This version has a security vulnerability. Please upgrade to a patched version. See https://nextjs.org/blog/CVE-2025-66478 for more details.
+#23 37.63
+#23 37.63 added 216 packages, and audited 217 packages in 37s
+#23 37.63
+#23 37.63 113 packages are looking for funding
+#23 37.63   run `npm fund` for details
+#23 37.78
+#23 37.78 3 vulnerabilities (2 high, 1 critical)
+#23 37.78
+#23 37.78 To address all issues, run:
+#23 37.78   npm audit fix --force
+#23 37.78
+#23 37.78 Run `npm audit` for details.
+#23 37.78 npm notice
+#23 37.78 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+#23 37.78 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#23 37.78 npm notice To update run: npm install -g npm@12.2.1
+#23 37.78 npm notice
+#23 DONE 38.2s
+
+#41 [web build 5/6] COPY . .
+#41 DONE 0.1s
+
+#40 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#40 ...
+
+#42 [web build 6/6] RUN npm run build
+#42 0.180
+#42 0.180 > build
+#42 0.180 > next build
+#42 0.180
+#42 0.606 Attention: Next.js now collects completely anonymous telemetry regarding usage.
+#42 0.606 This information is used to shape Next.js' roadmap and prioritize features.
+#42 0.606 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+#42 0.606 https://nextjs.org/telemetry
+#42 0.606
+#42 0.661    ▲ Next.js 15.1.6
+#42 0.661
+#42 0.671    Creating an optimized production build ...
+#42 ...
+
+#27 [datagov-mcp 4/6] RUN pip install --no-cache-dir     "fastmcp>=2.0" "httpx>=0.27" "pandas>=2.2" "matplotlib>=3.9" "duckdb>=1.4,<2" "openpyxl>=3.1,<4" "ijson>=3.4,<4" "pyarrow>=17" "pytest>=8"
+#27 41.74 Successfully installed aiofile-3.12.3 annotated-types-0.8.0 anyio-4.15.1 attrs-26.1.0 authlib-1.9.1 beartype-0.23.1 cachetools-7.2.6 caio-0.12.10 certifi-2026.10.23 cffi-2.1.1 click-8.5.0 contourpy-1.4.0 cryptography-50.0.2 cycler-0.12.1 cyclopts-5.3.1 dnspython-2.9.0 docstring-parser-0.18.0 duckdb-1.5.6 email-validator-2.3.0 et-xmlfile-2.0.0 exceptiongroup-1.3.1 fastmcp-4.1.4 fastmcp-slim-4.1.4 fonttools-4.67.0 griffelib-2.4.1 h11-0.16.0 httpcore-1.0.9 httpcore2-2.16.0 httpx-0.28.1 httpx2-2.16.0 idna-3.20 ijson-3.6.0 iniconfig-2.3.1 joserfc-1.7.7 jsonref-1.1.0 jsonschema-4.26.0 jsonschema-path-0.5.0 jsonschema-specifications-2025.9.1 kiwisolver-1.5.1 markdown-it-py-4.2.0 matplotlib-3.11.2 mcp-2.3.0 mcp-types-2.3.0 mdurl-0.1.2 numpy-2.5.4 openapi-pydantic-0.6.0 openpyxl-3.1.5 opentelemetry-api-1.45.1 packaging-26.3 pandas-3.1.0 pathable-0.6.0 pillow-13.0.0 platformdirs-4.13.5 pluggy-1.7.0 py-key-value-aio-0.4.6 pyarrow-26.0.0 pycparser-3.12 pydantic-2.14.1 pydantic-core-2.50.1 pydantic-settings-2.16.1 pygments-2.21.0 pyjwt-2.15.1 pyparsing-3.3.3 pyperclip-1.11.0 pytest-9.1.1 python-dateutil-3.0.0 python-dotenv-1.2.4 python-multipart-0.0.32 pyyaml-6.0.3 referencing-0.37.0 rich-15.0.0 rich-rst-2.2.0 rpds-py-2026.9.1 six-1.17.0 sse-starlette-3.6.0 starlette-1.10.0 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.4 tzdata-2026.5 uncalled-for-0.4.1 uvicorn-0.54.0 watchfiles-1.3.0 websockets-17.3
+#27 41.74 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#27 42.17
+#27 42.17 [notice] A new release of pip is available: 25.0.1 -> 26.2.2
+#27 42.17 [notice] To update, run: pip install --upgrade pip
+#27 DONE 42.7s
+
+#43 [datagov-mcp 5/6] COPY datagov.py dataset_errors.py geojson_data.py xlsx_data.py server.py test_server.py ./
+#43 DONE 0.2s
+
+#42 [web build 6/6] RUN npm run build
+#42 ...
+
+#44 [datagov-mcp 6/6] RUN useradd -u 1000 -m app && chown -R 1000:1000 /app
+#44 DONE 0.3s
+
+#45 [datagov-mcp] exporting to image
+#45 exporting layers
+#45 ...
+
+#42 [web build 6/6] RUN npm run build
+#42 14.33  ✓ Compiled successfully
+#42 14.33    Linting and checking validity of types ...
+#42 18.28    Collecting page data ...
+#42 20.62    Generating static pages (0/10) ...
+#42 ...
+
+#40 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#40 25.98 Updating files:   0% (2/21347)
+Updating files:   1% (214/21347)
+Updating files:   2% (427/21347)
+Updating files:   3% (641/21347)
+Updating files:   4% (854/21347)
+Updating files:   5% (1068/21347)
+Updating files:   6% (1281/21347)
+Updating files:   7% (1495/21347)
+Updating files:   8% (1708/21347)
+Updating files:   9% (1922/21347)
+Updating files:  10% (2135/21347)
+Updating files:  11% (2349/21347)
+Updating files:  12% (2562/21347)
+Updating files:  13% (2776/21347)
+Updating files:  14% (2989/21347)
+Updating files:  15% (3203/21347)
+Updating files:  16% (3416/21347)
+Updating files:  17% (3629/21347)
+Updating files:  18% (3843/21347)
+Updating files:  19% (4056/21347)
+Updating files:  20% (4270/21347)
+Updating files:  21% (4483/21347)
+Updating files:  22% (4697/21347)
+Updating files:  23% (4910/21347)
+Updating files:  24% (5124/21347)
+Updating files:  25% (5337/21347)
+Updating files:  26% (5551/21347)
+Updating files:  27% (5764/21347)
+Updating files:  28% (5978/21347)
+Updating files:  29% (6191/21347)
+Updating files:  30% (6405/21347)
+Updating files:  31% (6618/21347)
+Updating files:  32% (6832/21347)
+Updating files:  33% (7045/21347)
+Updating files:  34% (7258/21347)
+Updating files:  35% (7472/21347)
+Updating files:  36% (7685/21347)
+Updating files:  37% (7899/21347)
+Updating files:  38% (8112/21347)
+Updating files:  39% (8326/21347)
+Updating files:  40% (8539/21347)
+Updating files:  41% (8753/21347)
+Updating files:  42% (8966/21347)
+Updating files:  43% (9180/21347)
+Updating files:  44% (9393/21347)
+Updating files:  45% (9607/21347)
+Updating files:  45% (9746/21347)
+Updating files:  46% (9820/21347)
+Updating files:  47% (10034/21347)
+Updating files:  48% (10247/21347)
+Updating files:  49% (10461/21347)
+Updating files:  50% (10674/21347)
+Updating files:  51% (10887/21347)
+Updating files:  52% (11101/21347)
+Updating files:  53% (11314/21347)
+Updating files:  54% (11528/21347)
+Updating files:  55% (11741/21347)
+Updating files:  56% (11955/21347)
+Updating files:  57% (12168/21347)
+Updating files:  58% (12382/21347)
+Updating files:  59% (12595/21347)
+Updating files:  60% (12809/21347)
+Updating files:  61% (13022/21347)
+Updating files:  62% (13236/21347)
+Updating files:  63% (13449/21347)
+Updating files:  64% (13663/21347)
+Updating files:  65% (13876/21347)
+Updating files:  66% (14090/21347)
+Updating files:  67% (14303/21347)
+Updating files:  68% (14516/21347)
+Updating files:  69% (14730/21347)
+Updating files:  70% (14943/21347)
+Updating files:  71% (15157/21347)
+Updating files:  72% (15370/21347)
+Updating files:  73% (15584/21347)
+Updating files:  74% (15797/21347)
+Updating files:  75% (16011/21347)
+Updating files:  76% (16224/21347)
+Updating files:  77% (16438/21347)
+Updating files:  78% (16651/21347)
+Updating files:  79% (16865/21347)
+Updating files:  80% (17078/21347)
+Updating files:  81% (17292/21347)
+Updating files:  82% (17505/21347)
+Updating files:  83% (17719/21347)
+Updating files:  84% (17932/21347)
+Updating files:  85% (18145/21347)
+Updating files:  86% (18359/21347)
+Updating files:  87% (18572/21347)
+Updating files:  88% (18786/21347)
+Updating files:  89% (18999/21347)
+Updating files:  90% (19213/21347)
+Updating files:  91% (19426/21347)
+Updating files:  92% (19640/21347)
+Updating files:  93% (19853/21347)
+Updating files:  94% (20067/21347)
+Updating files:  95% (20280/21347)
+Updating files:  96% (20494/21347)
+Updating files:  97% (20707/21347)
+Updating files:  98% (20921/21347)
+Updating files:  99% (21134/21347)
+Updating files: 100% (21347/21347)
+Updating files: 100% (21347/21347), done.
+#40 27.78 ✓ Hermes Agent cloned
+#40 27.78 → Downloading uv 0.13.5 (linux-arm64)
+#40 29.53 ✓ uv ready (uv 0.13.5 (aarch64-unknown-linux-gnu))
+#40 29.58 → Downloading Python 3.14
+#40 29.59 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+#40 29.89 Downloading cpython-3.14.9-linux-aarch64-gnu (download) (29.2MiB)
+#40 31.50  Downloaded cpython-3.14.9-linux-aarch64-gnu (download)
+#40 31.50 Installed Python 3.14.9 in 1.91s
+#40 31.50  + cpython-3.14.9-linux-aarch64-gnu
+#40 31.51 warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+#40 31.68 ✓ bootstrap Python ready; PM prepares the dependency environment
+#40 31.69 ✓ uv ready (uv 0.13.5 (aarch64-unknown-linux-gnu))
+#40 31.72 → Installing dependencies (hash-verified via uv.lock)
+#40 32.22 Preparing the isolated Hermes runtime…
+#40 32.28   → Installing Python dependencies…
+#40 32.80   ✓ Installing Python dependencies
+#40 ...
+
+#45 [datagov-mcp] exporting to image
+#45 exporting layers 23.0s done
+#45 exporting manifest sha256:aac76367516aaf774f9ecb74da2059274979dc101431517731125c7f4ef07370 done
+#45 exporting config sha256:3572ba33bc85b36e6961a8f09c699d0566ba6c0643427cd6e756aa740931be7e done
+#45 exporting attestation manifest sha256:e322a4e204652c7b203694130791e0f580b766d8a9b6beed54485e113b13149c 0.0s done
+#45 exporting manifest list sha256:1e2f4cc842468529e0dae31be8b2f6966d04c6d1532d4e20d215544c64c2b6e9 done
+#45 naming to docker.io/library/stage8-rebuild-datagov-mcp:latest done
+#45 unpacking to docker.io/library/stage8-rebuild-datagov-mcp:latest
+#45 ...
+
+#42 [web build 6/6] RUN npm run build
+#42 21.40    Generating static pages (2/10)
+#42 21.40    Generating static pages (4/10)
+#42 21.40    Generating static pages (7/10)
+#42 21.40  ✓ Generating static pages (10/10)
+#42 21.83    Finalizing page optimization ...
+#42 21.83    Collecting build traces ...
+#42 ...
+
+#40 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#40 34.30   ffmpeg:   3.9%  4.0 MiB / 103.7 MiB
+#40 34.58   ffmpeg:   7.7%  8.0 MiB / 103.7 MiB
+#40 34.73   ffmpeg:  11.6%  12.0 MiB / 103.7 MiB
+#40 35.11   ffmpeg:  16.4%  17.0 MiB / 103.7 MiB
+#40 35.39   ffmpeg:  20.2%  21.0 MiB / 103.7 MiB
+#40 35.53   ffmpeg:  24.1%  25.0 MiB / 103.7 MiB
+#40 35.85   ffmpeg:  27.9%  29.0 MiB / 103.7 MiB
+#40 35.96   ffmpeg:  31.8%  33.0 MiB / 103.7 MiB
+#40 36.14   ffmpeg:  35.6%  37.0 MiB / 103.7 MiB
+#40 36.45   ffmpeg:  39.5%  41.0 MiB / 103.7 MiB
+#40 36.66   ffmpeg:  43.4%  45.0 MiB / 103.7 MiB
+#40 36.78   ffmpeg:  47.2%  49.0 MiB / 103.7 MiB
+#40 37.04   ffmpeg:  51.1%  53.0 MiB / 103.7 MiB
+#40 37.10   ffmpeg:  54.9%  57.0 MiB / 103.7 MiB
+#40 37.35   ffmpeg:  58.8%  61.0 MiB / 103.7 MiB
+#40 37.48   ffmpeg:  62.6%  65.0 MiB / 103.7 MiB
+#40 ...
+
+#45 [datagov-mcp] exporting to image
+#45 unpacking to docker.io/library/stage8-rebuild-datagov-mcp:latest 4.7s done
+#45 DONE 27.8s
+
+#46 [datagov-mcp] resolving provenance for metadata file
+#46 DONE 0.0s
+
+#40 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#40 37.70   ffmpeg:  66.5%  69.0 MiB / 103.7 MiB
+#40 37.88   ffmpeg:  71.3%  73.9 MiB / 103.7 MiB
+#40 37.99   ffmpeg:  75.1%  77.9 MiB / 103.7 MiB
+#40 38.19   ffmpeg:  79.0%  81.9 MiB / 103.7 MiB
+#40 38.43   ffmpeg:  83.8%  86.9 MiB / 103.7 MiB
+#40 38.60   ffmpeg:  88.6%  91.9 MiB / 103.7 MiB
+#40 38.84   ffmpeg:  93.4%  96.8 MiB / 103.7 MiB
+#40 39.14   ffmpeg:  98.1%  101.8 MiB / 103.7 MiB
+#40 39.31   ffmpeg: 100.0%  103.7 MiB / 103.7 MiB
+#40 39.54   ffmpeg: 100.0%  103.7 MiB / 103.7 MiB
+#40 39.54   ffmpeg: unpacking
+#40 ...
+
+#42 [web build 6/6] RUN npm run build
+#42 34.74
+#42 34.75 Route (app)                              Size     First Load JS
+#42 34.75 ┌ ƒ /                                    1.19 kB         110 kB
+#42 34.75 ├ ○ /_not-found                          979 B           106 kB
+#42 34.75 ├ ƒ /api/charts/[file]                   158 B           105 kB
+#42 34.75 ├ ƒ /api/chat                            158 B           105 kB
+#42 34.75 ├ ƒ /api/chats                           158 B           105 kB
+#42 34.75 ├ ƒ /api/chats/[chatId]/events           158 B           105 kB
+#42 34.75 ├ ƒ /api/chats/[chatId]/resolve          158 B           105 kB
+#42 34.75 ├ ƒ /api/chats/[chatId]/run              158 B           105 kB
+#42 34.75 ├ ƒ /api/chats/[chatId]/stop             158 B           105 kB
+#42 34.75 ├ ƒ /chat                                60 kB           169 kB
+#42 34.75 ├ ƒ /datasets                            1.19 kB         110 kB
+#42 34.75 ├ ƒ /datasets/[id]                       175 B           109 kB
+#42 34.75 ├ ƒ /login                               175 B           109 kB
+#42 34.75 └ ƒ /profile                             158 B           105 kB
+#42 34.75 + First Load JS shared by all            105 kB
+#42 34.75   ├ chunks/4bd1b696-59f48cbfcc663874.js  52.9 kB
+#42 34.75   ├ chunks/517-84f73bf55e6b489a.js       50.5 kB
+#42 34.75   └ other shared chunks (total)          1.91 kB
+#42 34.75
+#42 34.75
+#42 34.75 ƒ Middleware                             32 kB
+#42 34.75
+#42 34.75 ○  (Static)   prerendered as static content
+#42 34.75 ƒ  (Dynamic)  server-rendered on demand
+#42 34.75
+#42 DONE 35.4s
+
+#40 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#40 ...
+
+#47 [web stage-1 3/5] COPY --from=build /app/.next/standalone ./
+#47 DONE 0.3s
+
+#48 [web stage-1 4/5] COPY --from=build /app/.next/static ./.next/static
+#48 DONE 0.0s
+
+#49 [web stage-1 5/5] COPY --from=build /app/public ./public
+#49 DONE 0.0s
+
+#50 [web] exporting to image
+#50 exporting layers
+#50 exporting layers 1.3s done
+#50 exporting manifest sha256:4376961d99a7a31dd92823b3993e4033291e6de56215986cfc1c92e3c2342a5f done
+#50 exporting config sha256:3314e93aaad134cbb1bc1b5cc9b77d2dfa6b782de6eadc9b5918ac382d3edcd0 done
+#50 exporting attestation manifest sha256:92f2b8f500c0fb74511cc076de5a4b9dd9d2ad5406ac544ddaa9618b460bbb85 done
+#50 exporting manifest list sha256:d9ef48852966cfcca043a3f5cee38439620304559f549dfe058ab1bb37a5ffc8 done
+#50 naming to docker.io/library/stage8-rebuild-web:latest done
+#50 unpacking to docker.io/library/stage8-rebuild-web:latest
+#50 unpacking to docker.io/library/stage8-rebuild-web:latest 0.3s done
+#50 DONE 1.7s
+
+#51 [web] resolving provenance for metadata file
+#51 DONE 0.0s
+
+#40 [hermes-api stage-0 3/7] RUN --mount=type=secret,id=network_ca     export CURL_CA_BUNDLE=/run/secrets/network_ca SSL_CERT_FILE=/run/secrets/network_ca       GIT_SSL_CAINFO=/run/secrets/network_ca REQUESTS_CA_BUNDLE=/run/secrets/network_ca       UV_NATIVE_TLS=true NODE_EXTRA_CA_CERTS=/run/secrets/network_ca       HERMES_REPO_URL="$HERMES_REPO_URL";     case "$HERMES_REPO_REF" in       [0-9a-f]*) [ ${#HERMES_REPO_REF} -ge 7 ] && ref="--commit $HERMES_REPO_REF" || ref="--branch $HERMES_REPO_REF" ;;       *) ref="--branch $HERMES_REPO_REF" ;;     esac;     curl -fsSL https://hermes-agent.nousresearch.com/install.sh -o /tmp/install-hermes.sh     && bash /tmp/install-hermes.sh --non-interactive --skip-browser --skip-computer-use          --dir /opt/hermes $ref     && rm /tmp/install-hermes.sh     && git -C /opt/hermes rev-parse HEAD > /opt/hermes-revision     && cat /opt/hermes-revision
+#40 45.30 ✓ ffmpeg
+#40 46.06   node:  15.7%  4.9 MiB / 31.5 MiB
+#40 47.05   node:  28.4%  8.9 MiB / 31.5 MiB
+#40 47.41   node:  41.1%  12.9 MiB / 31.5 MiB
+#40 47.77   node:  56.7%  17.9 MiB / 31.5 MiB
+#40 48.08   node:  72.2%  22.8 MiB / 31.5 MiB
+#40 48.50   node:  87.9%  27.7 MiB / 31.5 MiB
+#40 48.91   node: 100.0%  31.5 MiB / 31.5 MiB
+#40 48.99   node: 100.0%  31.5 MiB / 31.5 MiB
+#40 48.99   node: unpacking
+#40 51.29 → Node needs libatomic.so.1; trying non-interactive apt-get install -y libatomic1
+#40 51.34 Reading package lists...
+#40 51.34 Building dependency tree...
+#40 51.34 Reading state information...
+#40 51.34 E: Unable to locate package libatomic1
+#40 53.53 Reading package lists...
+#40 53.80 Building dependency tree...
+#40 53.87 Reading state information...
+#40 53.96 The following NEW packages will be installed:
+#40 53.96   libatomic1
+#40 54.03 0 upgraded, 1 newly installed, 0 to remove and 1 not upgraded.
+#40 54.03 Need to get 9568 B of archives.
+#40 54.03 After this operation, 81.9 kB of additional disk space will be used.
+#40 54.03 Get:1 http://deb.debian.org/debian bookworm/main arm64 libatomic1 arm64 12.2.0-14+deb12u1 [9568 B]
+#40 54.10 debconf: delaying package configuration, since apt-utils is not installed
+#40 54.11 Fetched 9568 B in 0s (123 kB/s)
+#40 54.12 Selecting previously unselected package libatomic1:arm64.
+#40 54.12 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 10167 files and directories currently installed.)
+#40 54.13 Preparing to unpack .../libatomic1_12.2.0-14+deb12u1_arm64.deb ...
+#40 54.13 Unpacking libatomic1:arm64 (12.2.0-14+deb12u1) ...
+#40 54.14 Setting up libatomic1:arm64 (12.2.0-14+deb12u1) ...
+#40 54.14 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#40 54.42 ✓ node
+#40 55.28   npm: 100.0%  2.9 MiB / 2.9 MiB
+#40 55.29   npm: 100.0%  2.9 MiB / 2.9 MiB
+#40 55.29   npm: unpacking
+#40 58.11 ✓ npm
+#40 59.57   python:   7.1%  4.0 MiB / 56.0 MiB
+#40 60.13   python:  16.1%  9.0 MiB / 56.0 MiB
+#40 60.30   python:  23.2%  13.0 MiB / 56.0 MiB
+#40 60.50   python:  30.4%  17.0 MiB / 56.0 MiB
+#40 60.75   python:  39.3%  22.0 MiB / 56.0 MiB
+#40 60.96   python:  46.4%  26.0 MiB / 56.0 MiB
+#40 61.31   python:  53.6%  30.0 MiB / 56.0 MiB
+#40 61.49   python:  60.7%  34.0 MiB / 56.0 MiB
+#40 61.84   python:  69.6%  39.0 MiB / 56.0 MiB
+#40 62.05   python:  76.8%  43.0 MiB / 56.0 MiB
+#40 62.27   python:  83.9%  47.0 MiB / 56.0 MiB
+#40 62.58   python:  92.9%  52.0 MiB / 56.0 MiB
+#40 62.83   python: 100.0%  56.0 MiB / 56.0 MiB
+#40 62.94   python: 100.0%  56.0 MiB / 56.0 MiB
+#40 62.94   python: unpacking
+#40 63.88 ✓ python
+#40 65.11   ripgrep: 100.0%  1.9 MiB / 1.9 MiB
+#40 65.11   ripgrep: 100.0%  1.9 MiB / 1.9 MiB
+#40 65.11   ripgrep: unpacking
+#40 65.14 ✓ ripgrep
+#40 68.25   → Installing Python dependencies…
+#40 77.64   ✓ Installing Python dependencies
+#40 78.26 ✓ venv
+#40 78.32 ✓ dependencies installed
+#40 78.33 ✓ config prepared in /root/.hermes
+#40 78.34 ✓ uv ready (uv 0.13.5 (aarch64-unknown-linux-gnu))
+#40 78.36 → Building the hermes command and apps
+#40 79.38 Preparing the isolated Hermes runtime…
+#40 79.44   → Installing Python dependencies…
+#40 79.54   ✓ Installing Python dependencies
+#40 79.66   → Preparing Node dependencies…
+#40 88.00   ✓ Preparing Node dependencies
+#40 88.03   → Building the TUI…
+#40 88.30   ✓ Building the TUI
+#40 88.32   → Building the web UI…
+#40 99.79   ✓ Building the web UI
+#40 101.1   ✓ Model catalog cache refreshed from checkout
+#40 101.1
+#40 101.1 → Syncing bundled skills...
+#40 101.2   + 58 new: arxiv, llm-wiki, grounded-citations, competitor-news-monitor, imessage, apple-reminders, findmy, apple-notes, powerpoint, airtable, pdf, product-price-monitor, box, weekly-review-planning, document-to-action-items, notion, meeting-action-items, xlsx, google-workspace, maps, teams-meeting-pipeline, docx, claude-code, opencode, hermes-agent, codex, computer-use, obsidian, sdlc-review, xurl, himalaya, email-inbox-triage, blocked-page-recovery, design-md, p5js, songwriting-and-ai-music, claude-design, ascii-video, popular-web-designs, manim-video, humanizer, architecture-diagram, baoyu-infographic, simplify-code, github, inspecting-hermes-desktop-dom, python-debugpy, codebase-inspection, test-driven-development, node-inspect-debugger, hermes-agent-skill-authoring, spike, systematic-debugging, dogfood, requesting-code-review, songsee, youtube-content, gif-search
+#40 101.3
+#40 101.3 → Syncing bundled skills to all profiles...
+#40 101.5   default: up to date
+#40 101.5
+#40 101.5 → Checking configuration for new options...
+#40 101.5   ✓ Configuration is up to date
+#40 101.5
+#40 101.5 ✓ Install complete! [main @ 81f5987751]
+#40 101.6
+#40 101.6 ℹ Skill curator
+#40 101.6   Background skill maintenance is enabled. First pass is deferred ~7d after installation; only agent-created skills are in scope and nothing is ever auto-deleted (archive is recoverable).
+#40 101.6   Preview now:  hermes curator run --dry-run
+#40 101.6   Pause it:     hermes curator pause
+#40 101.6   Docs:         https://hermes-agent.nousresearch.com/docs/user-guide/features/curator
+#40 102.6 ✓ added ~/.local/bin to PATH in /root/.bashrc
+#40 102.6 ✓ added ~/.local/bin to PATH in /root/.profile
+#40 102.6 ✓ app products and hermes command ready
+#40 102.6 ✓ Hermes Agent install complete. Run: hermes
+#40 102.6 → Reload your shell to use hermes: open a new terminal, or run: source ~/.bashrc
+#40 102.6 81f598775154c3e3c5e79eb8c427d36db8e746f6
+#40 DONE 102.9s
+
+#39 [qmd stage-1  6/14] RUN --mount=type=secret,id=network_ca     SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca     bun install --frozen-lockfile --ignore-scripts
+#39 ...
+
+#52 [hermes-api stage-0 4/7] RUN apt-get update && apt-get install -y --no-install-recommends python3     && python3 -c 'import json, urllib.request'     && rm -rf /var/lib/apt/lists/*
+#52 0.505 Hit:1 http://deb.debian.org/debian bookworm InRelease
+#52 0.512 Hit:2 http://deb.debian.org/debian bookworm-updates InRelease
+#52 0.529 Hit:3 http://deb.debian.org/debian-security bookworm-security InRelease
+#52 0.584 Reading package lists...
+#52 0.863 Reading package lists...
+#52 1.146 Building dependency tree...
+#52 1.219 Reading state information...
+#52 1.300 The following additional packages will be installed:
+#52 1.300   libncursesw6 libnsl2 libpython3-stdlib libpython3.11-stdlib libreadline8
+#52 1.301   libsqlite3-0 libtirpc-common libtirpc3 media-types python3.11
+#52 1.301   readline-common
+#52 1.301 Suggested packages:
+#52 1.301   python3-doc python3-tk python3-venv python3.11-venv python3.11-doc binutils
+#52 1.301   readline-doc
+#52 1.301 Recommended packages:
+#52 1.301   libgpm2
+#52 1.359 The following NEW packages will be installed:
+#52 1.359   libncursesw6 libnsl2 libpython3-stdlib libpython3.11-stdlib libreadline8
+#52 1.359   libsqlite3-0 libtirpc-common libtirpc3 media-types python3 python3.11
+#52 1.359   readline-common
+#52 1.424 0 upgraded, 12 newly installed, 0 to remove and 1 not upgraded.
+#52 1.424 Need to get 3650 kB of archives.
+#52 1.424 After this operation, 14.4 MB of additional disk space will be used.
+#52 1.424 Get:1 http://deb.debian.org/debian bookworm/main arm64 media-types all 10.0.0 [26.1 kB]
+#52 1.452 Get:2 http://deb.debian.org/debian bookworm/main arm64 libncursesw6 arm64 6.4-4 [122 kB]
+#52 1.472 Get:3 http://deb.debian.org/debian bookworm/main arm64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
+#52 1.481 Get:4 http://deb.debian.org/debian bookworm/main arm64 libtirpc3 arm64 1.3.3+ds-1 [80.9 kB]
+#52 1.489 Get:5 http://deb.debian.org/debian bookworm/main arm64 libnsl2 arm64 1.3.0-2 [36.9 kB]
+#52 1.494 Get:6 http://deb.debian.org/debian bookworm/main arm64 readline-common all 8.2-1.3 [69.0 kB]
+#52 1.502 Get:7 http://deb.debian.org/debian bookworm/main arm64 libreadline8 arm64 8.2-1.3 [155 kB]
+#52 1.518 Get:8 http://deb.debian.org/debian bookworm/main arm64 libsqlite3-0 arm64 3.40.1-2+deb12u2 [786 kB]
+#52 1.556 Get:9 http://deb.debian.org/debian-security bookworm-security/main arm64 libpython3.11-stdlib arm64 3.11.2-6+deb12u9 [1750 kB]
+#52 1.758 Get:10 http://deb.debian.org/debian-security bookworm-security/main arm64 python3.11 arm64 3.11.2-6+deb12u9 [575 kB]
+#52 1.791 Get:11 http://deb.debian.org/debian bookworm/main arm64 libpython3-stdlib arm64 3.11.2-1+b1 [9296 B]
+#52 1.791 Get:12 http://deb.debian.org/debian bookworm/main arm64 python3 arm64 3.11.2-1+b1 [26.3 kB]
+#52 1.860 debconf: delaying package configuration, since apt-utils is not installed
+#52 1.872 Fetched 3650 kB in 0s (8486 kB/s)
+#52 1.881 Selecting previously unselected package media-types.
+#52 1.881 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 10170 files and directories currently installed.)
+#52 1.792 Preparing to unpack .../00-media-types_10.0.0_all.deb ...
+#52 1.793 Unpacking media-types (10.0.0) ...
+#52 1.805 Selecting previously unselected package libncursesw6:arm64.
+#52 1.806 Preparing to unpack .../01-libncursesw6_6.4-4_arm64.deb ...
+#52 1.807 Unpacking libncursesw6:arm64 (6.4-4) ...
+#52 1.821 Selecting previously unselected package libtirpc-common.
+#52 1.822 Preparing to unpack .../02-libtirpc-common_1.3.3+ds-1_all.deb ...
+#52 1.823 Unpacking libtirpc-common (1.3.3+ds-1) ...
+#52 1.832 Selecting previously unselected package libtirpc3:arm64.
+#52 1.832 Preparing to unpack .../03-libtirpc3_1.3.3+ds-1_arm64.deb ...
+#52 1.833 Unpacking libtirpc3:arm64 (1.3.3+ds-1) ...
+#52 1.845 Selecting previously unselected package libnsl2:arm64.
+#52 1.846 Preparing to unpack .../04-libnsl2_1.3.0-2_arm64.deb ...
+#52 1.847 Unpacking libnsl2:arm64 (1.3.0-2) ...
+#52 1.856 Selecting previously unselected package readline-common.
+#52 1.857 Preparing to unpack .../05-readline-common_8.2-1.3_all.deb ...
+#52 1.858 Unpacking readline-common (8.2-1.3) ...
+#52 1.869 Selecting previously unselected package libreadline8:arm64.
+#52 1.870 Preparing to unpack .../06-libreadline8_8.2-1.3_arm64.deb ...
+#52 1.871 Unpacking libreadline8:arm64 (8.2-1.3) ...
+#52 1.887 Selecting previously unselected package libsqlite3-0:arm64.
+#52 1.888 Preparing to unpack .../07-libsqlite3-0_3.40.1-2+deb12u2_arm64.deb ...
+#52 1.889 Unpacking libsqlite3-0:arm64 (3.40.1-2+deb12u2) ...
+#52 1.930 Selecting previously unselected package libpython3.11-stdlib:arm64.
+#52 1.931 Preparing to unpack .../08-libpython3.11-stdlib_3.11.2-6+deb12u9_arm64.deb ...
+#52 1.932 Unpacking libpython3.11-stdlib:arm64 (3.11.2-6+deb12u9) ...
+#52 2.034 Selecting previously unselected package python3.11.
+#52 2.035 Preparing to unpack .../09-python3.11_3.11.2-6+deb12u9_arm64.deb ...
+#52 2.036 Unpacking python3.11 (3.11.2-6+deb12u9) ...
+#52 2.052 Selecting previously unselected package libpython3-stdlib:arm64.
+#52 2.052 Preparing to unpack .../10-libpython3-stdlib_3.11.2-1+b1_arm64.deb ...
+#52 2.053 Unpacking libpython3-stdlib:arm64 (3.11.2-1+b1) ...
+#52 2.063 Selecting previously unselected package python3.
+#52 2.064 Preparing to unpack .../11-python3_3.11.2-1+b1_arm64.deb ...
+#52 2.066 Unpacking python3 (3.11.2-1+b1) ...
+#52 2.079 Setting up media-types (10.0.0) ...
+#52 2.083 Setting up libtirpc-common (1.3.3+ds-1) ...
+#52 2.086 Setting up libsqlite3-0:arm64 (3.40.1-2+deb12u2) ...
+#52 2.089 Setting up libncursesw6:arm64 (6.4-4) ...
+#52 2.091 Setting up readline-common (8.2-1.3) ...
+#52 2.095 Setting up libtirpc3:arm64 (1.3.3+ds-1) ...
+#52 2.098 Setting up libreadline8:arm64 (8.2-1.3) ...
+#52 2.100 Setting up libnsl2:arm64 (1.3.0-2) ...
+#52 2.103 Setting up libpython3.11-stdlib:arm64 (3.11.2-6+deb12u9) ...
+#52 2.105 Setting up libpython3-stdlib:arm64 (3.11.2-1+b1) ...
+#52 2.108 Setting up python3.11 (3.11.2-6+deb12u9) ...
+#52 2.501 Setting up python3 (3.11.2-1+b1) ...
+#52 2.505 running python rtupdate hooks for python3.11...
+#52 2.505 running python post-rtupdate hooks for python3.11...
+#52 2.557 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#52 DONE 2.6s
+
+#39 [qmd stage-1  6/14] RUN --mount=type=secret,id=network_ca     SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca     bun install --frozen-lockfile --ignore-scripts
+#39 ...
+
+#53 [hermes-api stage-0 5/7] WORKDIR /app
+#53 DONE 0.0s
+
+#54 [hermes-api stage-0 6/7] COPY config.yaml SOUL.md entrypoint.sh preflight.sh preflight_mcp.py ./
+#54 DONE 0.0s
+
+#55 [hermes-api stage-0 7/7] RUN chmod +x entrypoint.sh preflight.sh
+#55 DONE 0.1s
+
+#56 [hermes-api] exporting to image
+#56 exporting layers
+#56 exporting layers 50.8s done
+#56 exporting manifest sha256:c27b6a99d70534d93833f7b1d7bf5b9a30122e8deedfb4710b5978e67a3161e7 done
+#56 exporting config sha256:0ad7ea84254d68ea7530afb41f8f1b23b22bf981bd02a24f5aee9f0c2a022979 done
+#56 exporting attestation manifest sha256:f72e39d3b5ae930fed5d234b8c39d3aaf9a7ecf13253c207f6d45d604e287e3d done
+#56 exporting manifest list sha256:e781174075814105ac52b8344ddc8dd72fa77fac69e489b0c6a3ba19bdb29f2f done
+#56 naming to docker.io/library/stage8-rebuild-hermes-api:latest done
+#56 unpacking to docker.io/library/stage8-rebuild-hermes-api:latest
+#56 unpacking to docker.io/library/stage8-rebuild-hermes-api:latest 16.7s done
+#56 DONE 67.6s
+
+#57 [hermes-api] resolving provenance for metadata file
+#57 DONE 0.0s
+
+#39 [qmd stage-1  6/14] RUN --mount=type=secret,id=network_ca     SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca     bun install --frozen-lockfile --ignore-scripts
+#39 200.0
+#39 200.0 + @oxlint/plugins@1.78.0
+#39 200.0 + @types/better-sqlite3@7.6.13
+#39 200.0 + @types/bun@1.4.3
+#39 200.0 + oxlint@1.78.0
+#39 200.0 + tsx@4.23.12
+#39 200.0 + vitest@3.2.7
+#39 200.0 + sqlite-vec-linux-arm64@0.1.9
+#39 200.0 + @modelcontextprotocol/server@2.0.0
+#39 200.0 + better-sqlite3@13.0.3
+#39 200.0 + fast-glob@3.3.3
+#39 200.0 + node-llama-cpp@3.20.0
+#39 200.0 + picomatch@4.0.5
+#39 200.0 + sqlite-vec@0.1.9
+#39 200.0 + tree-sitter-go@0.25.0
+#39 200.0 + tree-sitter-python@0.25.0
+#39 200.0 + tree-sitter-rust@0.24.0
+#39 200.0 + tree-sitter-typescript@0.23.2
+#39 200.0 + web-tree-sitter@0.26.12
+#39 200.0 + yaml@2.9.0
+#39 200.0 + zod@4.2.1
+#39 200.0 + typescript@5.9.3
+#39 200.0
+#39 200.0 212 packages installed [199.79s]
+#39 DONE 200.5s
+
+#58 [qmd stage-1  7/14] COPY qmd-TAP/src ./src
+#58 DONE 0.1s
+
+#59 [qmd stage-1  8/14] COPY qmd-TAP/scripts ./scripts
+#59 DONE 0.0s
+
+#60 [qmd stage-1  9/14] COPY qmd-TAP/bin ./bin
+#60 DONE 0.0s
+
+#61 [qmd stage-1 10/14] COPY qmd-TAP/tsconfig*.json ./
+#61 DONE 0.0s
+
+#62 [qmd stage-1 11/14] RUN --mount=type=secret,id=network_ca     export SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca;     npm_config_nodedir=/usr/local npm rebuild && npm run build     && ln -s /opt/qmd/bin/qmd /usr/local/bin/qmd
+#62 3.210 rebuilt dependencies successfully
+#62 3.211 npm notice
+#62 3.211 npm notice New major version of npm available! 10.9.9 -> 12.2.1
+#62 3.211 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.1
+#62 3.211 npm notice To update run: npm install -g npm@12.2.1
+#62 3.211 npm notice
+#62 3.277
+#62 3.277 > @tobilu/qmd@2.8.3 build
+#62 3.277 > node scripts/build.mjs
+#62 3.277
+#62 DONE 5.4s
+
+#63 [qmd stage-1 12/14] WORKDIR /app
+#63 DONE 0.0s
+
+#64 [qmd stage-1 13/14] COPY govtech-TAP-submission/services/qmd/index.yml govtech-TAP-submission/services/qmd/entrypoint.sh ./
+#64 DONE 0.0s
+
+#65 [qmd stage-1 14/14] RUN chmod +x entrypoint.sh
+#65 DONE 0.1s
+
+#66 [qmd] exporting to image
+#66 exporting layers
+#66 exporting layers 12.5s done
+#66 exporting manifest sha256:9c4bc1983c9ffca44c353107cfcdfb91ad454dbaf1ae003c9cabb89ac64e5949 done
+#66 exporting config sha256:ddefed6c2e8550278541fa14c4bc4d0f1fa432b767e8d3537e58aae625f299be done
+#66 exporting attestation manifest sha256:e5e6ecb63efb17449ef263e2b68ef49495a7390a4a0783356dc41d89198456fa 0.0s done
+#66 exporting manifest list sha256:313030f0d9c33dcab935af9208d71b03181268ff0cbef4679a1cb4e11a8ffc3e done
+#66 naming to docker.io/library/stage8-rebuild-qmd:latest done
+#66 unpacking to docker.io/library/stage8-rebuild-qmd:latest
+#66 unpacking to docker.io/library/stage8-rebuild-qmd:latest 5.0s done
+#66 DONE 17.6s
+
+#67 [qmd] resolving provenance for metadata file
+#67 DONE 0.0s
+ Image stage8-rebuild-web Built
+ Image stage8-rebuild-datagov-mcp Built
+ Image stage8-rebuild-hermes-api Built
+ Image stage8-rebuild-indexer Built
+ Image stage8-rebuild-qmd Built

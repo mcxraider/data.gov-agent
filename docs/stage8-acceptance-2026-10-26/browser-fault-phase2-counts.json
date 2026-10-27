@@ -1,0 +1,1 @@
+[{"id": "fixture_1", "mode": "stop", "posts": 1, "stops": 1, "status": "cancelled"}, {"id": "fixture_2", "mode": "unknown", "posts": 2, "stops": 0, "status": "interrupted"}, {"id": "fixture_3", "mode": "chart", "posts": 2, "stops": 0, "status": "completed"}, {"id": "fixture_4", "mode": "gap", "posts": 2, "stops": 0, "status": "completed"}]

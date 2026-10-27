@@ -210,11 +210,13 @@ ambient. The datagov analysis tools stay deferred on purpose: only questions tha
 reach them, and the agent pulls them through the bridge when it does. `mcp_discovery_timeout` is
 raised to 10s — the 1.5s default can miss a cold container on turn 1 and push the tools to turn 2.
 
+`platform_hints.<platform>.replace` substitutes the generic "this is a plain-text API" assumption that Hermes injects for API surfaces. The current config sets it for `api_server` to point at the rendering contract in `SOUL.md`. It is the right place to correct mismatches between what the model assumes about its output medium and what the browser actually renders.
+
 `agent.disabled_toolsets` is the global switch — subtracted last, at tool granularity, after any
 platform composite re-enables things. It takes the toolset names from `hermes tools --summary`
-(`browser`, `image_gen`, `kanban`, …), and currently trims 71 built-in tools to **4** on the CLI
-(`clarify`, `execute_code`, `web_search`, `web_extract`) and 3 on the API server — `clarify` is
-CLI-only, correctly, since the API server has no user to ask. The MCP servers are unaffected: they
+(`browser`, `image_gen`, `kanban`, …). Current config disables built-in web and code execution;
+the CLI keeps clarification and the two MCP services. API runs use the declared MCP surface
+and discovery bridges. The MCP servers are unaffected: they
 register under `mcp-qmd` / `mcp-datagov`, so to drop one of *their* tools use
 `mcp_servers.<name>.tools.include`/`exclude` (exact names or globs, include wins) — `qmd` already
 does this.
@@ -228,7 +230,7 @@ through the sandbox. `code_execution.sandbox_tools` is the ceiling that makes th
 
 ```yaml
 code_execution:
-  sandbox_tools: [web_search, web_extract]   # null = every sandbox tool (the default)
+  sandbox_tools: []   # no tool RPC; unset/null falls back to the default tools
 ```
 
 It only ever narrows — a name outside `SANDBOX_ALLOWED_TOOLS` is dropped with a warning, `[]` means
@@ -260,7 +262,8 @@ identifier or the gateway key: it posts `{chatId, requestId, message}` and reads
 The sequence that makes a refresh safe: the user message and a frozen dispatch payload are stored
 **before** any run is created, under a server-authored `Idempotency-Key`. A lost acceptance
 response is recovered by retrying that exact key, which Hermes replays to the original run rather
-than starting a second one — so the question is never asked twice. The browser's text is
+than starting a second one within the bounded recovery window. Uncertain admissions older than
+23 hours stay blocked for operator reconciliation. The browser's text is
 provisional throughout; the authoritative answer is the terminal snapshot, saved server-side
 *before* it is presented.
 
@@ -293,7 +296,7 @@ kind of thing a fixture hides.
 ```bash
 docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~71; gateway test skips here, model keys belong to Hermes
 docker compose run --rm indexer python test_corpus.py                    # 4 tests
-cd web && npm test                                                       # 70; store, adapter, SSE, turn lifecycle
+cd web && npm test                                                       # 72; store, adapter, SSE, turn lifecycle
 sh services/hermes/test/test_preflight.sh                                # 14; readiness-check scenarios
 python3 services/hermes/test/test_preflight_mcp.py                        # 4; MCP tool-result checks
 ```
@@ -315,9 +318,10 @@ docker compose run --rm -e RUN_SPILL_TEST=1 datagov-mcp python -m pytest test_se
 
 - All four backend/CLI images build on Apple Silicon with Colima (4 CPUs, 8 GiB).
 - Indexer: 4 tests pass; corpus refresh completes with 4,664 datasets.
-- Dataset service: 65 tests pass, 2 skip because model credentials are intentionally absent.
+- Dataset service: 69 tests pass, 2 skip (missing model credentials and opt-in spill coverage).
 - qmd MCP: HDB and dengue retrieval, remote expansion, and TypeSafe reranking work;
-  status reports 4,664 documents and no vector index. Both services survive restart.
+  cold startup indexes 4,664 documents and embeds 4,633 chunks from 4,622 unique documents;
+  retained startup reuses the embeddings.
 - Hermes: dengue catalog discovery works without downloading rows. The HDB analysis
   loads all 243,500 rows, filters 27,832 transactions in 2024, and returns
   averages, pandas code, and a chart in `data/charts/`.
@@ -482,3 +486,10 @@ uses read-only workbook iteration, bounded Arrow batches, and atomic cache publi
 shared strings and styles still consume memory; the existing 2 GiB container limit applies.
 Caches remain snapshots without freshness checks. Rebuild datagov-mcp and hermes, restart the
 service, and start a fresh Hermes session; no corpus rebuild is required.
+
+## Stage 8 acceptance (27 October 2026)
+
+The local acceptance matrix passed, including cold startup, real HDB arithmetic, ownership,
+restart recovery and deterministic browser failure controls. See the
+[acceptance report](docs/stage8-acceptance-2026-10-26/README.md) for evidence and repairs.
+Stage 9 remains required before shared or untrusted access.

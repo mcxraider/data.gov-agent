@@ -1,0 +1,12 @@
+- main:
+  - paragraph: fixture:clarification
+  - paragraph: PREFIX preserved — complete fixture answer.
+  - paragraph:
+    - strong: Stopped.
+    - text: Any work above is what the agent had finished.
+  - textbox "Message the agent":
+    - /placeholder: Ask anything
+  - button "Send" [disabled]:
+  - paragraph: The agent requested approval or clarification that this app cannot grant — stopping.
+  - paragraph: Agent can make mistakes. Check important info.
+- alert

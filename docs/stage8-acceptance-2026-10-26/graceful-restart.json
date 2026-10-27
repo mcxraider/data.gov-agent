@@ -1,0 +1,33 @@
+{
+  "chat": "c7a6370c-8009-46ff-a757-1cfdc1fdc336",
+  "session": "app-2b32fdcb-e93d-40d4-98cb-3f2cd819917b",
+  "run": "run_10a8b76d4fff406c96dd257fdb8bdca1",
+  "before": {
+    "status": 200,
+    "body": {
+      "object": "hermes.run",
+      "model": "hermes-agent",
+      "created_at": 1793031016.095306,
+      "pending_controls": [],
+      "run_id": "run_10a8b76d4fff406c96dd257fdb8bdca1",
+      "status": "running",
+      "session_id": "app-2b32fdcb-e93d-40d4-98cb-3f2cd819917b",
+      "admission_id": "192726033ad1482296fd975f85aadd4a",
+      "execution_generation": 1,
+      "output": "",
+      "usage": {}
+    }
+  },
+  "after": [
+    200,
+    {
+      "turn": {
+        "requestId": "a808635d-3ebd-4089-8b65-6986a456e054",
+        "admission": "admitted",
+        "status": "cancelled"
+      },
+      "content": "Operation interrupted: waiting for model response (2.1s elapsed).\n\n**Stopped.** Any work above is what the agent had finished."
+    }
+  ],
+  "stored_turn_count": 1
+}

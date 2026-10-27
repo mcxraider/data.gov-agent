@@ -1,0 +1,16 @@
+{
+  "git_head": "fa3527ec9223163beecc1fa12d982cdd73c448d2",
+  "source_sha256": {
+    "services/hermes/SOUL.md": "47d339deede34bb1c2b20b77f6680cb7318843262b0280deb5e95d7ad50f5a42",
+    "services/hermes/config.yaml": "0e19c25a49891c13fe2f6701dca02313a131faf8e46a153071ab4ff40c893c8f",
+    "services/hermes/test/test_preflight.sh": "96f7c7b262e8e2dc999f3c28c451a6bfa0edd578f9106b35beaed2bbff2a8fac",
+    "web/app/chat/ChatApp.tsx": "c3d59f69ca06ab39ee17486d76ac8e0c6150c239da6361cbc47dd74c41c709e1",
+    "web/app/hermes.ts": "1a060cbc1ee12ea2b1ac9d9cbfe2ee7f828ba1cfe3d261e3961bdf207f893626",
+    "web/app/runStore.ts": "b41522a831b1ece90285f0a1e17ae5348ae5777f2df8d829bbcc68abe93667dc",
+    "web/app/runStore.test.ts": "0c2e599eacfd256b88dd55c5a7c9dfbe7d46e1506913969d008903d736cce119"
+  },
+  "secret_scan": "passed",
+  "runtime_snapshot": "runtime-isolation.json (captured during acceptance; final runtime pending restart)",
+  "final_compose_ps": [],
+  "final_runtime": "Main stack started successfully; all readiness checks passed. See final-start.log."
+}

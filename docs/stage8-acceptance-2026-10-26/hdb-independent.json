@@ -1,0 +1,51 @@
+{
+  "dataset": "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+  "source_rows": 243500,
+  "rows_2024": 27832,
+  "parquet_sha256": "f4acd59d1bfd719ae1a5bb7905d1941629693d4702fec628ad910cacf764c31d",
+  "cache_mtime": 1793009799.0399687,
+  "by_flat_type": [
+    {
+      "flat_type": "1 ROOM",
+      "count": 11,
+      "mean": 253363.63636363635,
+      "sum": 2787000.0
+    },
+    {
+      "flat_type": "2 ROOM",
+      "count": 798,
+      "mean": 340887.4210526316,
+      "sum": 272028162.0
+    },
+    {
+      "flat_type": "3 ROOM",
+      "count": 6793,
+      "mean": 439928.3373884882,
+      "sum": 2988433195.88
+    },
+    {
+      "flat_type": "4 ROOM",
+      "count": 11988,
+      "mean": 627378.1285168502,
+      "sum": 7521009004.66
+    },
+    {
+      "flat_type": "5 ROOM",
+      "count": 6469,
+      "mean": 728665.8053424023,
+      "sum": 4713739094.76
+    },
+    {
+      "flat_type": "EXECUTIVE",
+      "count": 1767,
+      "mean": 874650.5897000566,
+      "sum": 1545507592.0
+    },
+    {
+      "flat_type": "MULTI-GENERATION",
+      "count": 6,
+      "mean": 1049000.0,
+      "sum": 6294000.0
+    }
+  ]
+}

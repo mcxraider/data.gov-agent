@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-10-27T10:50:41.178959",
+  "files_before_start": {
+    "app": 0,
+    "cache": 0,
+    "corpus": 0,
+    "charts": 0
+  },
+  "project": "stage8-rebuild",
+  "build": "docker compose -p stage8-rebuild -f docker-compose.yml -f data/stage8-rebuild/compose.yml build --no-cache"
+}

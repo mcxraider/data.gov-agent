@@ -34,7 +34,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 | `web/app/runStore.ts` | Admission, keyed recovery, status reconciliation. |
 | `web/app/api/chat/route.ts` | Admit one turn -> 202. The answer arrives on the events route. |
 | `docs/hermes-live-evaluation.md` | Live audit of 3 runs + the two P1 cache bugs. Evidence in `docs/live-tests-2026-10-26/`. |
-| `docs/frontend-hermes-deployment-plan.md` | The staged plan. Stages 1-7 are implemented; 8 (acceptance) and 9 (shared access) are not. |
+| `docs/frontend-hermes-deployment-plan.md` | The staged plan. Stages 1-8 are implemented; 9 (shared access) is not. |
 | `docs/runbook.md` | Operator runbook: readiness, corpus refresh, state to preserve, unresolved turns. |
 
 `data/` is generated and gitignored: `corpus/`, `cache/` (parquet + qmd sqlite + models),
@@ -103,7 +103,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 ```bash
 docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~67, live API
 docker compose run --rm indexer python test_corpus.py                    # 4
-cd web && npm test                                                       # 64; no runner, Node strips types
+cd web && npm test                                                       # 72; no runner, Node strips types
 sh services/hermes/test/test_preflight.sh                                # 13, no gateway needed
 ```
 

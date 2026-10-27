@@ -1,0 +1,44 @@
+[
+  {
+    "flat_type": "1 ROOM",
+    "mean": "253,363.64",
+    "count": "11",
+    "pass": true
+  },
+  {
+    "flat_type": "2 ROOM",
+    "mean": "340,887.42",
+    "count": "798",
+    "pass": true
+  },
+  {
+    "flat_type": "3 ROOM",
+    "mean": "439,928.34",
+    "count": "6,793",
+    "pass": true
+  },
+  {
+    "flat_type": "4 ROOM",
+    "mean": "627,378.13",
+    "count": "11,988",
+    "pass": true
+  },
+  {
+    "flat_type": "5 ROOM",
+    "mean": "728,665.81",
+    "count": "6,469",
+    "pass": true
+  },
+  {
+    "flat_type": "EXECUTIVE",
+    "mean": "874,650.59",
+    "count": "1,767",
+    "pass": true
+  },
+  {
+    "flat_type": "MULTI-GENERATION",
+    "mean": "1,049,000.00",
+    "count": "6",
+    "pass": true
+  }
+]

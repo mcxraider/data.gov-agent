@@ -1,0 +1,6 @@
+{
+  "indexer_started": "2026-10-26T15:57:27.960720592Z",
+  "web_started": "2026-10-26T16:04:01.018716667Z",
+  "preparation_seconds": 393.1,
+  "note": "Empty corpus/cache/app and separate named volumes; image build duration is separate in cold-start.log."
+}

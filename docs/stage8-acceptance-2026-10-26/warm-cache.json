@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "datasetId": "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+  "rows": 243500,
+  "columns": [
+    "month",
+    "town",
+    "flat_type",
+    "block",
+    "street_name",
+    "storey_range",
+    "floor_area_sqm",
+    "flat_model",
+    "lease_commence_date",
+    "remaining_lease",
+    "resale_price"
+  ],
+  "dtypes": {
+    "month": "string",
+    "town": "string",
+    "flat_type": "string",
+    "block": "string",
+    "street_name": "string",
+    "storey_range": "string",
+    "floor_area_sqm": "string",
+    "flat_model": "string",
+    "lease_commence_date": "string",
+    "remaining_lease": "string",
+    "resale_price": "string"
+  },
+  "cached": true,
+  "source": "cache",
+  "cachedAt": "2026-10-26T10:16:39+00:00",
+  "format": "CSV"
+}

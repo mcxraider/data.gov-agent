@@ -18,7 +18,7 @@ check() { # label scenario mode expected_exit [expected_stderr_regex]
   rm -f "$WORK/ready"
   [ "$2" = no_ready ] || touch "$WORK/ready"
   SCEN="$2" PREFLIGHT_READY_FILE="$WORK/ready" PATH="$(pwd)/bin:$PATH" API_SERVER_KEY=0123456789abcdef0123 \
-    sh "$PF" $3 >/dev/null 2>out.txt
+    sh "$PF" $3 >/dev/null 2>"$WORK/out.txt"
   got=$?
   ok=1
   [ "$got" = "$4" ] || ok=0
@@ -26,9 +26,9 @@ check() { # label scenario mode expected_exit [expected_stderr_regex]
     if [ "$got" = 0 ]; then [ -f "$WORK/ready" ] || ok=0
     else [ ! -f "$WORK/ready" ] || ok=0; fi
   fi
-  if [ -n "$5" ] && ! grep -qE "$5" out.txt; then ok=0; fi
+  if [ -n "$5" ] && ! grep -qE "$5" "$WORK/out.txt"; then ok=0; fi
   if [ "$ok" = 1 ]; then pass=$((pass+1)); echo "ok   $1"
-  else fail=$((fail+1)); echo "FAIL $1: expected exit $4${5:+ matching /$5/}, got $got"; sed 's/^/       /' out.txt; fi
+  else fail=$((fail+1)); echo "FAIL $1: expected exit $4${5:+ matching /$5/}, got $got"; sed 's/^/       /' "$WORK/out.txt"; fi
 }
 check "healthy --quick"                         ok            --quick 0
 check "quick waits for full startup success"    no_ready      --quick 1 'has not succeeded'

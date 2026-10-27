@@ -1,0 +1,2 @@
+error while interpolating services.hermes-api.environment.API_SERVER_KEY: required variable API_SERVER_KEY is missing a value: Set API_SERVER_KEY in .env — openssl rand -hex 32
+error while interpolating services.web.environment.HERMES_API_KEY: required variable API_SERVER_KEY is missing a value: Set API_SERVER_KEY in .env — openssl rand -hex 32

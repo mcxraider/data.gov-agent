@@ -1,0 +1,12 @@
+{
+  "http": 200,
+  "body": {
+    "turn": {
+      "requestId": "7550e153-5175-49e5-b7a8-aa7ebabe3bf0",
+      "admission": "admitted",
+      "status": "cancelled",
+      "stopRequested": true
+    },
+    "content": "Operation interrupted: waiting for model response (3.3s elapsed).\n\n**Stopped.** Any work above is what the agent had finished."
+  }
+}

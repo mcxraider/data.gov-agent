@@ -1,0 +1,64 @@
+[
+  {
+    "container": "/wog-datagov-agent-datagov-mcp-1",
+    "image": "sha256:763a18db6c84610b0a02adcf431d6d02b74a6d8dfa7ad7d189423bb521139279",
+    "user": "1000:1000",
+    "memory_limit": 2147483648,
+    "cap_drop": [
+      "ALL"
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "ports": {
+      "8000/tcp": null
+    },
+    "model_credential_names": []
+  },
+  {
+    "container": "/wog-datagov-agent-qmd-1",
+    "image": "sha256:10bdb0327142bddabb8b34e595ec4ce4447e3693a00bc6034e999f5d0f95dc40",
+    "user": "",
+    "memory_limit": 0,
+    "cap_drop": null,
+    "security_opt": null,
+    "ports": {
+      "8181/tcp": null
+    },
+    "model_credential_names": [
+      "TYPESAFE_API_KEY"
+    ]
+  },
+  {
+    "container": "/wog-datagov-agent-hermes-api-1",
+    "image": "sha256:420cce6c06c2a34666d284ecac1b29520c165d2ea5ad70a2fc7dcce26ac11687",
+    "user": "",
+    "memory_limit": 0,
+    "cap_drop": null,
+    "security_opt": null,
+    "ports": {},
+    "model_credential_names": [
+      "CUSTOM_KEY",
+      "API_SERVER_KEY"
+    ]
+  },
+  {
+    "container": "/wog-datagov-agent-web-1",
+    "image": "sha256:781c7372c15f74370211ca464a1b78c48973d5e9240bfd905b8e9fe6923ccc47",
+    "user": "",
+    "memory_limit": 0,
+    "cap_drop": null,
+    "security_opt": null,
+    "ports": {
+      "3000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3000"
+        }
+      ]
+    },
+    "model_credential_names": [
+      "HERMES_API_KEY"
+    ]
+  }
+]

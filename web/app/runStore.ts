@@ -3,11 +3,11 @@
 import { randomUUID } from "node:crypto";
 import { HermesError, type RunView, createRun, runStatus, stopRun } from "./hermes.ts";
 import { type Chat, type Turn, type User, liveChat, mutate } from "./users.ts";
-import { activeTurn, applyView, isSettled } from "./turns.ts";
+import { activeTurn, applyView, isSettled, render } from "./turns.ts";
 
 /** Preferences for the dispatch `instructions`. Subordinate to SOUL.md, which Hermes owns. */
 export function userContext(user: User): string {
-  const lines = [`You are talking to ${user.displayName || user.username}.`];
+  const lines: string[] = [];
   if (user.role) lines.push(`Their role: ${user.role}.`);
   if (user.instructions) lines.push(`Their preferences: ${user.instructions}`);
   return lines.join("\n");
@@ -88,12 +88,13 @@ export async function admit(
     const err = e as HermesError;
     if (err.refused) {
       // Hermes kept no reservation, so the turn is dead; the chat must not stay blocked.
-      const saved = await patch(user.username, chatId, requestId, (t) => {
+      const saved = await patch(user.username, chatId, requestId, (t, chat) => {
         t.admission = "rejected";
         t.status = "failed";
         t.error = err.busy ? "The agent is busy. Try again in a moment." : err.message;
+        chat.messages[t.msgIndex] = { role: "assistant", content: render(t) };
       });
-      return { status: err.busy ? 429 : 502, body: summary(saved ?? turn) };
+      return { status: err.busy ? 429 : 502, body: { ...summary(saved ?? turn), error: saved?.error ?? err.message } };
     }
     // Uncertain: the run may be executing. Leave `admitting` with the stored key — /run recovers
     // it with an exact retry. Never mint a new key because a response was lost.

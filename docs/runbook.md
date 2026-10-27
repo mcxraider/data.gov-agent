@@ -131,9 +131,12 @@ If the backend does not advertise `run_unknown_resolution`, acknowledging return
 browser shows "This backend cannot resolve an unknown run. See the runbook: the chat stays
 blocked." The same 409 covers a pre-canonical admission with no recoverable owner. `preflight.sh`
 prints a note when the capability is absent — it is a documented degradation, not a failure, so
-preflight still passes. Reconcile by hand: read `data/app/users/<username>.json`, find the turn in
-the chat's `turns` array, and set its `status` to `interrupted` with an `error` string. The chat
-unblocks on the next load. Stop the `web` container before editing the file.
+preflight still passes. Without a recoverable resolution identity, keep the original chat blocked.
+Preserve the app JSON and Hermes API state together, inspect the run ledger/transcript, and
+establish whether execution remains active before making any operator recovery decision.
+Editing only the app status cannot cancel remote work or release the backend session FIFO.
+After retention expires, do not replay the old request with a new key. An explicit new chat is a
+separate analysis decision after the original result is forfeited; it is not recovery of that turn.
 
 ## State to preserve
 
@@ -190,11 +193,11 @@ tool result but 404s in the browser is this permission, not the chart code.
 
 ## Known limits worth knowing
 
-- **A cache hit proves completeness, not freshness.** Ingestion publishes with one `os.replace`,
-  so a hit is always a whole dataset — the old truncated-cache bug is gone. But the file is
-  returned without asking data.gov.sg whether the source changed, so a hit can be arbitrarily
-  stale. `load_dataset` reports `cachedAt` so an answer can be honest about it. Delete
-  `data/cache/parquet` (or the one versioned file) to force a reload; that is the only refresh.
+- **A cache hit alone proves neither freshness nor provenance.** Current ingestion publishes
+  atomically, and failure tests verify it does not publish a partial file. Pre-existing files are
+  trusted on read and may be stale or incomplete. `cachedAt` records cache time, not source
+  freshness. To force a selected reload, stop dataset execution and remove only the relevant
+  versioned Parquet file under `data/cache/parquet`; preserve unrelated cache and model files.
 - **`max_concurrent_runs: 1` does not cover the CLI.** It caps the API server at one analysis at a
   time — a second admission gets 429 and the browser says "the agent is busy". A
   `docker compose run --rm hermes` analysis is a *second client* of the same `datagov-mcp`, outside
@@ -208,3 +211,6 @@ tool result but 404s in the browser is this permission, not the chart code.
 - `code_execution.sandbox_tools: []` is what actually closes the `execute_code` RPC bridge;
   `disabled_toolsets` alone leaves it falling back to every `SANDBOX_ALLOWED_TOOLS` entry. Keep the
   two in step if either is edited.
+
+Stage 8 cold readiness took 393.1 seconds (6m33s), including 5m6s embedding on the tested host.
+Retained down/up reused all embeddings. See [acceptance evidence](stage8-acceptance-2026-10-26/README.md).

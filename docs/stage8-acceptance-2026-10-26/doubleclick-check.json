@@ -1,0 +1,11 @@
+{
+  "before": {
+    "chats": 9,
+    "turns": 9
+  },
+  "after": {
+    "chats": 10,
+    "turns": 10
+  },
+  "one_intended_turn": true
+}
