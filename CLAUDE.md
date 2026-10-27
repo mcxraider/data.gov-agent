@@ -22,6 +22,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 | `services/datagov-mcp/server.py` | FastMCP tools: schema, load, `run_pandas`, `make_chart`. Handles CSV, GeoJSON, XLSX. |
 | `services/qmd/index.yml` | qmd collection config. Retrieval behaviour lives here, not in code. |
 | `services/qmd/entrypoint.sh` | `update` then `embed --timeout 0`, then gates on the pending count before serving. |
+| `services/qmd/Dockerfile` | Build context is `./services/qmd` — qmd source is git-fetched from GitHub at `QMD_REPO_REF`, not copied from a sibling checkout. |
 | `services/hermes/preflight.sh` | Gateway readiness. `--quick` is the healthcheck; bare is the startup check. Tests: `services/hermes/test/`. |
 | `services/hermes/SOUL.md` | Agent behaviour. Prompt changes go here, never into Python. |
 | `services/hermes/config.yaml` | Provider, tool surface, MCP wiring. Not `hermes tools`. |

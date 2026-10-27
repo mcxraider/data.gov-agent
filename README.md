@@ -64,6 +64,7 @@ cp .env.example .env     # then fill it in
 | `CUSTOM_MODEL` | e.g. `gpt-6.1-sol`. |
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
 | `API_SERVER_KEY` | Bearer token between `web` and `hermes-api`. `openssl rand -hex 32`. Hermes refuses to start the API server on a key under 16 characters, so a placeholder fails closed. Distinct from `CUSTOM_KEY`. |
+| `QMD_REPO_REF` | qmd revision the image fetches from GitHub. Defaults to a pinned commit SHA; a branch name follows its tip. |
 | `HERMES_REPO_REF` | Hermes revision the image installs. A branch name follows its tip; pin a commit SHA for a reproducible build. |
 | `APP_PASSWORD` | Shared login password for the web app. Required; an unset value rejects every login. Use a long one (`openssl rand -base64 18`) — behind ngrok it is the only thing between the internet and the app, and logins are not rate-limited. |
 | `SESSION_SECRET` | Signs the session cookie. Required, at least 32 characters: `openssl rand -hex 32`. Rotating it logs everyone out. |
@@ -128,11 +129,13 @@ docker compose run --rm hermes         # interactive agent
 Operating the stack — readiness, logs, corpus refresh, state to preserve, recovering an
 unresolved turn — is in [`docs/runbook.md`](docs/runbook.md).
 
-The qmd image builds the sibling `../qmd-TAP` checkout, including its remote-provider and
-TypeSafe support. Keep that checkout beside this repository. `models.provider` in
+The qmd image fetches `https://github.com/mcxraider/qmd-TAP.git` during the Docker build,
+including its remote-provider and TypeSafe support. No sibling checkout is needed.
+`QMD_REPO_REF` selects the revision and defaults to a pinned commit; change it in `.env`
+and rebuild qmd to upgrade. `models.provider` in
 `services/qmd/index.yml` selects `gpt-6-luna` for query expansion. Compose maps
 `CUSTOM_KEY` to `QMD_API_KEY`; Hermes keeps using `CUSTOM_MODEL` for answers.
-The qmd build uses that checkout’s frozen `bun.lock`. Hermes installs from
+The qmd build uses the fetched revision’s frozen `bun.lock`. Hermes installs from
 `https://github.com/mcxraider/hermes-agent-TAP.git`, explicitly selected by the
 Compose build argument; it does not copy the local Hermes checkout.
 

@@ -39,8 +39,9 @@ services:
   qmd:
     restart: unless-stopped
     build:
-      context: ..
-      dockerfile: govtech-TAP-submission/services/qmd/Dockerfile
+      context: ./services/qmd
+      args:
+        QMD_REPO_REF: ${QMD_REPO_REF:-7571e957d95e2220989c172946aeafab6796fbd6}
       secrets: [network_ca]
     secrets: [network_ca]
     environment:

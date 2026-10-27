@@ -8,8 +8,8 @@ an operator does to the running stack.
 
 One-time prerequisites are in README's Setup and macOS sections: `.env` filled in (now also
 `API_SERVER_KEY` — `openssl rand -hex 32`, and Hermes refuses to start the API server on a key
-under 16 characters), the sibling `../qmd-TAP` checkout in place, and `SSL_CERT_FILE` exported on
-a corporate-CA network.
+under 16 characters), and `SSL_CERT_FILE` exported on a corporate-CA network. The qmd image
+fetches its pinned source revision from GitHub during the build; no sibling checkout is needed.
 
 ```bash
 docker compose up --build -d --wait --wait-timeout 1800
@@ -193,34 +193,114 @@ tool result but 404s in the browser is this permission, not the chart code.
 
 ## Exposing it through ngrok
 
+Public URL: **https://volant-harriett-louder.ngrok-free.dev** (the account's free static dev
+domain; it is permanent).
+
 Only `web` (`127.0.0.1:3000`) goes through the tunnel. Hermes, qmd and datagov-mcp stay on the
 compose network; charts and chat state are read from `./data` on this machine, and every browser
 request is a relative `/api/...` path, so nothing else changes behind a public URL.
 
-```bash
-ngrok config add-authtoken <token>
-ngrok service install --config ~/Library/Application\ Support/ngrok/ngrok.yml   # survives reboots
-```
+### Config
 
-with a tunnel in that config:
+ngrok is installed with Homebrew and the auth token is already set. The tunnel lives in
+`~/Library/Application Support/ngrok/ngrok.yml` (`ngrok config check` validates it):
 
 ```yaml
+version: "3"
+agent:
+    authtoken: <set by `ngrok config add-authtoken`>
 tunnels:
-  web:
-    proto: http
-    addr: 127.0.0.1:3000
-    url: <your-static-domain>.ngrok-free.app
+    web:
+        proto: http
+        addr: 127.0.0.1:3000
+        url: volant-harriett-louder.ngrok-free.dev
 ```
 
-Then `ngrok service start`. For a one-off: `ngrok http 127.0.0.1:3000 --url <static-domain>`.
-`--basic-auth "user:pass"` adds a second gate in front of the app login if you want one.
+### Bring it up
 
-Keep the host up:
+1. Make sure `APP_PASSWORD` in `.env` is long — it is the only gate on the public URL — and
+   restart `web` so it takes effect:
+
+   ```bash
+   docker compose up -d web
+   ```
+
+2. Test in the foreground. On the public URL: log in, check the session cookie is `Secure` in
+   devtools, and ask for a chart (progress streams, the chart loads). Ctrl-C when done.
+
+   ```bash
+   ngrok start web
+   ```
+
+3. This Mac uses a **per-user LaunchAgent**, installed on 27 October 2026:
+   `~/Library/LaunchAgents/sg.govtech.tap.ngrok.plist`. It starts at login and restarts ngrok
+   after an exit. It runs `/usr/bin/caffeinate -s /opt/homebrew/bin/ngrok start web` with the
+   explicit config path above; caffeinate prevents idle system sleep on AC while it runs.
+   It does not require an administrator password. Do not also install a system ngrok service
+   or start a second foreground tunnel for the same domain.
+
+   ```bash
+   # Status / restart
+   launchctl print gui/$(id -u)/sg.govtech.tap.ngrok
+   launchctl kickstart -k gui/$(id -u)/sg.govtech.tap.ngrok
+   # Stop (until the next login)
+   launchctl bootout gui/$(id -u) "$HOME/Library/LaunchAgents/sg.govtech.tap.ngrok.plist"
+   # Start again
+   launchctl bootstrap gui/$(id -u) "$HOME/Library/LaunchAgents/sg.govtech.tap.ngrok.plist"
+   # Logs / active tunnel
+   tail -n 50 "$HOME/Library/Logs/ngrok/web.log"
+   curl -fsS http://127.0.0.1:4040/api/tunnels
+   ```
+
+   To uninstall, boot it out, then remove that plist. Logs are in `~/Library/Logs/ngrok/`.
+   System-wide boot-before-login hosting remains a separate administrator setup; the current
+   tunnel and Colima start **after this user logs in**, not before login or after logout.
+
+### Setup status — 27 October 2026
+
+**Public hosting is blocked by the current network; the URL is not live.** The ngrok config
+passes validation, but its session fails with `x509: certificate signed by unknown authority`.
+An `openssl s_client` inspection of `connect.ngrok-agent.com:443` showed an issuer named
+`Cloudflare Zero Trust Ephemeral Untrusted Certificate Authority`. The default ngrok trust,
+`connect_cas: host`, and the project's existing combined CA bundle all failed verification.
+The experimental CA overrides were removed; certificate verification remains enabled.
+See [ngrok's CA configuration](https://ngrok.com/docs/gateway/agent/config/v3#connect_cas).
+
+Ask the network administrator to allow ngrok agent connections, or use a network where ngrok
+is permitted. Do not trust the intercepted certificate just to bypass this failure. Once fixed:
+
+```bash
+launchctl bootstrap gui/$(id -u) "$HOME/Library/LaunchAgents/sg.govtech.tap.ngrok.plist"
+curl -fsS http://127.0.0.1:4040/api/tunnels
+curl -I -H 'ngrok-skip-browser-warning: 1' https://volant-harriett-louder.ngrok-free.dev/login
+```
+
+The LaunchAgent was booted out after diagnosis to stop repeated failed connections. Its plist
+remains installed and will retry at the next login. Colima's login service remains enabled.
+Local `/login` was checked after recreating web. Public login, Secure-cookie behavior, streaming,
+and chart delivery still require verification once the network permits the tunnel. A reboot test
+has not been performed. No system-wide service, power-failure restart setting, or global sleep
+setting was changed; the LaunchAgent's caffeinate only prevents idle sleep on AC while running.
+
+First-time visitors on a free domain see ngrok's warning page once; after clicking through it
+does not come back.
+
+### Keep the host up
 
 - `sudo pmset -a sleep 0 disksleep 0` — a sleeping Mac is a dead URL.
-- Docker Desktop (or Colima) set to start at login; every service is `restart: unless-stopped`.
+- System Settings → Energy → "Start up automatically after a power failure".
+- Colima was registered with `brew services start colima` on 27 October 2026; it starts at login.
+  Check with `brew services list`. Every long-running compose service
+  is `restart: unless-stopped`.
 
-Credentials:
+### Credentials
+
+On 27 October 2026, the three-character password was replaced with a generated 32-character
+password and `web` was recreated with `docker compose up -d --no-deps web`. The password is in
+`.env` and in `~/Library/Application Support/ngrok/web-login.txt` (both mode 0600); no credential
+is recorded in this runbook. The ngrok config is also mode 0600. Use your existing username;
+a new valid username creates an account. The local password note must be updated if you rotate
+`APP_PASSWORD` again. `SESSION_SECRET` was preserved, so existing sessions remain valid.
 
 - **Rotate the password:** change `APP_PASSWORD` in `.env`, `docker compose up -d web`. Existing
   sessions stay valid.
@@ -240,7 +320,7 @@ Credentials:
   not both. `_EXEC_LOCK` serializes pandas and chart execution inside the service, so concurrency
   there is correctness-safe but not parallel.
 - **The stack is localhost-only on purpose.** `web`'s login is a shared password constant and an
-  unsigned username cookie (a prototype stance, marked as such in the code), which is why the port
+  HMAC-signed session cookie, which is why the port
   binds to `127.0.0.1` and no backend publishes one. Do not change the bind without replacing the
   auth.
 - `code_execution.sandbox_tools: []` is what actually closes the `execute_code` RPC bridge;

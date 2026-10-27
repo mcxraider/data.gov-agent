@@ -1,6 +1,7 @@
 .env
 .claude/
-data/
+/data/
+web/data/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -8,3 +9,4 @@ node_modules/
 .next/
 .venv/
 services/hermes/test/out.txt
+.DS_Store

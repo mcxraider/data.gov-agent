@@ -8,22 +8,25 @@ RUN apt-get update \
 
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
+ARG QMD_REPO_REF=7571e957d95e2220989c172946aeafab6796fbd6
 WORKDIR /opt/qmd
-COPY qmd-TAP/package.json qmd-TAP/bun.lock ./
+RUN --mount=type=secret,id=network_ca \
+    export GIT_SSL_CAINFO=/run/secrets/network_ca; \
+    git init . \
+    && git remote add origin https://github.com/mcxraider/qmd-TAP.git \
+    && git fetch --depth 1 origin "$QMD_REPO_REF" \
+    && git checkout --detach FETCH_HEAD \
+    && git rev-parse HEAD > /opt/qmd-revision
 RUN --mount=type=secret,id=network_ca \
     SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca \
     bun install --frozen-lockfile --ignore-scripts
-COPY qmd-TAP/src ./src
-COPY qmd-TAP/scripts ./scripts
-COPY qmd-TAP/bin ./bin
-COPY qmd-TAP/tsconfig*.json ./
 RUN --mount=type=secret,id=network_ca \
     export SSL_CERT_FILE=/run/secrets/network_ca NODE_EXTRA_CA_CERTS=/run/secrets/network_ca; \
     npm_config_nodedir=/usr/local npm rebuild && npm run build \
     && ln -s /opt/qmd/bin/qmd /usr/local/bin/qmd
 
 WORKDIR /app
-COPY govtech-TAP-submission/services/qmd/index.yml govtech-TAP-submission/services/qmd/entrypoint.sh ./
+COPY index.yml entrypoint.sh ./
 RUN chmod +x entrypoint.sh
 
 ENV XDG_CONFIG_HOME=/config \

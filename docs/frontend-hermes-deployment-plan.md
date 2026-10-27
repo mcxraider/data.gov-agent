@@ -436,7 +436,7 @@ docker compose up --build -d --wait --wait-timeout 1800
 ```
 
 One-time prerequisites remain Docker/Compose (and Colima where used), valid `.env` credentials,
-the host CA bundle, the sibling qmd build checkout, and writable host data directories. If startup
+the host CA bundle and writable host data directories. The qmd build fetches its source from GitHub. If startup
 embedding later becomes operationally expensive, a separate one-shot preparation job can replace
 it; that refinement is not required for the initial local release.
 

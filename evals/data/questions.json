@@ -1,0 +1,209 @@
+{
+  "source_url": "https://app.notion.com/p/40501c56bbdf809faa76ef76924212bb?pvs=204",
+  "source_title": "Sample questions for testing",
+  "snapshot_date": "2026-10-27",
+  "source_last_edited_at": "2026-10-27T09:00:19.867Z",
+  "questions": [
+    {
+      "id": "q001",
+      "question": "Which datasets would help me study whether older HDB estates have older residents?"
+    },
+    {
+      "id": "q002",
+      "question": "How has the median 4-room resale price in Punggol changed from 2017 to 2024?"
+    },
+    {
+      "id": "q003",
+      "question": "Which 5 planning areas had the highest share of residents aged 65+ in Census 2020?"
+    },
+    {
+      "id": "q004",
+      "question": "How did Bedok's resident population change between Census 2010 and 2020?"
+    },
+    {
+      "id": "q005",
+      "question": "How many HDB dwelling units were completed from FY2008 to FY2020?"
+    },
+    {
+      "id": "q006",
+      "question": "What's the highest Category A COE premium ever recorded?"
+    },
+    {
+      "id": "q007",
+      "question": "Did Category A COE prices rise after the May 2022 rule change?"
+    },
+    {
+      "id": "q008",
+      "question": "What was average daily MRT ridership in 2024?"
+    },
+    {
+      "id": "q009",
+      "question": "Which town had the most resale transactions above $1M in 2024?"
+    },
+    {
+      "id": "q010",
+      "question": "How many complaints about pigeons did town councils receive in 2024?"
+    },
+    {
+      "id": "q011",
+      "question": "Chart the 3-room resale price trend in Ang Mo Kio over the last five years"
+    },
+    {
+      "id": "q012",
+      "question": "How many HDB blocks in Tampines were completed before 1990?"
+    },
+    {
+      "id": "q013",
+      "question": "What data is there on my constituency?"
+    },
+    {
+      "id": "q014",
+      "question": "What's the age breakdown of residents in Sengkang in Census 2020?"
+    },
+    {
+      "id": "q015",
+      "question": "Has bus ridership recovered to pre-COVID levels?"
+    },
+    {
+      "id": "q016",
+      "question": "Which datasets have block-level HDB info I can join with resale transactions?"
+    },
+    {
+      "id": "q017",
+      "question": "By town, how does median block age relate to the median 2024 resale price per sqm?"
+    },
+    {
+      "id": "q018",
+      "question": "What's the schema and coverage of the resale collection, and which files cover 2015–2025?"
+    },
+    {
+      "id": "q019",
+      "question": "Are there missing bidding exercises in the COE data?"
+    },
+    {
+      "id": "q020",
+      "question": "Is there resale data with remaining lease? Which periods have it?"
+    },
+    {
+      "id": "q021",
+      "question": "What's the dataset ID for COE bidding results, and how do I download it via the API?"
+    },
+    {
+      "id": "q022",
+      "question": "Which transport datasets are still being updated and which are historical only?"
+    },
+    {
+      "id": "q023",
+      "question": "Can I use this data in a commercial app, and what attribution do I need?"
+    },
+    {
+      "id": "q024",
+      "question": "Give me SQL for the median resale price by flat type in 2024"
+    },
+    {
+      "id": "q025",
+      "question": "Which 10 datasets had the most downloads in the latest usage-metrics period?"
+    },
+    {
+      "id": "q026",
+      "question": "Which datasets get many Google impressions but few clicks?"
+    },
+    {
+      "id": "q027",
+      "question": "Brief me in one paragraph on housing affordability, with figures"
+    },
+    {
+      "id": "q028",
+      "question": "How many transport datasets haven't been updated since 2017?"
+    },
+    {
+      "id": "q029",
+      "question": "What will HDB resale prices be next year?"
+    },
+    {
+      "id": "q030",
+      "question": "What is Singapore's population right now?"
+    },
+    {
+      "id": "q031",
+      "question": "Which 5 HDB towns had the highest median resale price per square metre for 4-room flats in 2024?"
+    },
+    {
+      "id": "q032",
+      "question": "How did the number of HDB resale transactions above $1 million change annually between 2017 and 2024?"
+    },
+    {
+      "id": "q033",
+      "question": "In 2024, what was the median resale price difference between 4-room flats on floors 01–03 and floors 10–12 in Tampines?"
+    },
+    {
+      "id": "q034",
+      "question": "Which HDB town experienced the largest percentage increase in median 5-room resale prices between 2018 and 2024?"
+    },
+    {
+      "id": "q035",
+      "question": "For HDB resale transactions in 2024, how does the median price per square metre differ between flats with less than 60 years of remaining lease and those with at least 80 years?"
+    },
+    {
+      "id": "q036",
+      "question": "Which 10 HDB building contract towns have the most residential blocks completed before 1980?"
+    },
+    {
+      "id": "q037",
+      "question": "What percentage of HDB residential blocks in Toa Payoh were completed before 1990?"
+    },
+    {
+      "id": "q038",
+      "question": "Which HDB building contract town has the highest average number of dwelling units per residential block?"
+    },
+    {
+      "id": "q039",
+      "question": "How many HDB blocks in the property information dataset contain both residential and commercial uses?"
+    },
+    {
+      "id": "q040",
+      "question": "In Census 2020, which 5 planning areas had the highest proportion of female residents aged 80 and above?"
+    },
+    {
+      "id": "q041",
+      "question": "What was the male-to-female resident population ratio among people aged 20–34 in Jurong West in Census 2020?"
+    },
+    {
+      "id": "q042",
+      "question": "Which planning area had the highest number of residents aged 0–14 in Census 2020?"
+    },
+    {
+      "id": "q043",
+      "question": "In Census 2020, which planning areas had more residents aged 65 and above than residents aged 0–14?"
+    },
+    {
+      "id": "q044",
+      "question": "How did Singapore's private car population change in absolute and percentage terms between 2005 and 2024?"
+    },
+    {
+      "id": "q045",
+      "question": "Which vehicle types recorded the largest absolute increase and decrease in population between 2015 and 2024?"
+    },
+    {
+      "id": "q046",
+      "question": "What percentage of Singapore's total motor vehicle population consisted of taxis in 2024, and how does that compare with 2010?"
+    },
+    {
+      "id": "q047",
+      "question": "Which 5 months recorded the highest total rainfall at Changi Climate Station between 1982 and 2024?"
+    },
+    {
+      "id": "q048",
+      "question": "For each year from 2015 to 2024, what was the average rainfall per rainy day at Changi Climate Station?"
+    },
+    {
+      "id": "q049",
+      "question": "Between 1982 and 2024, which calendar month had the highest average total rainfall at Changi Climate Station?"
+    },
+    {
+      "id": "q050",
+      "question": "What is the Pearson correlation between monthly rainfall totals and the number of rainy days at Changi Climate Station from 2000 to 2024?"
+    }
+  ]
+}
+
