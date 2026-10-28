@@ -50,6 +50,8 @@ services:
       NODE_EXTRA_CA_CERTS: /run/secrets/network_ca
       CURL_CA_BUNDLE: /run/secrets/network_ca
       QMD_API_KEY: ${CUSTOM_KEY:?Set CUSTOM_KEY in .env}
+      # Same endpoint Hermes uses. index.yml carries a placeholder; entrypoint.sh substitutes it.
+      QMD_BASE_URL: ${CUSTOM_URL:?Set CUSTOM_URL in .env}
       TYPESAFE_API_KEY: ${TYPESAFE_API_KEY:?Set TYPESAFE_API_KEY in .env}
     depends_on:
       indexer:
@@ -186,7 +188,7 @@ services:
     build: ./web
     restart: unless-stopped
     ports:
-      # Localhost only. The public edge is an ngrok tunnel to this port (docs/runbook.md), never
+      # Localhost only. The public edge is a Cloudflare tunnel to this port (docs/runbook.md), never
       # 0.0.0.0. The cookie is signed, but the password is one shared APP_PASSWORD.
       - "127.0.0.1:3000:3000"
     secrets: [network_ca]
@@ -209,6 +211,28 @@ services:
       - ./data/app:/data/app
       # make_chart PNGs, served to the chat page at /api/charts/<file>.
       - ./data/charts:/data/charts:ro
+
+  # Opt-in eval runner (`--profile eval`), driven by `python evals/scripts/eval.py run` and never
+  # started by `up`. Same private network as web, no published port, the gateway key injected the
+  # same way web gets it. Only the question and the frozen shared context reach the model.
+  evals:
+    build:
+      context: ./evals
+      secrets: [network_ca]
+    profiles: [eval]
+    secrets: [network_ca]
+    environment:
+      SSL_CERT_FILE: /run/secrets/network_ca
+      REQUESTS_CA_BUNDLE: /run/secrets/network_ca
+      CURL_CA_BUNDLE: /run/secrets/network_ca
+      HERMES_API_URL: http://hermes-api:8642
+      HERMES_API_KEY: ${API_SERVER_KEY:?Set API_SERVER_KEY in .env — openssl rand -hex 32}
+    depends_on:
+      hermes-api:
+        condition: service_healthy
+    volumes:
+      - ./evals:/evals:ro
+      - ./evals/runs:/evals/runs
 
 volumes:
   qmd-config:

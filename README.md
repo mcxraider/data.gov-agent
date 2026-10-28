@@ -15,6 +15,47 @@ survives a refresh without re-asking the question.
 A live audit of three end-to-end runs, with independent recomputation and two P1 cache bugs, is in
 [`docs/hermes-live-evaluation.md`](docs/hermes-live-evaluation.md).
 
+## Try it without installing anything
+
+| | |
+|---|---|
+| **URL** | https://trailers-countries-cells-breaking.trycloudflare.com |
+| **Password** | `EPvEMIVawXhAHJnlJ-ixOXFStqEwH63r` |
+| **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
+
+Ask it something like *"average HDB resale price by flat type in 2024, show me the SQL"* or
+*"which datasets cover dengue cases in Singapore?"*.
+
+Caveats, because this is a Cloudflare Quick Tunnel to a laptop: no uptime guarantee, and Quick
+Tunnels don't support Server-Sent Events, so the live progress rail may stall even while the
+answer is being computed — the answer still lands on refresh. If the URL is dead the tunnel was
+restarted; email me (below) and I'll send the new one, or run it locally with the commands under
+[Run](#run).
+
+## Key features
+
+- **Retrieval over all ~4,660 datasets.** BM25 + persisted vectors + RRF fusion + TypeSafe Jev
+  reranking, with the agent doing its own query expansion — one query per turn carrying four
+  typed sub-searches. No retrieval code of our own.
+- **Answers come with the code that produced them.** DuckDB SQL runs over the complete dataset
+  (1.5 GiB budget, disk spill), pandas and matplotlib handle small results, and the answer shows
+  both the SQL and the Python rather than just a number.
+- **Four formats.** CSV, GeoJSON feature attributes, and single-sheet XLSX load for analysis;
+  API and PDF datasets are searchable but not loadable, and say so.
+- **A chat that survives a refresh.** The turn and a frozen dispatch payload are persisted under
+  a server-authored `Idempotency-Key` *before* the run is created, so a lost response is
+  recovered by replay instead of by asking the model the same question twice. An outcome Hermes
+  can't resolve blocks the chat for an operator rather than silently re-running an analysis.
+- **The browser never holds a Hermes identifier.** Session ID, run ID and gateway key stay
+  server-side; a client-chosen session would be able to address another user's conversation.
+- **A data.gov.sg-lookalike dataset browser** in front of it all, behind a shared-password login.
+- **A 50-case eval harness** (`evals/`) with an LLM grader, resumable runs and an offline report,
+  plus a [live audit of three end-to-end runs](docs/hermes-live-evaluation.md) with independent
+  recomputation of the arithmetic.
+- **Blast radius kept small.** Only the web container publishes a port, and only on `127.0.0.1`.
+  The service that execs model-written pandas holds no model credentials and runs non-root with
+  `cap_drop: ALL`, `no-new-privileges`, and memory and PID limits.
+
 ## Architecture
 
 ```
@@ -56,18 +97,33 @@ the last-updated timestamp were noise in the vector and have been dropped.
 cp .env.example .env     # then fill it in
 ```
 
+**Don't hunt for the credentials.** Two of them aren't mine to publish and the rest you'd only
+be generating by hand. Email **jerryyangshaoern@gmail.com** and I'll send a filled-in `.env`
+you can drop straight into the repo root.
+
+The two that must be requested are `CUSTOM_KEY` (model endpoint) and `TYPESAFE_API_KEY` (the Jev
+reranker). The three app secrets — `API_SERVER_KEY`, `SESSION_SECRET`, `APP_PASSWORD` — you can
+generate yourself with `openssl rand -hex 32`; nothing outside this stack knows them.
+
 | Variable | Notes |
 |---|---|
-| `TYPESAFE_API_KEY` | For qmd's Jev reranker. Required. |
-| `CUSTOM_URL` | OpenAI-compatible gateway base, e.g. `https://api.ai.tech.gov.sg/platform/models`. Already `/v1`-equivalent — **do not** append `/v1`. |
-| `CUSTOM_KEY` | Gateway key. |
-| `CUSTOM_MODEL` | e.g. `gpt-6.1-sol`. |
+| `TYPESAFE_API_KEY` | For qmd's Jev reranker. Required — **request this**. |
+| `CUSTOM_URL` | The **OpenAI chat-completions base**: `https://api.openai.com/v1`. The client appends `/chat/completions` itself. |
+| `CUSTOM_KEY` | Key for that endpoint. **Request this.** |
+| `CUSTOM_MODEL` | Model id served by `CUSTOM_URL`. |
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
 | `API_SERVER_KEY` | Bearer token between `web` and `hermes-api`. `openssl rand -hex 32`. Hermes refuses to start the API server on a key under 16 characters, so a placeholder fails closed. Distinct from `CUSTOM_KEY`. |
 | `QMD_REPO_REF` | qmd revision the image fetches from GitHub. Defaults to a pinned commit SHA; a branch name follows its tip. |
 | `HERMES_REPO_REF` | Hermes revision the image installs. A branch name follows its tip; pin a commit SHA for a reproducible build. |
-| `APP_PASSWORD` | Shared login password for the web app. Required; an unset value rejects every login. Use a long one (`openssl rand -base64 18`) — behind ngrok it is the only thing between the internet and the app, and logins are not rate-limited. |
+| `APP_PASSWORD` | Shared login password for the web app. Required; an unset value rejects every login. Use a long one (`openssl rand -base64 18`) — behind a tunnel it is the only thing between the internet and the app, and logins are not rate-limited. |
 | `SESSION_SECRET` | Signs the session cookie. Required, at least 32 characters: `openssl rand -hex 32`. Rotating it logs everyone out. |
+
+**`CUSTOM_URL` feeds two services, and two model names ride along with it.** Compose maps
+`CUSTOM_URL` to qmd's `QMD_BASE_URL` as well as Hermes' endpoint, so there's one host to set.
+The model *names* are separate: `CUSTOM_MODEL` (Hermes' answers) and `models.provider.generate`
+in [`services/qmd/index.yml`](services/qmd/index.yml) (qmd's query expansion) must both name
+models the endpoint in `CUSTOM_URL` actually serves. Change the endpoint and you change all
+three together, or query expansion fails while retrieval still looks healthy.
 
 ### Free public URL through Cloudflare Quick Tunnel
 
@@ -97,62 +153,78 @@ Quick Tunnels are for testing, have no uptime guarantee, and do not support Serv
 [Cloudflare Quick Tunnel documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 and [runbook](docs/runbook.md#exposing-it-through-cloudflare-quick-tunnel).
 
-### Hosting on a Mac (public URL through ngrok)
-
-The whole stack runs on one always-on Mac. Only `web` (`127.0.0.1:3000`) is exposed, through an
-ngrok tunnel; Hermes, qmd and datagov-mcp stay on the compose network. Charts and chat history
-live in `./data` on the Mac and every browser request is a relative `/api/...` path, so nothing
-changes behind the public URL.
-
-1. Fill in `.env`, including a long `APP_PASSWORD` and a `SESSION_SECRET`.
-2. Start the stack. Every service is `restart: unless-stopped`, so it comes back after a crash or
-   reboot.
-
-   ```bash
-   docker compose up -d --build --wait web
-   ```
-
-3. Check it locally: log in at http://localhost:3000 and ask for a chart ("plot HDB resale prices
-   by year"). Progress should stream and the chart should load.
-4. Keep the Mac awake and Docker running:
-
-   ```bash
-   sudo pmset -a sleep 0 disksleep 0
-   ```
-
-   and set Docker Desktop (or Colima) to start at login.
-5. Tunnel it. For a quick test:
-
-   ```bash
-   ngrok http 127.0.0.1:3000
-   ```
-
-   For a URL that survives reboots, run ngrok as a service with a static domain — see
-   [`docs/runbook.md`](docs/runbook.md#exposing-it-through-ngrok).
-6. On the public URL, log in, confirm in devtools that the session cookie is `Secure`, and repeat
-   the chart question. Share the URL and `APP_PASSWORD` with testers.
-
-To change the password, edit `APP_PASSWORD` and run `docker compose up -d web`; existing sessions
-stay valid. To log everyone out, change `SESSION_SECRET` and restart `web`.
-
 ## Run
 
+Everything runs in Docker. From a clean machine, in order:
+
 ```bash
+# 1. Container runtime (macOS, one-time). 4 CPUs is not optional — see below.
+brew install colima docker docker-compose
+colima start --cpu 4 --memory 8 --disk 60
+
+# 2. Credentials
+cp .env.example .env     # fill it in, or drop in the one I email you
+
+# 3. Build and start the whole stack. First boot: 10-15 minutes.
 docker compose up --build -d --wait --wait-timeout 1800
+
+# 4. Watch the slow part while you wait
+docker compose logs -f qmd
+
+# 5. Open it
+open http://127.0.0.1:3000
 ```
 
-One command, then http://localhost:3000. Compose brings up the indexer, qmd, the dataset service,
-the Hermes gateway and the web app in dependency order and waits for each to be healthy.
+Compose brings up the indexer, qmd, the dataset service, the Hermes gateway and the web app in
+dependency order and waits for each to be healthy. `--wait-timeout 1800` is the first-boot
+budget; without it compose gives up before qmd is ready.
 
 **First boot takes 10-15 minutes**, almost all of it qmd: it downloads a tokenizer and embeds
-~4,660 documents before it will serve. That is deliberate — see the embedding note below. Watch it
-with `docker compose logs -f qmd`. A warm `data/cache/` starts in seconds.
+~4,660 documents before it will serve. That is deliberate — see the embedding note below. A warm
+`data/cache/` starts in seconds.
 
-The CLI TUI is a separate, optional surface on the same images:
+Use `127.0.0.1`, not `localhost` — on some machines `localhost` resolves to an IPv6 address the
+container isn't listening on.
+
+Two services sit behind compose profiles and do **not** start with `up`: the CLI TUI (`cli`) and
+the eval runner (`eval`).
 
 ```bash
-docker compose run --rm hermes         # interactive agent
+docker compose run --rm hermes         # interactive agent in the terminal
 ```
+
+### What it needs from your machine
+
+| | Requirement |
+|---|---|
+| **CPU** | 4 cores. Colima's default of 2 makes the first-boot embedding pass painfully slow. |
+| **RAM** | **8 GiB to the Docker/Colima VM.** `datagov-mcp` is hard-capped at 2 GiB (`mem_limit`), DuckDB budgets 1.5 GiB inside that and spills to disk beyond it; qmd's embedding pass is the other peak. 8 GiB leaves headroom for the five containers plus the Next.js build. |
+| **Disk** | **~15 GiB free.** Roughly 8 GiB of images across the five services, plus `data/` — about 420 MiB warm (`data/cache` ~400 MiB of parquet, the sqlite index and the embedding tokenizer; `data/corpus` ~19 MiB of markdown). The parquet cache grows as questions are asked, since each analysed dataset is cached whole. |
+| **Network** | The build fetches qmd and Hermes from GitHub. At runtime: data.gov.sg, the model endpoint in `CUSTOM_URL`, and TypeSafe. |
+| **Time** | 10-15 min first boot; seconds on a warm `data/cache/`. |
+
+Measured on Apple Silicon with Colima at 4 CPUs / 8 GiB (see [Verified Docker
+setup](#verified-docker-setup-26-october-2026)). The image total is approximate.
+
+### Redeploying
+
+`./deploy.sh` is how this prototype was deployed on every change during development — it is the
+routine path, not a one-off script:
+
+```bash
+./deploy.sh
+```
+
+It pulls `main` (fast-forward only), validates the compose file, builds, recreates changed
+services with `up --wait` (1800s, for qmd's embed), prints `docker compose ps`, and prunes
+dangling images only — `-a` would drop the `cli` and `eval` profile images. It stops on the first
+failure and does **not** roll back.
+
+One catch: Hermes builds from a cached fetch of `HERMES_REPO_REF`, so picking up new Hermes
+commits needs a pinned SHA in `.env` or `docker compose build --no-cache hermes-api` first.
+
+A redeploy does not disturb the Cloudflare tunnel — the public URL survives a pull, rebuild and
+restart, and only changes if the tunnel process itself dies.
 
 Operating the stack — readiness, logs, corpus refresh, state to preserve, recovering an
 unresolved turn — is in [`docs/runbook.md`](docs/runbook.md).
@@ -160,9 +232,11 @@ unresolved turn — is in [`docs/runbook.md`](docs/runbook.md).
 The qmd image fetches `https://github.com/mcxraider/qmd-TAP.git` during the Docker build,
 including its remote-provider and TypeSafe support. No sibling checkout is needed.
 `QMD_REPO_REF` selects the revision and defaults to a pinned commit; change it in `.env`
-and rebuild qmd to upgrade. `models.provider` in
-`services/qmd/index.yml` selects `gpt-6-luna` for query expansion. Compose maps
-`CUSTOM_KEY` to `QMD_API_KEY`; Hermes keeps using `CUSTOM_MODEL` for answers.
+and rebuild qmd to upgrade. `models.provider.generate` in
+`services/qmd/index.yml` selects the query-expansion model. Compose maps `CUSTOM_KEY` to
+`QMD_API_KEY` and `CUSTOM_URL` to `QMD_BASE_URL` — the entrypoint substitutes the latter into
+`index.yml`'s `${QMD_BASE_URL}` placeholder, so there is no second copy of the endpoint to keep
+in sync. Hermes keeps using `CUSTOM_MODEL` for answers.
 The qmd build uses the fetched revision’s frozen `bun.lock`. Hermes installs from
 `https://github.com/mcxraider/hermes-agent-TAP.git`, explicitly selected by the
 Compose build argument; it does not copy the local Hermes checkout.
@@ -371,6 +445,7 @@ docker compose run --rm indexer python test_corpus.py                    # 4 tes
 cd web && npm test                                                       # 72; store, adapter, SSE, turn lifecycle
 sh services/hermes/test/test_preflight.sh                                # 14; readiness-check scenarios
 python3 services/hermes/test/test_preflight_mcp.py                        # 4; MCP tool-result checks
+evals/.venv/bin/python -m pytest evals/tests -q                          # 72, no network
 ```
 
 `npm test` is `node --test 'app/**/*.test.ts'` — no runner, Node strips the types. It covers the

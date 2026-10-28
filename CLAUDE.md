@@ -38,6 +38,12 @@ setup, and the API quirks. This file is only the things that bite while editing.
 | `docs/hermes-live-evaluation.md` | Live audit of 3 runs + the two P1 cache bugs. Evidence in `docs/live-tests-2026-10-26/`. |
 | `docs/frontend-hermes-deployment-plan.md` | The staged plan. Stages 1-8 are implemented; 9 (shared access) is not. |
 | `docs/runbook.md` | Operator runbook: readiness, corpus refresh, state to preserve, unresolved turns. |
+| `evals/scripts/eval.py` | Eval driver (host): init/validate/freeze/run/collect/import-references/packets/status. See `evals/README.md`. |
+| `evals/scripts/run_hermes.py` | Eval runner, inside the `evals` compose service (`--profile eval`). Python twin of `runStore.ts` recovery rules. |
+| `evals/scripts/grade.py` | LLM grader for the 45 automated cases. Needs `$GRADER_URL`/`$GRADER_KEY`. Resumable; `--check` runs a synthetic contract before live calls. |
+| `evals/scripts/benchmark.py` | Offline report. Fixed denominators 45/5/50; never touches the network. |
+| `evals/scripts/common.py` | Shared paths, atomic I/O, hashing, and stage validation. Every eval script imports this. |
+| `evals/scripts/hermes_client.py` | Python twin of `web/app/hermes.ts` for the eval compose service. Never writes the bearer key. |
 
 `data/` is generated and gitignored: `corpus/`, `cache/` (parquet + qmd sqlite + models),
 `charts/`.
@@ -97,7 +103,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
   read as "no tool RPC at all"; unset falls back to every tool in `SANDBOX_ALLOWED_TOOLS`,
   whatever `disabled_toolsets` says. Keep the two in step.
 - **Only `web` publishes a port, on `127.0.0.1`.** The other services' mappings are commented out
-  as diagnostics. The public edge is an ngrok tunnel to that port — never publish another service.
+  as diagnostics. The public edge is a Cloudflare tunnel to that port — never publish another service.
   The session cookie is HMAC-signed (`signSession`/`verifySession` in `users.ts`); `currentUser()`
   is the real check, the middleware only checks a cookie exists. The password is one shared
   `APP_PASSWORD`: fine for trusted testers, not for strangers.
@@ -109,6 +115,7 @@ docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~67, 
 docker compose run --rm indexer python test_corpus.py                    # 4
 cd web && npm test                                                       # 79; no runner, Node strips types
 sh services/hermes/test/test_preflight.sh                                # 13, no gateway needed
+evals/.venv/bin/python -m pytest evals/tests -q                          # 72, no network
 ```
 
 They hit production on purpose — the broken `links.next` cursor is the kind of bug a fixture

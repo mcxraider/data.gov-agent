@@ -1,0 +1,17 @@
+{
+  "status": "pending",
+  "question_id": null,
+  "supersedes": {
+    "kind": null,
+    "judgment_id": null
+  },
+  "corrected_label": null,
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": null,
+  "evidence": [],
+  "reviewer": null,
+  "reviewed_at": null,
+  "input_hashes": null,
+  "reference_correction": null
+}

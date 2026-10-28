@@ -1,0 +1,13 @@
+{
+  "status": "pending",
+  "question_id": null,
+  "model": null,
+  "effort": null,
+  "generated_at": null,
+  "accessed_at": null,
+  "source_coverage": null,
+  "dataset_ids": [],
+  "supporting_artifacts": [],
+  "source_policy_exceptions": [],
+  "known_limitations": null
+}

@@ -1,6 +1,6 @@
 # Hermes evaluation methodology
 
-Draft protocol, 27 October 2026. No evaluation has been run and no scripts are implemented.
+Draft protocol, 27 October 2026. The pipeline is implemented in `scripts/` (see `README.md`); no evaluation has been run.
 
 ## Purpose and scope
 
@@ -58,7 +58,7 @@ Record the git commit, SOUL/config revisions, corpus state, agent model/settings
 - `agent-answer/`: Hermes final answers, keyed by question ID.
 - `runs/`: per-experiment metadata, traces, chart copies, and the frozen split.
 - `grades/`: raw grader outputs, human judgments, and adjudications.
-- `scripts/`: reserved for a future Hermes runner, grading runner, and report aggregation; no code yet.
+- `scripts/`: the Hermes runner, grader, and offline benchmark (see `README.md`).
 
 Use a separate run directory per experiment and retain the answer snapshot used for each grade. Root answer folders are the initial handoff location, not permission to overwrite prior evaluated runs.
 

@@ -5,8 +5,19 @@ set -e
 
 : "${QMD_API_KEY:?QMD_API_KEY is required for remote query expansion}"
 
+: "${QMD_BASE_URL:?QMD_BASE_URL is required (compose maps it from CUSTOM_URL)}"
+
 mkdir -p "$XDG_CONFIG_HOME/qmd" "$XDG_CACHE_HOME/qmd"
 cp /app/index.yml "$XDG_CONFIG_HOME/qmd/index.yml"
+
+# index.yml carries a ${QMD_BASE_URL} placeholder, not a hardcoded host — qmd does no env
+# expansion of its own, so substitute here. A missed substitution leaves the literal token and
+# qmd fails on the first remote call, which is the failure mode we want over a wrong host.
+sed -i "s|\${QMD_BASE_URL}|$QMD_BASE_URL|" "$XDG_CONFIG_HOME/qmd/index.yml"
+if grep -q '${QMD_BASE_URL}' "$XDG_CONFIG_HOME/qmd/index.yml"; then
+    echo "qmd: base_url placeholder not substituted" >&2
+    exit 1
+fi
 
 # index.yml already declares the collection; this is for a hand-wiped config.
 qmd collection list 2>/dev/null | grep -q datagov \

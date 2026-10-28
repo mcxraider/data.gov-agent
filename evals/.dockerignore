@@ -1,0 +1,7 @@
+.venv/
+inputs/
+runs/
+grades/
+claude-answer/
+agent-answer/
+.claude/

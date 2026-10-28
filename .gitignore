@@ -1,6 +1,7 @@
 .env
 .claude/
 /data/
+/plans/
 web/data/
 __pycache__/
 *.pyc
@@ -10,3 +11,9 @@ node_modules/
 .venv/
 services/hermes/test/out.txt
 .DS_Store
+# Eval inputs and outputs stay local: filled inputs, answers, runs, grades.
+/evals/inputs/
+/evals/claude-answer/
+/evals/agent-answer/
+/evals/runs/
+/evals/grades/

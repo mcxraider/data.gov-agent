@@ -1,0 +1,4 @@
+{
+  "_help": "One row per question. original_question is the frozen source wording and must not be edited. revised_question is prefilled with it: edit it to resolve profile-dependent ambiguity. added_instructions is kept separate (e.g. 'Include a chart of ...'). chart_required: true/false. relative_time: the interpretation of any relative date ('last five years' = 2021-2025), or 'not_applicable'. behaviour_class: standard | ambiguous | unavailable_data | forecasting | real_time; anything but standard needs acceptable_behaviour notes. expectations: optional case-specific notes for the grader.",
+  "questions": []
+}

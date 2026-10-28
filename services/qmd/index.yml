@@ -8,7 +8,9 @@ collections:
 
 models:
   provider:
-    base_url: https://api.ai.tech.gov.sg/platform/models
+    # Substituted by entrypoint.sh from QMD_BASE_URL (compose maps it from CUSTOM_URL), so the
+    # model endpoint lives in .env only. qmd does not expand env vars in this file itself.
+    base_url: ${QMD_BASE_URL}
     generate: gpt-6-luna
     embed: text-embedding-3-small
     embed_dimensions: 1536

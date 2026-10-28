@@ -1,0 +1,23 @@
+{
+  "status": "pending",
+  "question_id": null,
+  "reviewer": null,
+  "reviewed_at": null,
+  "reviewed_inputs": null,
+  "text_label": null,
+  "chart_label": null,
+  "checklist": {
+    "numerical_consistency": null,
+    "series": null,
+    "aggregation": null,
+    "axes": null,
+    "units": null,
+    "labels": null,
+    "coverage": null,
+    "missing_data": null,
+    "scale": null
+  },
+  "rationale": null,
+  "evidence": [],
+  "reference_concerns": null
+}

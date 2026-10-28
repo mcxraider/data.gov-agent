@@ -15,6 +15,8 @@ fetches its pinned source revision from GitHub during the build; no sibling chec
 docker compose up --build -d --wait --wait-timeout 1800
 ```
 
+To redeploy after pushing to `main`, run `./deploy.sh`: pull, build, `up --wait`, prune dangling images.
+
 `--wait` gates on healthchecks, which is the point: `hermes-api` reports healthy only once
 `preflight.sh --quick` passes, and it depends on `qmd` and `datagov-mcp` being healthy first, and
 `web` depends on `hermes-api`. So a successful return means the browser has something that can
