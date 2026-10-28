@@ -20,16 +20,30 @@ A live audit of three end-to-end runs, with independent recomputation and two P1
 | | |
 |---|---|
 | **URL** | https://trailers-countries-cells-breaking.trycloudflare.com |
-| **Password** | `EPvEMIVawXhAHJnlJ-ixOXFStqEwH63r` |
+| **Password** | `datagov-demo-2026` |
 | **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
 
 Example questions:
 
-- Which 5 HDB towns had the highest median resale price per square metre for 4-room flats in 2024?
-- How did the number of HDB resale transactions above $1 million change annually between 2017 and 2024? Present the results in a line chart.
-- In Census 2020, which planning areas had more residents aged 65 and above than residents aged 0–14?
-- What is the Pearson correlation between monthly rainfall totals and the number of rainy days at Changi Climate Station from 2000 to 2024?
-- Which datasets have block-level HDB information that I can join with resale transactions?
+```text
+Which 5 HDB towns had the highest median resale price per square metre for 4-room flats in 2024?
+```
+
+```text
+How did the number of HDB resale transactions above $1 million change annually between 2017 and 2024? Present the results in a line chart.
+```
+
+```text
+In Census 2020, which planning areas had more residents aged 65 and above than residents aged 0–14?
+```
+
+```text
+What is the Pearson correlation between monthly rainfall totals and the number of rainy days at Changi Climate Station from 2000 to 2024?
+```
+
+```text
+Which datasets have block-level HDB information that I can join with resale transactions?
+```
 
 Caveats, because this is a Cloudflare Quick Tunnel to a laptop: no uptime guarantee, and Quick
 Tunnels don't support Server-Sent Events, so the live progress rail may stall even while the
@@ -99,19 +113,18 @@ the last-updated timestamp were noise in the vector and have been dropped.
 ## Setup
 
 ```bash
-cp .env.example .env     # then fill it in
+cp .env.example .env     # then fill in the four values
 ```
 
-**Only two credentials need requesting:** `CUSTOM_KEY` (model endpoint) and `TYPESAFE_API_KEY`
-(the Jev reranker). Email **jerryyangshaoern@gmail.com** for them. Everything else has a working
-default, so the stack runs locally with just those plus `CUSTOM_URL` and `CUSTOM_MODEL` filled in.
+`.env` needs four values: `CUSTOM_URL`, `CUSTOM_MODEL`, and the two keys to request,
+`CUSTOM_KEY` (model endpoint) and `TYPESAFE_API_KEY` (the Jev reranker). Email
+**jerryyangshaoern@gmail.com** for those. Everything else has a default in `docker-compose.yml`.
 
-Log in at `http://127.0.0.1:3000` with any username and the default password
-**`datagov-demo-2026`**.
+Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-demo-2026`**.
 
-> **Before any Cloudflare/ngrok tunnel**, set `APP_PASSWORD`, `SESSION_SECRET` and
-> `API_SERVER_KEY` in `.env`. The defaults are in this public repo: the password is known and the
-> default session cookie can be forged by anyone.
+> **Before any Cloudflare/ngrok tunnel**, add `SESSION_SECRET=$(openssl rand -hex 32)` to `.env`.
+> The default is in this public repo, so without your own anyone can forge a session cookie and
+> read other users' chats.
 
 | Variable | Notes |
 |---|---|
@@ -120,11 +133,15 @@ Log in at `http://127.0.0.1:3000` with any username and the default password
 | `CUSTOM_KEY` | Key for that endpoint. **Request this.** |
 | `CUSTOM_MODEL` | Model id served by `CUSTOM_URL`. |
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
-| `API_SERVER_KEY` | Optional (dev default). Bearer token between `web` and `hermes-api`. Override with `openssl rand -hex 32`; Hermes refuses a key under 16 characters. Distinct from `CUSTOM_KEY`. |
-| `QMD_REPO_REF` | Optional. qmd revision the image fetches from GitHub. Defaults to `main` and rebuilds when it moves; pin a SHA to freeze. |
-| `HERMES_REPO_REF` | Optional. Hermes revision the image installs. Defaults to `main` and rebuilds when it moves; pin a SHA to freeze. |
-| `APP_PASSWORD` | Optional locally; defaults to `datagov-demo-2026`. Shared login password. **Set a long one (`openssl rand -base64 18`) before any tunnel** — it is then the only thing between the internet and the app, and logins are not rate-limited. |
-| `SESSION_SECRET` | Optional locally (public dev default, so cookies are forgeable). Signs the session cookie; at least 32 characters: `openssl rand -hex 32`. Rotating it logs everyone out. |
+
+Optional overrides, not in `.env.example`:
+
+| Variable | Default | Notes |
+|---|---|---|
+| `SESSION_SECRET` | public dev value | Signs the session cookie, ≥32 chars. **Set it before any tunnel.** Rotating it logs everyone out. |
+| `APP_PASSWORD` | `datagov-demo-2026` | Shared login password. Logins are not rate-limited. |
+| `API_SERVER_KEY` | public dev value | Bearer token between `web` and `hermes-api`, ≥16 chars. Never leaves the compose network. |
+| `QMD_REPO_REF` / `HERMES_REPO_REF` | `main` | Source revision. Builds refetch when `main` moves; pin a SHA to freeze. |
 
 **`CUSTOM_URL` feeds two services, and two model names ride along with it.** Compose maps
 `CUSTOM_URL` to qmd's `QMD_BASE_URL` as well as Hermes' endpoint, so there's one host to set.
