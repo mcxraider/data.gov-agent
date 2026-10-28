@@ -191,6 +191,35 @@ sudo chown -R 1000:1000 data/charts data/cache   # if they are not
 On macOS with Colima the VM maps ownership, so this does not come up. A chart that renders in a
 tool result but 404s in the browser is this permission, not the chart code.
 
+## Exposing it through Cloudflare Quick Tunnel
+
+Current temporary public URL: **https://trailers-countries-cells-breaking.trycloudflare.com**.
+The public URL returned HTTP 200 after following the login redirect during setup.
+Full chat and chart behavior through this tunnel has not been verified.
+
+Start the application first and confirm http://127.0.0.1:3000 works. On the Mac, run:
+
+```bash
+brew install cloudflared  # once; already installed on this Mac
+cloudflared tunnel --url http://127.0.0.1:3000
+```
+
+Keep this process running. It provides a free HTTPS URL without a domain registration or DNS
+record. Target `127.0.0.1` explicitly because `localhost` can resolve to an unrelated IPv6
+Node service on this Mac.
+
+- A push to `main` alone does not deploy changes or restart the tunnel.
+- Pulling changes and rebuilding/restarting the app container keeps the same public URL while
+  this tunnel process remains running and the app uses host port 3000. Expect brief downtime
+  during the app restart.
+- If the tunnel exits or the Mac reboots, rerun the command and copy the new URL it prints.
+  Update this documented URL and any shared links when that happens.
+- Keep the Mac awake and its container runtime running. The installed Cloudflare named-tunnel
+  system service is separate and does not restore this Quick Tunnel or its temporary URL.
+
+Quick Tunnels have no uptime guarantee and do not support SSE, so chat progress streaming may
+be affected. For details, see [Cloudflare's documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
+
 ## Exposing it through ngrok
 
 Public URL: **https://volant-harriett-louder.ngrok-free.dev** (the account's free static dev

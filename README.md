@@ -69,6 +69,34 @@ cp .env.example .env     # then fill it in
 | `APP_PASSWORD` | Shared login password for the web app. Required; an unset value rejects every login. Use a long one (`openssl rand -base64 18`) — behind ngrok it is the only thing between the internet and the app, and logins are not rate-limited. |
 | `SESSION_SECRET` | Signs the session cookie. Required, at least 32 characters: `openssl rand -hex 32`. Rotating it logs everyone out. |
 
+### Free public URL through Cloudflare Quick Tunnel
+
+Current temporary URL: **https://trailers-countries-cells-breaking.trycloudflare.com**.
+This URL belongs to the currently running tunnel; it changes when that tunnel is restarted.
+
+After starting the app/container, check http://127.0.0.1:3000, then run this on the Mac
+in a separate terminal:
+
+```bash
+brew install cloudflared  # one-time installation
+cloudflared tunnel --url http://127.0.0.1:3000
+```
+
+Open the HTTPS `trycloudflare.com` URL printed by the command. No purchased domain or DNS
+configuration is needed. Keep the tunnel process running and the Mac awake.
+Use `127.0.0.1` explicitly: on this Mac, `localhost` can reach a different IPv6 service.
+
+Pushing to `main`, pulling updates, rebuilding images, or restarting containers does not require
+a new tunnel or URL, provided the tunnel process stays running and the app returns on host port
+3000. Requests may fail briefly while the app restarts. Run the tunnel command again only if
+the tunnel stops or the Mac reboots, then use its newly printed URL. This Quick Tunnel is a
+separate process from the installed named-tunnel service; that service does not restart it.
+
+Quick Tunnels are for testing, have no uptime guarantee, and do not support Server-Sent Events
+(SSE), which may affect chat progress streaming. See the
+[Cloudflare Quick Tunnel documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+and [runbook](docs/runbook.md#exposing-it-through-cloudflare-quick-tunnel).
+
 ### Hosting on a Mac (public URL through ngrok)
 
 The whole stack runs on one always-on Mac. Only `web` (`127.0.0.1:3000`) is exposed, through an
