@@ -116,7 +116,7 @@ cp .env.example .env     # then fill in the four values
 `CUSTOM_KEY` (model endpoint) and `TYPESAFE_API_KEY` (the Jev reranker). Email
 **jerryyangshaoern@gmail.com** for those. Everything else has a default in `docker-compose.yml`.
 
-Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-demo-2026`** (the `APP_PASSWORD` default — it's printed in the table below).
+Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-demo-2026`**.
 
 > **Before any Cloudflare/ngrok tunnel**, add `SESSION_SECRET=$(openssl rand -hex 32)` to `.env`.
 > The default is in this public repo, so without your own anyone can forge a session cookie and
@@ -130,14 +130,6 @@ Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-
 | `CUSTOM_MODEL` | Model id served by `CUSTOM_URL`. |
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
 
-Optional overrides, not in `.env.example`:
-
-| Variable | Default | Notes |
-|---|---|---|
-| `SESSION_SECRET` | public dev value | Signs the session cookie, ≥32 chars. **Set it before any tunnel.** Rotating it logs everyone out. |
-| `APP_PASSWORD` | `datagov-demo-2026` | Shared login password. Logins are not rate-limited. |
-| `API_SERVER_KEY` | public dev value | Bearer token between `web` and `hermes-api`, ≥16 chars. Never leaves the compose network. |
-| `QMD_REPO_REF` / `HERMES_REPO_REF` | `main` | Source revision. Builds refetch when `main` moves; pin a SHA to freeze. |
 
 **`CUSTOM_URL` feeds two services, and two model names ride along with it.** Compose maps
 `CUSTOM_URL` to qmd's `QMD_BASE_URL` as well as Hermes' endpoint, so there's one host to set.
