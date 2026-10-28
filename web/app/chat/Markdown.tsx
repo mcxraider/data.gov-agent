@@ -136,7 +136,7 @@ const components: Components = {
       // Dataset citation -> source chip, like AI mode's inline source pills.
       <Link
         href={href}
-        className="mx-0.5 inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-xs text-slate-600 no-underline hover:bg-brand-light hover:text-brand"
+        className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 align-middle text-xs text-slate-600 no-underline hover:bg-brand-light hover:text-brand"
       >
         <DatasetIcon className="h-3 w-3" />
         {children}

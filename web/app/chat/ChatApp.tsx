@@ -53,6 +53,7 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
   const [input, setInput] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sourcesOpen, setSourcesOpen] = useState<Source[] | null>(null);
+  const [navOpen, setNavOpen] = useState(false); // the chat list, as a drawer below md
   const started = useRef(false);
   const observing = useRef(new Set<string>());
   const polling = useRef(new Set<string>());
@@ -316,11 +317,15 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
   // The panel belongs to one answer; switching chats closes it. Esc closes it too.
   useEffect(() => setSourcesOpen(null), [currentId]);
   useEffect(() => {
-    if (!sourcesOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSourcesOpen(null);
+    if (!sourcesOpen && !navOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setSourcesOpen(null);
+      setNavOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [sourcesOpen]);
+  }, [sourcesOpen, navOpen]);
 
   // Block body: newer Chrome's scrollIntoView returns a Promise, which React would treat as a cleanup.
   useEffect(() => {
@@ -359,16 +364,18 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
+            // On a touch keyboard Enter is a newline; the send button sends.
+            if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer: coarse)").matches) {
               e.preventDefault();
               if (!busy) send(input, current);
             }
           }}
           rows={1}
+          enterKeyHint="send"
           placeholder={current && !current.live ? "Saved transcript — start a new chat to ask" : "Ask anything"}
           aria-label="Message the agent"
           disabled={!!current && !current.live}
-          className="max-h-40 flex-1 resize-none bg-transparent py-2 text-[15px] outline-none placeholder:text-slate-500"
+          className="max-h-40 min-w-0 flex-1 resize-none bg-transparent py-2 text-base outline-none md:text-[15px] placeholder:text-slate-500"
         />
         {busy ? (
           <button
@@ -400,18 +407,24 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
           Recheck status
         </button>
       )}
-      <p className="mt-2 text-center text-xs text-slate-500">Agent can make mistakes. Check important info.</p>
+      <p className="mt-2 hidden text-center text-xs text-slate-500 sm:block">Agent can make mistakes. Check important info.</p>
     </>
   );
 
   return (
-    <div className="flex h-screen">
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-100 bg-slate-50 md:flex">
+    <div className="flex h-dvh">
+      {navOpen && <div className="fixed inset-0 z-30 bg-black/30 md:hidden" onClick={() => setNavOpen(false)} aria-hidden />}
+      <aside
+        className={`${navOpen ? "fixed inset-y-0 left-0 z-40 flex w-72 shadow-xl" : "hidden"} shrink-0 flex-col border-r border-slate-100 bg-slate-50 md:static md:flex md:w-64 md:shadow-none`}
+      >
         <div className="px-4 py-5">
           <Logo />
         </div>
         <button
-          onClick={() => router.push("/chat")}
+          onClick={() => {
+            setNavOpen(false);
+            router.push("/chat");
+          }}
           className="mx-3 flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium hover:bg-slate-200"
         >
           <span className="text-lg leading-none">＋</span> New chat
@@ -423,7 +436,10 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
             .map((c) => (
               <button
                 key={c.id}
-                onClick={() => router.push(`/chat?c=${c.id}`)}
+                onClick={() => {
+                  setNavOpen(false);
+                  router.push(`/chat?c=${c.id}`);
+                }}
                 className={`block w-full truncate rounded-full px-3 py-2 text-left text-sm ${
                   c.id === currentId ? "bg-brand-light text-brand" : "hover:bg-slate-200"
                 }`}
@@ -435,11 +451,33 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
         <div className="border-t border-slate-200 px-4 py-3">{menu}</div>
       </aside>
 
-      <main className="flex flex-1 flex-col">
+      <main className="flex min-w-0 flex-1 flex-col">
+        <div className="flex items-center gap-2 border-b border-slate-100 px-2 py-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => setNavOpen(true)}
+            aria-label="Open chats"
+            aria-expanded={navOpen}
+            className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+            </svg>
+          </button>
+          <div className="min-w-0 flex-1 truncate text-sm font-medium">{current ? current.title : <Logo />}</div>
+          <button
+            type="button"
+            onClick={() => router.push("/chat")}
+            aria-label="New chat"
+            className="rounded-lg p-2 text-xl leading-none text-slate-600 hover:bg-slate-100"
+          >
+            ＋
+          </button>
+        </div>
         {current ? (
           <>
             <div className="flex-1 overflow-y-auto">
-              <div className="mx-auto max-w-3xl px-6 py-10">
+              <div className="mx-auto max-w-3xl px-4 py-6 break-words md:px-6 md:py-10">
                 {!current.live && current.messages.length > 0 && (
                   <div className="mb-8 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
                     Saved transcript. The agent kept no working context for it, so it can be read but not
@@ -552,11 +590,11 @@ export function ChatApp({ menu }: { menu: React.ReactNode }) {
                 <div ref={bottom} />
               </div>
             </div>
-            <div className="mx-auto w-full max-w-3xl px-6 pb-4">{composer}</div>
+            <div className="mx-auto w-full max-w-3xl px-3 pb-3 md:px-6 md:pb-4">{composer}</div>
           </>
         ) : (
-          <div className="flex flex-1 flex-col items-center justify-center px-6">
-            <h1 className="mb-8 text-3xl font-semibold tracking-tight">
+          <div className="flex flex-1 flex-col items-center justify-center px-4 md:px-6">
+            <h1 className="mb-8 text-center text-2xl font-semibold tracking-tight md:text-3xl">
               What do you want to know about <span className="text-brand">Singapore&apos;s data</span>?
             </h1>
             <div className="w-full max-w-3xl">{composer}</div>

@@ -11,7 +11,7 @@ export function SourcesPanel({ sources, onClose }: { sources: Source[]; onClose:
   const [all, setAll] = useState(false);
   const shown = all ? sources : sources.slice(0, SHOWN);
   return (
-    <aside aria-label="Sources" className="flex w-80 shrink-0 flex-col border-l border-slate-200 bg-white">
+    <aside aria-label="Sources" className="fixed inset-0 z-50 flex flex-col bg-white md:static md:w-80 md:shrink-0 md:border-l md:border-slate-200">
       <div className="flex items-center justify-between px-5 py-4">
         <h2 className="flex items-center gap-1.5 font-semibold">
           Sources

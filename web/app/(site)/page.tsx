@@ -20,7 +20,7 @@ const AGENCIES = [
 export default function Home() {
   return (
     <main>
-      <section className="relative overflow-hidden pb-24 pt-16 text-center">
+      <section className="relative overflow-hidden pb-16 pt-10 text-center md:pb-24 md:pt-16">
         <svg
           className="absolute inset-x-0 top-40 -z-10 h-[420px] w-full"
           viewBox="0 0 1440 420"
@@ -37,12 +37,12 @@ export default function Home() {
           <path d="M0 210 C 300 120 520 280 820 190 S 1250 120 1440 200 V420 H0Z" fill="url(#fade)" />
         </svg>
 
-        <h1 className="text-6xl font-bold tracking-tight md:text-7xl">
+        <h1 className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
           Singapore&apos;s
           <br />
           <span className="text-slate-400">open data portal</span>
         </h1>
-        <p className="mt-10 text-lg font-medium">Explore national datasets and access APIs for development.</p>
+        <p className="mt-6 px-4 text-lg font-medium md:mt-10">Explore national datasets and access APIs for development.</p>
 
         <div className="mx-auto mt-5 max-w-xl px-6">
           <SearchBar />
@@ -62,8 +62,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-8 pb-20">
-        <h2 className="text-center text-4xl tracking-tight">
+      <section className="mx-auto max-w-6xl px-4 pb-20 md:px-8">
+        <h2 className="text-center text-3xl tracking-tight md:text-4xl">
           <b className="font-semibold">4,500+</b> datasets from <b className="font-semibold">70+</b> government agencies
         </h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +71,7 @@ export default function Home() {
             <Link
               key={title}
               href={`/datasets?q=${encodeURIComponent(query)}`}
-              className="rounded-lg border border-slate-200 p-5 hover:border-brand"
+              className="min-w-0 rounded-lg border border-slate-200 p-5 hover:border-brand"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/agencies/${code}.png`} alt={`${title} logo`} className="h-10 w-auto max-w-[180px] object-contain" />
@@ -87,13 +87,13 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-8 pb-24">
-        <h2 className="text-center text-5xl tracking-tight">
+      <section className="mx-auto max-w-6xl px-4 pb-24 md:px-8">
+        <h2 className="text-center text-4xl tracking-tight md:text-5xl">
           Create with <b className="font-semibold">confidence</b>
         </h2>
         <p className="mt-4 text-center text-lg text-slate-600">Find the right data to drive your vision</p>
 
-        <div className="mt-12 grid items-center gap-10 rounded-2xl bg-slate-50 p-10 md:grid-cols-2">
+        <div className="mt-12 grid items-center gap-6 rounded-2xl bg-slate-50 p-6 md:grid-cols-2 md:gap-10 md:p-10">
           <div>
             <div className="flex items-center gap-3">
               <svg viewBox="0 0 24 24" className="h-6 w-6 text-brand" fill="currentColor" aria-hidden>
@@ -134,7 +134,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 px-8 py-8 text-center text-sm text-slate-500">
+      <footer className="border-t border-slate-200 px-4 py-8 md:px-8 text-center text-sm text-slate-500">
         This is not intended to be a full copy of data.gov.sg. It is a prototype built by Jerry Yang for a GovTech
         TAP submission.
       </footer>

@@ -3,7 +3,7 @@ import { saveProfile } from "../../actions";
 import { currentUser } from "../../auth";
 
 const ROLES = ["Policymaker", "Data scientist", "Analyst", "Researcher", "Journalist"];
-const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal outline-none focus:border-brand";
+const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base font-normal outline-none focus:border-brand";
 
 export default async function ProfilePage({
   searchParams,

@@ -30,6 +30,7 @@ export default async function DatasetPage({
       )}
 
       <h2 className="mt-8 mb-2 font-semibold">Columns</h2>
+      <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead className="border-b border-slate-300 text-left text-slate-500">
           <tr>
@@ -41,7 +42,7 @@ export default async function DatasetPage({
         <tbody className="divide-y divide-slate-100">
           {meta.columns.map((c) => (
             <tr key={c.name}>
-              <td className="py-2 font-mono text-xs">{c.name}</td>
+              <td className="break-all py-2 pr-3 font-mono text-xs">{c.name}</td>
               <td className="py-2">{c.columnTitle}</td>
               <td className="py-2 text-slate-500">
                 {c.dataType}
@@ -51,6 +52,7 @@ export default async function DatasetPage({
           ))}
         </tbody>
       </table>
+      </div>
 
       <h2 className="mt-8 mb-2 font-semibold">Sample rows</h2>
       <div className="overflow-x-auto">

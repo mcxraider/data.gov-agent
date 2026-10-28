@@ -15,7 +15,7 @@ export function SearchBar({ defaultQuery = "" }: { defaultQuery?: string }) {
         if (agent && !q.trim()) return;
         router.push(`${agent ? "/chat" : "/datasets"}?q=${encodeURIComponent(q.trim())}`);
       }}
-      className={`flex w-full items-center gap-2 rounded-full border-2 bg-white py-1.5 pl-6 pr-1.5 shadow-sm transition-colors ${
+      className={`flex w-full items-center gap-2 rounded-full border-2 bg-white py-1.5 pl-4 pr-1.5 shadow-sm md:pl-6 transition-colors ${
         agent ? "border-brand" : "border-slate-300 focus-within:border-slate-400"
       }`}
     >
@@ -26,12 +26,13 @@ export function SearchBar({ defaultQuery = "" }: { defaultQuery?: string }) {
         placeholder={
           agent ? "Ask anything about Singapore's data" : "Try keywords like: “HDB”, “CPF”, “Houses”"
         }
-        className="min-w-0 flex-1 bg-transparent py-1.5 text-[15px] outline-none placeholder:text-slate-400"
+        className="min-w-0 flex-1 bg-transparent py-1.5 text-base outline-none md:text-[15px] placeholder:text-slate-400"
       />
       <button
         type="button"
         role="switch"
         aria-checked={agent}
+        aria-label="Agent mode"
         onClick={() => setAgent(!agent)}
         className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
           agent ? "bg-brand text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -40,7 +41,7 @@ export function SearchBar({ defaultQuery = "" }: { defaultQuery?: string }) {
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
           <path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
         </svg>
-        Agent
+        <span className="hidden sm:inline">Agent</span>
       </button>
       <button
         aria-label={agent ? "Ask" : "Search"}

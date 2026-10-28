@@ -23,7 +23,7 @@ export default async function LoginPage({
             autoComplete="username"
             pattern="[A-Za-z0-9_\-]{1,32}"
             title="Letters, numbers, - or _ (max 32)"
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal outline-none focus:border-brand"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base font-normal outline-none focus:border-brand"
           />
         </label>
         <label className="mt-4 block text-sm font-medium">
@@ -33,7 +33,7 @@ export default async function LoginPage({
             type="password"
             required
             autoComplete="current-password"
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal outline-none focus:border-brand"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-base font-normal outline-none focus:border-brand"
           />
         </label>
         {error && <p className="mt-3 text-sm text-red-600">Wrong username or password.</p>}
