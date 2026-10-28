@@ -8,7 +8,10 @@ RUN apt-get update \
 
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
-ARG QMD_REPO_REF=7571e957d95e2220989c172946aeafab6796fbd6
+ARG QMD_REPO_REF=main
+# Docker re-checks this URL every build and only invalidates the fetch below when the branch tip
+# moved, so a plain `docker compose build` picks up new qmd commits without --no-cache.
+ADD https://api.github.com/repos/mcxraider/qmd-TAP/commits/main /tmp/qmd-head.json
 WORKDIR /opt/qmd
 RUN --mount=type=secret,id=network_ca \
     export GIT_SSL_CAINFO=/run/secrets/network_ca; \

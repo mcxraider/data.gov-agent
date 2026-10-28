@@ -6,10 +6,10 @@ an operator does to the running stack.
 
 ## Start the stack
 
-One-time prerequisites are in README's Setup and macOS sections: `.env` filled in (now also
-`API_SERVER_KEY` — `openssl rand -hex 32`, and Hermes refuses to start the API server on a key
-under 16 characters), and `SSL_CERT_FILE` exported on a corporate-CA network. The qmd image
-fetches its pinned source revision from GitHub during the build; no sibling checkout is needed.
+One-time prerequisites are in README's Setup and macOS sections: `.env` with the four external values
+(the app secrets have dev defaults — override them before any tunnel), and `SSL_CERT_FILE` exported
+on a corporate-CA network. The qmd image fetches its source from GitHub during the build; no sibling
+checkout is needed.
 
 ```bash
 docker compose up --build -d --wait --wait-timeout 1800
@@ -77,7 +77,8 @@ the image and echoed on every start:
 docker compose exec hermes-api cat /opt/hermes-revision
 ```
 
-Pin `HERMES_REPO_REF` to a SHA in `.env` for a reproducible build. Put that revision in any bug
+It defaults to `main` and a plain build refetches when `main` moves. Pin `HERMES_REPO_REF` to a SHA
+in `.env` for a reproducible build. Put that revision in any bug
 report.
 
 ## Refresh the corpus
@@ -249,8 +250,8 @@ tunnels:
 
 ### Bring it up
 
-1. Make sure `APP_PASSWORD` in `.env` is long — it is the only gate on the public URL — and
-   restart `web` so it takes effect:
+1. Set `APP_PASSWORD`, `SESSION_SECRET` and `API_SERVER_KEY` in `.env` — the compose defaults are
+   public, and the password is the only gate on the public URL — then restart `web`:
 
    ```bash
    docker compose up -d web

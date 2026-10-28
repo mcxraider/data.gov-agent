@@ -14,6 +14,9 @@ ARG HERMES_REPO_URL=https://github.com/mcxraider/hermes-agent-TAP.git
 # commit SHA (compose reads HERMES_REPO_REF from .env) for a reproducible image. The installer
 # takes `--commit SHA` / `--branch NAME`; a bare env var would be ignored.
 ARG HERMES_REPO_REF=main
+# Docker re-checks this URL every build and only invalidates the install below when the branch tip
+# moved, so a plain `docker compose build` picks up new Hermes commits without --no-cache.
+ADD https://api.github.com/repos/mcxraider/hermes-agent-TAP/commits/main /tmp/hermes-head.json
 
 # /opt/hermes-revision records the commit that actually landed, so a running container can be
 # identified: reading it from the checkout rather than the build arg, since `main` would

@@ -41,7 +41,7 @@ services:
     build:
       context: ./services/qmd
       args:
-        QMD_REPO_REF: ${QMD_REPO_REF:-7571e957d95e2220989c172946aeafab6796fbd6}
+        QMD_REPO_REF: ${QMD_REPO_REF:-main}
       secrets: [network_ca]
     secrets: [network_ca]
     environment:
@@ -128,7 +128,8 @@ services:
       # Presence of a >=16-char API_SERVER_KEY is what actually enables the platform
       # (gateway/config_env.py:_api_server); config.yaml declares host/port. Distinct from
       # CUSTOM_KEY, which is the model gateway's.
-      API_SERVER_KEY: ${API_SERVER_KEY:?Set API_SERVER_KEY in .env — openssl rand -hex 32}
+      # Dev default, prototype auth: override in .env before exposing the port publicly.
+      API_SERVER_KEY: ${API_SERVER_KEY:-0dcde0297139c9870c09eb0d8371a1373606d9353ab5b10d3e02c179d9966b0a}
       API_SERVER_HOST: 0.0.0.0
       API_SERVER_PORT: "8642"
       # The install lands in /opt/hermes beside the upstream docker/entrypoint.sh, which is how
@@ -198,9 +199,12 @@ services:
       DATA_DIR: /data/app
       # Server-only; never NEXT_PUBLIC_, which would ship the gateway key to the browser.
       HERMES_API_URL: http://hermes-api:8642
-      HERMES_API_KEY: ${API_SERVER_KEY:?Set API_SERVER_KEY in .env — openssl rand -hex 32}
-      APP_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD in .env — the shared login password}
-      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env — openssl rand -hex 32}
+      # Dev defaults, shared-password prototype auth: override all three in .env before exposing
+      # the port publicly. These literals are in a public repo, so the default cookie is forgeable.
+      # HERMES_API_KEY must stay identical to hermes-api's API_SERVER_KEY default.
+      HERMES_API_KEY: ${API_SERVER_KEY:-0dcde0297139c9870c09eb0d8371a1373606d9353ab5b10d3e02c179d9966b0a}
+      APP_PASSWORD: ${APP_PASSWORD:-datagov-demo-2026}
+      SESSION_SECRET: ${SESSION_SECRET:-450723bed727bf7b97ebfe03f5e3b0ee64f4e21dc6e51308b111f53cb656b181}
     depends_on:
       # Gates startup only. A gateway that fails later is a runtime error the app reports;
       # compose does not repair it.
@@ -226,7 +230,8 @@ services:
       REQUESTS_CA_BUNDLE: /run/secrets/network_ca
       CURL_CA_BUNDLE: /run/secrets/network_ca
       HERMES_API_URL: http://hermes-api:8642
-      HERMES_API_KEY: ${API_SERVER_KEY:?Set API_SERVER_KEY in .env — openssl rand -hex 32}
+      # Same dev default as hermes-api / web.
+      HERMES_API_KEY: ${API_SERVER_KEY:-0dcde0297139c9870c09eb0d8371a1373606d9353ab5b10d3e02c179d9966b0a}
     depends_on:
       hermes-api:
         condition: service_healthy

@@ -97,13 +97,16 @@ the last-updated timestamp were noise in the vector and have been dropped.
 cp .env.example .env     # then fill it in
 ```
 
-**Don't hunt for the credentials.** Two of them aren't mine to publish and the rest you'd only
-be generating by hand. Email **jerryyangshaoern@gmail.com** and I'll send a filled-in `.env`
-you can drop straight into the repo root.
+**Only two credentials need requesting:** `CUSTOM_KEY` (model endpoint) and `TYPESAFE_API_KEY`
+(the Jev reranker). Email **jerryyangshaoern@gmail.com** for them. Everything else has a working
+default, so the stack runs locally with just those plus `CUSTOM_URL` and `CUSTOM_MODEL` filled in.
 
-The two that must be requested are `CUSTOM_KEY` (model endpoint) and `TYPESAFE_API_KEY` (the Jev
-reranker). The three app secrets — `API_SERVER_KEY`, `SESSION_SECRET`, `APP_PASSWORD` — you can
-generate yourself with `openssl rand -hex 32`; nothing outside this stack knows them.
+Log in at `http://127.0.0.1:3000` with any username and the default password
+**`datagov-demo-2026`**.
+
+> **Before any Cloudflare/ngrok tunnel**, set `APP_PASSWORD`, `SESSION_SECRET` and
+> `API_SERVER_KEY` in `.env`. The defaults are in this public repo: the password is known and the
+> default session cookie can be forged by anyone.
 
 | Variable | Notes |
 |---|---|
@@ -112,11 +115,11 @@ generate yourself with `openssl rand -hex 32`; nothing outside this stack knows 
 | `CUSTOM_KEY` | Key for that endpoint. **Request this.** |
 | `CUSTOM_MODEL` | Model id served by `CUSTOM_URL`. |
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
-| `API_SERVER_KEY` | Bearer token between `web` and `hermes-api`. `openssl rand -hex 32`. Hermes refuses to start the API server on a key under 16 characters, so a placeholder fails closed. Distinct from `CUSTOM_KEY`. |
-| `QMD_REPO_REF` | qmd revision the image fetches from GitHub. Defaults to a pinned commit SHA; a branch name follows its tip. |
-| `HERMES_REPO_REF` | Hermes revision the image installs. A branch name follows its tip; pin a commit SHA for a reproducible build. |
-| `APP_PASSWORD` | Shared login password for the web app. Required; an unset value rejects every login. Use a long one (`openssl rand -base64 18`) — behind a tunnel it is the only thing between the internet and the app, and logins are not rate-limited. |
-| `SESSION_SECRET` | Signs the session cookie. Required, at least 32 characters: `openssl rand -hex 32`. Rotating it logs everyone out. |
+| `API_SERVER_KEY` | Optional (dev default). Bearer token between `web` and `hermes-api`. Override with `openssl rand -hex 32`; Hermes refuses a key under 16 characters. Distinct from `CUSTOM_KEY`. |
+| `QMD_REPO_REF` | Optional. qmd revision the image fetches from GitHub. Defaults to `main` and rebuilds when it moves; pin a SHA to freeze. |
+| `HERMES_REPO_REF` | Optional. Hermes revision the image installs. Defaults to `main` and rebuilds when it moves; pin a SHA to freeze. |
+| `APP_PASSWORD` | Optional locally; defaults to `datagov-demo-2026`. Shared login password. **Set a long one (`openssl rand -base64 18`) before any tunnel** — it is then the only thing between the internet and the app, and logins are not rate-limited. |
+| `SESSION_SECRET` | Optional locally (public dev default, so cookies are forgeable). Signs the session cookie; at least 32 characters: `openssl rand -hex 32`. Rotating it logs everyone out. |
 
 **`CUSTOM_URL` feeds two services, and two model names ride along with it.** Compose maps
 `CUSTOM_URL` to qmd's `QMD_BASE_URL` as well as Hermes' endpoint, so there's one host to set.
@@ -124,34 +127,6 @@ The model *names* are separate: `CUSTOM_MODEL` (Hermes' answers) and `models.pro
 in [`services/qmd/index.yml`](services/qmd/index.yml) (qmd's query expansion) must both name
 models the endpoint in `CUSTOM_URL` actually serves. Change the endpoint and you change all
 three together, or query expansion fails while retrieval still looks healthy.
-
-### Free public URL through Cloudflare Quick Tunnel
-
-Current temporary URL: **https://trailers-countries-cells-breaking.trycloudflare.com**.
-This URL belongs to the currently running tunnel; it changes when that tunnel is restarted.
-
-After starting the app/container, check http://127.0.0.1:3000, then run this on the Mac
-in a separate terminal:
-
-```bash
-brew install cloudflared  # one-time installation
-cloudflared tunnel --url http://127.0.0.1:3000
-```
-
-Open the HTTPS `trycloudflare.com` URL printed by the command. No purchased domain or DNS
-configuration is needed. Keep the tunnel process running and the Mac awake.
-Use `127.0.0.1` explicitly: on this Mac, `localhost` can reach a different IPv6 service.
-
-Pushing to `main`, pulling updates, rebuilding images, or restarting containers does not require
-a new tunnel or URL, provided the tunnel process stays running and the app returns on host port
-3000. Requests may fail briefly while the app restarts. Run the tunnel command again only if
-the tunnel stops or the Mac reboots, then use its newly printed URL. This Quick Tunnel is a
-separate process from the installed named-tunnel service; that service does not restart it.
-
-Quick Tunnels are for testing, have no uptime guarantee, and do not support Server-Sent Events
-(SSE), which may affect chat progress streaming. See the
-[Cloudflare Quick Tunnel documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
-and [runbook](docs/runbook.md#exposing-it-through-cloudflare-quick-tunnel).
 
 ## Run
 
@@ -220,8 +195,8 @@ services with `up --wait` (1800s, for qmd's embed), prints `docker compose ps`, 
 dangling images only — `-a` would drop the `cli` and `eval` profile images. It stops on the first
 failure and does **not** roll back.
 
-One catch: Hermes builds from a cached fetch of `HERMES_REPO_REF`, so picking up new Hermes
-commits needs a pinned SHA in `.env` or `docker compose build --no-cache hermes-api` first.
+Both Dockerfiles `ADD` the GitHub API's `commits/main` response before cloning, so a plain build
+refetches qmd and Hermes exactly when their `main` moved and reuses the cache otherwise.
 
 A redeploy does not disturb the Cloudflare tunnel — the public URL survives a pull, rebuild and
 restart, and only changes if the tunnel process itself dies.
@@ -231,8 +206,7 @@ unresolved turn — is in [`docs/runbook.md`](docs/runbook.md).
 
 The qmd image fetches `https://github.com/mcxraider/qmd-TAP.git` during the Docker build,
 including its remote-provider and TypeSafe support. No sibling checkout is needed.
-`QMD_REPO_REF` selects the revision and defaults to a pinned commit; change it in `.env`
-and rebuild qmd to upgrade. `models.provider.generate` in
+`QMD_REPO_REF` selects the revision and defaults to `main`; pin a SHA in `.env` to freeze it. `models.provider.generate` in
 `services/qmd/index.yml` selects the query-expansion model. Compose maps `CUSTOM_KEY` to
 `QMD_API_KEY` and `CUSTOM_URL` to `QMD_BASE_URL` — the entrypoint substitutes the latter into
 `index.yml`'s `${QMD_BASE_URL}` placeholder, so there is no second copy of the endpoint to keep
@@ -336,307 +310,3 @@ docker compose down  # preserves corpus, cache, charts, and named volumes
 
 Do not use `down -v` if you want to retain Hermes history and qmd configuration.
 The checked-in qmd configuration and Hermes config/SOUL are refreshed at startup.
-
-### Configuring the tool surface
-
-Declare it in `services/hermes/config.yaml`, not through `hermes tools`. Two reasons:
-
-- The entrypoint copies that file over `$HERMES_HOME/config.yaml` on every start, so interactive
-  edits do not survive the next `docker compose run`. `HERMES_KEEP_LOCAL_CONFIG=1` opts out for a
-  session, at the cost of the repo copy no longer applying.
-- `hermes tools` saves under `platform_toolsets.<platform>`, which is **per-surface**. Configuring
-  it from the CLI writes `cli` only; `api_server` keeps its own defaults. Declared config applies
-  to every surface at once.
-
-**qmd is pinned ambient.** Hermes defers *every* MCP tool behind its `tool_search`/`tool_describe`/
-`tool_call` bridge, so `mcp__qmd__query` — which `SOUL.md` requires on every question — cost a
-discovery round trip before the first real call. `tools.tool_search.eager: [mcp__qmd__*]` makes it
-ambient. The datagov analysis tools stay deferred on purpose: only questions that want a number
-reach them, and the agent pulls them through the bridge when it does. `mcp_discovery_timeout` is
-raised to 10s — the 1.5s default can miss a cold container on turn 1 and push the tools to turn 2.
-
-`platform_hints.<platform>.replace` substitutes the generic "this is a plain-text API" assumption that Hermes injects for API surfaces. The current config sets it for `api_server` to point at the rendering contract in `SOUL.md`. It is the right place to correct mismatches between what the model assumes about its output medium and what the browser actually renders.
-
-`agent.disabled_toolsets` is the global switch — subtracted last, at tool granularity, after any
-platform composite re-enables things. It takes the toolset names from `hermes tools --summary`
-(`browser`, `image_gen`, `kanban`, …). Current config disables built-in web and code execution;
-the CLI keeps clarification and the two MCP services. API runs use the declared MCP surface
-and discovery bridges. The MCP servers are unaffected: they
-register under `mcp-qmd` / `mcp-datagov`, so to drop one of *their* tools use
-`mcp_servers.<name>.tools.include`/`exclude` (exact names or globs, include wins) — `qmd` already
-does this.
-
-**`disabled_toolsets` alone does not close the `execute_code` sandbox.** `execute_code` exposes a
-subset of Hermes tools to model-written Python over an RPC bridge, and nothing passes its per-call
-`enabled_tools` filter — so it falls back to everything in `SANDBOX_ALLOWED_TOOLS`, which includes
-`terminal`, `read_file`, `write_file`, `patch` and `search_files`. Disabling the `terminal` and
-`file` toolsets removes their schemas from the model's context but leaves the tools reachable
-through the sandbox. `code_execution.sandbox_tools` is the ceiling that makes the removal real:
-
-```yaml
-code_execution:
-  sandbox_tools: []   # no tool RPC; unset/null falls back to the default tools
-```
-
-It only ever narrows — a name outside `SANDBOX_ALLOWED_TOOLS` is dropped with a warning, `[]` means
-no tool RPC at all, and the per-session schema advertises the same set so the model never reads
-about a tool the bridge will refuse. Keep it in step with `disabled_toolsets`; the key is a
-fork addition (`hermes-agent-TAP`), not upstream.
-
-### Frontend
-
-`docker compose up web` → http://localhost:3000. The first search pulls all ~470 list pages
-(~12s); after that Next's `revalidate: 3600` makes it instant for an hour.
-
-The whole site sits behind a login (`web/middleware.ts`). Users are one JSON file each under
-`DATA_DIR/users`, holding profile and chat history together; the username is the filename, and
-`USERNAME = /^[a-z0-9_-]{1,32}$/` is the path-traversal guard. The password is one shared
-`APP_PASSWORD` and the session cookie is HMAC-signed with `SESSION_SECRET`, so a forged
-`user=<name>` cookie resolves to nobody. `currentUser()` is the real check; the middleware only
-checks that a cookie exists. Fine for trusted testers — per-user passwords come before strangers.
-
-`/chat` is live against `hermes-api`, through the native Runs API. The browser never sees a Hermes
-identifier or the gateway key: it posts `{chatId, requestId, message}` and reads NDJSON back.
-
-| Module | Responsibility |
-|---|---|
-| `web/app/users.ts` | The per-user JSON store. `mutate()` is the only write path — serialized per user, reading the file *inside* the critical section, publishing by `rename`. Two tabs can no longer drop each other's turn. |
-| `web/app/hermes.ts` | The only place that talks HTTP to the gateway. Owns the bearer key, timeouts and error classification. |
-| `web/app/turns.ts` | Event translation and reconciliation. Pure, with type-only imports, so `node --test` drives it without Next. |
-| `web/app/runStore.ts` | Admission, keyed recovery, status reconciliation. |
-
-The sequence that makes a refresh safe: the user message and a frozen dispatch payload are stored
-**before** any run is created, under a server-authored `Idempotency-Key`. A lost acceptance
-response is recovered by retrying that exact key, which Hermes replays to the original run rather
-than starting a second one within the bounded recovery window. Uncertain admissions older than
-23 hours stay blocked for operator reconciliation. The browser's text is
-provisional throughout; the authoritative answer is the terminal snapshot, saved server-side
-*before* it is presented.
-
-| Route | What it does |
-|---|---|
-| `POST /api/chats` | Create an owned live chat and allocate its Hermes session ID server-side |
-| `POST /api/chat` | Persist and admit one turn; 202 with app turn identity |
-| `GET /api/chats/<id>/run` | Reconcile the current turn — recovers an uncertain admission, never re-asks |
-| `GET /api/chats/<id>/events` | Observe the owned turn; Hermes SSE in, app NDJSON out |
-| `POST /api/chats/<id>/stop` | Request Stop for the owned current turn |
-| `POST /api/chats/<id>/resolve` | Acknowledge an `unknown` outcome so the session unblocks |
-
-Chats created before this existed have no Hermes session, so they are display-only: readable, with
-an explicit action to start a fresh chat. Silently continuing one would mean asking Hermes to
-answer from a transcript it never had.
-
-An outcome Hermes cannot resolve (`unknown`, after a backend restart mid-turn) **blocks the chat**
-rather than resolving itself — the alternative is re-running an analysis that may have completed.
-The browser offers Recheck and an explicit acknowledgement; see [`docs/runbook.md`](docs/runbook.md).
-
-`web/app/chat/toolLabel.ts` maps namespaced MCP tool names to the user-facing rail text. Charts are
-served from `/api/charts/<file>` out of the read-only `data/charts` mount; a missing file renders as
-an explanation rather than a loader that never finishes.
-
-## Tests
-
-The API tests run against **live** data.gov.sg on purpose — the paging bug below is exactly the
-kind of thing a fixture hides.
-
-```bash
-docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~71; gateway test skips here, model keys belong to Hermes
-docker compose run --rm indexer python test_corpus.py                    # 4 tests
-cd web && npm test                                                       # 72; store, adapter, SSE, turn lifecycle
-sh services/hermes/test/test_preflight.sh                                # 14; readiness-check scenarios
-python3 services/hermes/test/test_preflight_mcp.py                        # 4; MCP tool-result checks
-evals/.venv/bin/python -m pytest evals/tests -q                          # 72, no network
-```
-
-`npm test` is `node --test 'app/**/*.test.ts'` — no runner, Node strips the types. It covers the
-paths that decide whether a question can be asked twice: concurrent writes to one user file, split
-SSE frames and split UTF-8 characters, duplicate and out-of-order event sequences, a lost
-admission response, a payload edited between retries, replay truncation, and every terminal status.
-The preflight check runs against a `curl` shim, so it needs no gateway and no socket.
-
-Skip the network with `-m "not live"`. Exercise aggregation above the DuckDB memory
-budget, including a profile assertion that disk spill occurred:
-
-```bash
-docker compose run --rm -e RUN_SPILL_TEST=1 datagov-mcp python -m pytest test_server.py -k large_query -v
-```
-
-## Verified Docker setup (26 October 2026)
-
-- All four backend/CLI images build on Apple Silicon with Colima (4 CPUs, 8 GiB).
-- Indexer: 4 tests pass; corpus refresh completes with 4,664 datasets.
-- Dataset service: 69 tests pass, 2 skip (missing model credentials and opt-in spill coverage).
-- qmd MCP: HDB and dengue retrieval, remote expansion, and TypeSafe reranking work;
-  cold startup indexes 4,664 documents and embeds 4,633 chunks from 4,622 unique documents;
-  retained startup reuses the embeddings.
-- Hermes: dengue catalog discovery works without downloading rows. The HDB analysis
-  loads all 243,500 rows, filters 27,832 transactions in 2024, and returns
-  averages, pandas code, and a chart in `data/charts/`.
-
-BM25 still depends on shared keywords, and a long first sub-query dilutes the double weight the
-fusion gives it. `SOUL.md` therefore caps retrieval at one four-way query per turn, keeps slot 1
-tight, and allows exactly one retry — only when a call returns *zero* results. Thin-but-nonempty
-results are a clarifying question, not another guess.
-
-## Live evaluation (26 October 2026)
-
-[`docs/hermes-live-evaluation.md`](docs/hermes-live-evaluation.md) audits three end-to-end runs
-(COE prices after the May 2022 Cat-A rule change, 2024 MRT ridership, Punggol 4-room medians
-2017–2024) with answers, tool transcripts and an independent recomputation script in
-`docs/live-tests-2026-10-26/`. All three were numerically correct against the inspected inputs.
-Verdict: **share with caveats** — two P1 cache defects, not arithmetic:
-
-1. **A cached partial dataset is reported as complete.** `_frame` in `services/datagov-mcp/server.py`
-   returns `(cached_frame, False)` whenever a parquet file exists, so `truncated=True` on first load
-   becomes `truncated=False, note='complete'` on the second. Reproduced in isolation.
-2. **Cache freshness is never checked.** The dataset ID is the only cache key; no fetch time or
-   source `lastUpdatedAt` is stored, so live schema metadata can describe a newer source than the
-   dataframe being analysed.
-
-Re-run the arithmetic checks from the repository root:
-
-```bash
-docker compose exec -T datagov-mcp python - < docs/live-tests-2026-10-26/verify_answers.py
-```
-
-## API quirks worth knowing
-
-All measured against production, all load-bearing in the code:
-
-- **`links.next` is broken.** The cursor it returns (`idCursor[value]=N`) is ignored by the API,
-  which re-serves page 1 forever. Following it silently gives you the same 10,000 rows repeatedly.
-  We page with `&offset=N` instead; `test_live_offset_paging_is_not_broken` guards this.
-- **`limit` caps at 10,000.** 20,000 or more returns HTTP 413.
-- **A real `User-Agent` is mandatory.** The API 403s urllib's default UA, so stdlib `urllib` fails
-  where `curl` and `httpx` succeed.
-- **The dataset *list* endpoint already includes `name` and `description`**, so the indexer needs
-  ~470 requests rather than one per dataset.
-- **Source values remain strings** in the versioned Parquet cache. Use explicit SQL
-  `TRY_CAST` and account for missing/invalid values. Legacy pandas calls retain numeric coercion.
-- **Bulk downloads are preferred.** The service attempts initiate/poll, including a direct-poll
-  fallback when initiate returns 404, streams the signed CSV to disk, and converts it with
-  DuckDB. If bulk is unavailable, offset pages are written incrementally to Parquet. HTTP 413
-  halves page size at the same offset. Transient failures have bounded retries.
-- `columnMetadata` is keyed by opaque column ids — `order` gives display order, `metaMapping`
-  holds the types. (`map` is only id → name.)
-
-## Known limits
-
-- Retrieval matches dataset names and descriptions, not row *values* — "dengue in Geylang" won't
-  find the right dataset by the town name, since towns live in the rows. Column names are just as
-  unmatchable: the schema isn't indexed, so "floor area" or "remaining lease" in a query buys
-  nothing.
-- 535 of ~4,660 datasets (11%) publish no description, so they retrieve on name alone. The
-  indexer prints this count on every run. In practice the title-only share is far higher: ~2,300
-  SingStat entries carry nothing but a `Source:` line and a tablebuilder URL, and some
-  descriptions are pure caveats rather than a summary of the contents.
-- `mcp__qmd__query`'s `filter` parameter is unusable here. It filters on `qmd.metadata`
-  frontmatter, which the corpus doesn't emit (`qmd collection metadata datagov` reports none), so
-  any filter matches zero documents. `agency` and `format` are still matchable as ordinary lex
-  text. `-GEOJSON` in a lex slot is the practical way to keep the 567 map layers out of a
-  non-spatial result — a title-text heuristic, since the marker is inconsistent.
-- The frontend's dataset search is a substring scan over the fetched list, not the qmd index.
-- Recovery is bounded by Hermes' retention, not unlimited. Event replay holds at most 1,000
-  entries per run and does not survive a gateway restart; keyed admission and status are durable
-  for 24 hours after the last update. An outage longer than that leaves a turn that must be
-  reconciled by hand — see the runbook. This is bounded recovery, not exactly-once execution
-  across arbitrary crashes.
-- Web auth is prototype-grade: one shared `APP_PASSWORD` and an HMAC-signed session cookie — no per-user credentials.
-- A dataset cache hit proves **completeness but not freshness**. Ingestion writes to a temporary
-  directory and publishes with one `os.replace`, so a failed or truncated download leaves no file
-  to find — the historical truncated-cache P1 is closed. Nothing revalidates against the source,
-  though: `load_dataset` reports `cachedAt` so an answer can be honest about it, and deleting
-  `data/cache/parquet` forces a reload. Revalidating on `lastUpdatedAt` would cost one metadata
-  call per load and has not been done.
-- `run_pandas` execs model-written code in-process. The container is the sandbox, and what it
-  actually enforces is: no model credentials (only the optional data.gov.sg key), non-root with
-  `cap_drop: ALL` and `no-new-privileges`, `mem_limit: 2g`, `pids_limit: 256`, and only the cache
-  and chart dirs mounted. Egress is **ordinary Docker networking, not restricted to data.gov.sg** —
-  an allowlist would be separate work. Don't expose this to untrusted input without moving to a
-  per-call subprocess with rlimits.
-- Complete datasets are cached without a source-row cap. DuckDB uses 1.5 GiB memory, two threads,
-  and disk spill under the existing cache mount. The DuckDB setting does not bound all
-  process allocations; the container retains its 2 GiB hard limit. Disk exhaustion is an explicit failure.
-  Legacy whole-dataset pandas calls remain memory-bound.
-
-## SQL-first analysis
-
-Inspect schema and coverage, then call `load_dataset`. Successful responses retain
-`datasetId`, `rows`, `columns`, and `dtypes`, with `status`, `cached`, and `source` added.
-The cache lives in `data/cache/parquet/v2`; old cache files are retained. Cached datasets
-are snapshots; delete the specific v2 Parquet file to refresh it.
-
-Call `run_sql(sql, dataset_ids)` over views named `dataset_0`, `dataset_1`, etc.:
-
-```sql
-SELECT town, AVG(TRY_CAST(resale_price AS DOUBLE)) AS average_price
-FROM dataset_0
-WHERE month LIKE '2024-%'
-GROUP BY town
-ORDER BY average_price DESC
-```
-
-The tool accepts one read-only SELECT/WITH and disables external access. Results include
-columns, at most 100 rows, `truncated`, dataset mapping, and SQL. Aggregates always scan the
-complete source. For charts or Python, supply `sql` to `make_chart` or `run_pandas`: its
-result becomes `df`, with a hard 10,000-row limit. Show both SQL and Python in answers.
-Failures return `status: error`, dataset IDs, stage, error code, retryability, and a sanitized
-message. Let the service handle downloading; the agent must not improvise HTTP recovery.
-
-After changes, rebuild/restart `datagov-mcp` and start a new Hermes session to refresh SOUL.
-No cache deletion or additional container privileges are required.
-
-## GeoJSON attribute analysis
-
-The existing dataset tools accept CSV, single-sheet XLSX tables, and GeoJSON FeatureCollections. GeoJSON schema inspection
-bulk-downloads and caches the complete file, so the first schema call can be slower. Each feature
-becomes one row; properties keep their names and string values, with nested values encoded as JSON.
-Missing values become SQL null. Numeric values use floating-point parsing: numeric spelling and
-arbitrary decimal precision are not preserved; string identifiers keep leading zeros.
-
-Geometry is JSON text in `__geojson_geometry`, its type is in `__geojson_geometry_type`, and the
-optional feature ID is JSON text in `__geojson_id`. Schema samples omit geometry coordinates.
-Feature counts are not necessarily counts of buildings or other real-world entities. SQL attribute
-analysis is supported; spatial operations, CRS transformations, and maps are not.
-
-GeoJSON caches use `data/cache/parquet/geojson-v1`, with format/version metadata and atomic
-publication after complete validation. Existing CSV caches remain in `v2`. Both are snapshots,
-without freshness checks. Ingestion streams two passes and bounded batches; memory still depends
-on the largest individual feature. Property names with the reserved `__geojson_` prefix or
-case-insensitive collisions are rejected. Geometry structure is checked, not topology.
-
-Errors distinguish `INVALID_GEOJSON`, `UNSUPPORTED_FORMAT`, `DOWNLOAD_UNAVAILABLE`, and retryable
-`INVALID_UPSTREAM_RESPONSE` (empty or invalid API JSON). GeoJSON never falls back to tabular paging.
-Rebuild the datagov-mcp and hermes images, restart datagov-mcp, and start a fresh Hermes session; corpus
-re-indexing and embedding are unnecessary.
-
-## Supported dataset formats
-
-| Format | Analysis support |
-|---|---|
-| CSV | Supported |
-| GeoJSON | Feature properties and retained geometry JSON; no spatial operations |
-| XLSX | Single-sheet tables only, with headers in row 1 |
-| API | Unsupported; searchable but cannot be loaded for analysis |
-| PDF | Unsupported; searchable but cannot be loaded for analysis |
-
-XLSX schema inspection downloads and caches the complete workbook under `data/cache/parquet/xlsx-v1`.
-Exactly one sheet is required, counting hidden sheets. Headers must be nonempty strings, unique
-case-insensitively. Header spelling and whitespace are preserved. Blank data rows are skipped;
-hidden/filtered rows and duplicates are included. Header-only tables are valid. Formulas, Excel
-error cells, duration cells, ambiguous headers, and populated columns beyond the header are rejected.
-Values are stored as strings, blanks as null, and dates/times as ISO text; Excel display formatting
-is not retained. Text identifiers preserve leading zeros; numeric cell formatting does not.
-
-Errors distinguish `INVALID_XLSX`, `UNSUPPORTED_WORKBOOK`, and `DOWNLOAD_UNAVAILABLE`. Ingestion
-uses read-only workbook iteration, bounded Arrow batches, and atomic cache publication. Workbook
-shared strings and styles still consume memory; the existing 2 GiB container limit applies.
-Caches remain snapshots without freshness checks. Rebuild datagov-mcp and hermes, restart the
-service, and start a fresh Hermes session; no corpus rebuild is required.
-
-## Stage 8 acceptance (27 October 2026)
-
-The local acceptance matrix passed, including cold startup, real HDB arithmetic, ownership,
-restart recovery and deterministic browser failure controls. See the
-[acceptance report](docs/stage8-acceptance-2026-10-26/README.md) for evidence and repairs.
-Stage 9 remains required before shared or untrusted access.

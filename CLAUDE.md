@@ -22,7 +22,7 @@ setup, and the API quirks. This file is only the things that bite while editing.
 | `services/datagov-mcp/server.py` | FastMCP tools: schema, load, `run_pandas`, `make_chart`. Handles CSV, GeoJSON, XLSX. |
 | `services/qmd/index.yml` | qmd collection config. Retrieval behaviour lives here, not in code. |
 | `services/qmd/entrypoint.sh` | `update` then `embed --timeout 0`, then gates on the pending count before serving. |
-| `services/qmd/Dockerfile` | Build context is `./services/qmd` — qmd source is git-fetched from GitHub at `QMD_REPO_REF`, not copied from a sibling checkout. |
+| `services/qmd/Dockerfile` | Build context is `./services/qmd` — qmd source is git-fetched from GitHub at `QMD_REPO_REF` (default `main`; the `ADD` of the GitHub API busts the cache when it moves). |
 | `services/hermes/preflight.sh` | Gateway readiness. `--quick` is the healthcheck; bare is the startup check. Tests: `services/hermes/test/`. |
 | `services/hermes/SOUL.md` | Agent behaviour. Prompt changes go here, never into Python. |
 | `services/hermes/config.yaml` | Provider, tool surface, MCP wiring. Not `hermes tools`. |
@@ -106,7 +106,8 @@ setup, and the API quirks. This file is only the things that bite while editing.
   as diagnostics. The public edge is a Cloudflare tunnel to that port — never publish another service.
   The session cookie is HMAC-signed (`signSession`/`verifySession` in `users.ts`); `currentUser()`
   is the real check, the middleware only checks a cookie exists. The password is one shared
-  `APP_PASSWORD`: fine for trusted testers, not for strangers.
+  `APP_PASSWORD`: fine for trusted testers, not for strangers. The three app secrets have public
+  dev defaults in compose; the literal `API_SERVER_KEY` default must match in all three services.
 
 ## Tests
 
