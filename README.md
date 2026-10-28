@@ -23,8 +23,13 @@ A live audit of three end-to-end runs, with independent recomputation and two P1
 | **Password** | `EPvEMIVawXhAHJnlJ-ixOXFStqEwH63r` |
 | **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
 
-Ask it something like *"average HDB resale price by flat type in 2024, show me the SQL"* or
-*"which datasets cover dengue cases in Singapore?"*.
+Example questions:
+
+- Which 5 HDB towns had the highest median resale price per square metre for 4-room flats in 2024?
+- How did the number of HDB resale transactions above $1 million change annually between 2017 and 2024? Present the results in a line chart.
+- In Census 2020, which planning areas had more residents aged 65 and above than residents aged 0–14?
+- What is the Pearson correlation between monthly rainfall totals and the number of rainy days at Changi Climate Station from 2000 to 2024?
+- Which datasets have block-level HDB information that I can join with resale transactions?
 
 Caveats, because this is a Cloudflare Quick Tunnel to a laptop: no uptime guarantee, and Quick
 Tunnels don't support Server-Sent Events, so the live progress rail may stall even while the
