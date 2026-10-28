@@ -1,5 +1,37 @@
 # WOG data.gov.sg Agent
 
+## Try it without installing anything
+
+| | |
+|---|---|
+| **URL** | 👉 [Try it live](https://him-sydney-algebra-promotional.trycloudflare.com/) |
+| **Password** | `datagov-demo-2026` |
+| **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
+
+Example questions:
+
+```text
+Which 5 HDB towns had the highest median resale price per square metre for 4-room flats in 2024?
+How did the number of HDB resale transactions above $1 million change annually between 2017 and 2024? Present the results in a line chart.
+In Census 2020, which planning areas had more residents aged 65 and above than residents aged 0–14?
+What is the Pearson correlation between monthly rainfall totals and the number of rainy days at Changi Climate Station from 2000 to 2024?
+Which datasets have block-level HDB information that I can join with resale transactions?
+```
+
+Or ask the agent to suggest questions for you:
+
+```text
+Give me 5 interesting questions I could ask about Singapore data on data.gov.sg.
+```
+
+Caveats, because this is a Cloudflare Quick Tunnel to a laptop: no uptime guarantee, and Quick
+Tunnels don't support Server-Sent Events, so the live progress rail may stall even while the
+answer is being computed — the answer still lands on refresh. If the URL is dead the tunnel was
+restarted; email me (below) and I'll send the new one, or run it locally with the commands under
+[Run](#run).
+
+---
+
 An agent over every dataset on data.gov.sg, for Whole-of-Government officers. It does two things:
 
 1. **Finds** the right datasets for a natural-language question — hybrid BM25 and vector search with remote query expansion
@@ -11,42 +43,6 @@ Hermes is the execution engine, reachable two ways: a CLI TUI, and a gateway tha
 talks to over its native Runs API. The frontend is a data.gov.sg-lookalike dataset browser with a
 login and a chat page, and the chat page is live — it admits a run, streams progress, and
 survives a refresh without re-asking the question.
-
-## Try it without installing anything
-
-| | |
-|---|---|
-| **URL** | 👉 [Try it live](https://trailers-countries-cells-breaking.trycloudflare.com) |
-| **Password** | `datagov-demo-2026` |
-| **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
-
-Example questions:
-
-```text
-Which 5 HDB towns had the highest median resale price per square metre for 4-room flats in 2024?
-```
-
-```text
-How did the number of HDB resale transactions above $1 million change annually between 2017 and 2024? Present the results in a line chart.
-```
-
-```text
-In Census 2020, which planning areas had more residents aged 65 and above than residents aged 0–14?
-```
-
-```text
-What is the Pearson correlation between monthly rainfall totals and the number of rainy days at Changi Climate Station from 2000 to 2024?
-```
-
-```text
-Which datasets have block-level HDB information that I can join with resale transactions?
-```
-
-Caveats, because this is a Cloudflare Quick Tunnel to a laptop: no uptime guarantee, and Quick
-Tunnels don't support Server-Sent Events, so the live progress rail may stall even while the
-answer is being computed — the answer still lands on refresh. If the URL is dead the tunnel was
-restarted; email me (below) and I'll send the new one, or run it locally with the commands under
-[Run](#run).
 
 ## Key features
 
@@ -150,7 +146,7 @@ colima start --cpu 4 --memory 8 --disk 60
 # 2. Credentials
 cp .env.example .env     # fill it in, or drop in the one I email you
 
-# 3. Build and start the whole stack. First boot: 10-15 minutes.
+# 3. Build and start the whole stack. First boot: ~15 minutes.
 docker compose up --build -d --wait --wait-timeout 1800
 
 # 4. Watch the slow part while you wait
@@ -164,7 +160,7 @@ Compose brings up the indexer, qmd, the dataset service, the Hermes gateway and 
 dependency order and waits for each to be healthy. `--wait-timeout 1800` is the first-boot
 budget; without it compose gives up before qmd is ready.
 
-**First boot takes 10-15 minutes**, almost all of it qmd: it downloads a tokenizer and embeds
+**First boot takes ~15 minutes**, almost all of it qmd: it downloads a tokenizer and embeds
 ~4,660 documents before it will serve. That is deliberate — see the embedding note below. A warm
 `data/cache/` starts in seconds.
 
