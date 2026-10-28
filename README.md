@@ -12,14 +12,11 @@ talks to over its native Runs API. The frontend is a data.gov.sg-lookalike datas
 login and a chat page, and the chat page is live — it admits a run, streams progress, and
 survives a refresh without re-asking the question.
 
-A live audit of three end-to-end runs, with independent recomputation and two P1 cache bugs, is in
-[`docs/hermes-live-evaluation.md`](docs/hermes-live-evaluation.md).
-
 ## Try it without installing anything
 
 | | |
 |---|---|
-| **URL** | https://trailers-countries-cells-breaking.trycloudflare.com |
+| **URL** | 👉 [Try it live](https://trailers-countries-cells-breaking.trycloudflare.com) |
 | **Password** | `datagov-demo-2026` |
 | **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
 
@@ -69,8 +66,7 @@ restarted; email me (below) and I'll send the new one, or run it locally with th
   server-side; a client-chosen session would be able to address another user's conversation.
 - **A data.gov.sg-lookalike dataset browser** in front of it all, behind a shared-password login.
 - **A 50-case eval harness** (`evals/`) with an LLM grader, resumable runs and an offline report,
-  plus a [live audit of three end-to-end runs](docs/hermes-live-evaluation.md) with independent
-  recomputation of the arithmetic.
+  with an offline benchmark report.
 - **Blast radius kept small.** Only the web container publishes a port, and only on `127.0.0.1`.
   The service that execs model-written pandas holds no model credentials and runs non-root with
   `cap_drop: ALL`, `no-new-privileges`, and memory and PID limits.
@@ -120,7 +116,7 @@ cp .env.example .env     # then fill in the four values
 `CUSTOM_KEY` (model endpoint) and `TYPESAFE_API_KEY` (the Jev reranker). Email
 **jerryyangshaoern@gmail.com** for those. Everything else has a default in `docker-compose.yml`.
 
-Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-demo-2026`**.
+Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-demo-2026`** (the `APP_PASSWORD` default — it's printed in the table below).
 
 > **Before any Cloudflare/ngrok tunnel**, add `SESSION_SECRET=$(openssl rand -hex 32)` to `.env`.
 > The default is in this public repo, so without your own anyone can forge a session cookie and
