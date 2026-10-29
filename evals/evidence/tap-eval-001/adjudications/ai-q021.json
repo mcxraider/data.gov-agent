@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "question_id": "q021",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "617439ab96b410a73cddf920938630a74bda70e5c9fe1ccd1971ac281e240dd4"
+  },
+  "corrected_label": "fail",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Fail upheld: correct COE dataset ID, but the requested API download procedure is absent. A general guide link plus a statement that documentation was unavailable does not explain the initiate-download / poll-download sequence. The official guide confirms that a concrete procedure exists; no need to accept every detail in the reference to establish this omission.",
+  "evidence": [
+    "https://guide.data.gov.sg/developer-guide/dataset-apis/download-dataset.md — official download guide specifies initiating CSV download, polling, and obtaining the returned URL.",
+    "Frozen Hermes answer supplies the ID and overview link but no endpoint, sequence, or executable example."
+  ],
+  "reviewer": "Codex AI adjudicator (root)",
+  "reviewed_at": "2026-10-29T07:42:53+00:00",
+  "input_hashes": {
+    "answer_sha256": "8eaa5cc950b7654f7cdb6bc9be0f23d9c0e92dbffd1646b03d9ea44a7f34dcaa",
+    "reference_sha256": "6443909988a06d1b592da43f73f21c79ea7f80cc0b24c2366989ce2a4d6b954f"
+  },
+  "reference_correction": null
+}

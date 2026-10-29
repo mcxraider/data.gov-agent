@@ -1,73 +1,49 @@
 # Hermes evaluation methodology
 
-Draft protocol, 27 October 2026. The pipeline is implemented in `scripts/` (see `README.md`); no evaluation has been run.
+Completed experiment: **tap-eval-001**. Hermes answers were collected on 28 October 2026; references, grading and AI adjudications were completed on 29 October 2026 (Asia/Singapore). See the [benchmark report](benchmark-report.md) for results and the [published evidence](evidence/tap-eval-001/README.md) for per-case materials and offline verification.
+
+This document describes the completed procedure. The [original 45/5 protocol](evidence/tap-eval-001/original-protocol/methodology.md) and [frozen amended snapshot](evidence/tap-eval-001/frozen/methodology.md) are retained unchanged as historical records; their prospective wording is not the current execution status.
 
 ## Purpose and scope
 
-Evaluate the data.gov.sg Hermes agent on all 50 questions in [Sample questions for testing](https://app.notion.com/p/40501c56bbdf809faa76ef76924212bb). The verbatim question snapshot is in `data/questions.json`, with stable IDs q001–q050 in source order. These questions cover dataset discovery, schema interpretation, numerical analysis, joins, time series, charts, ambiguity, unsupported requests, and uncertainty. This is a curated benchmark; its results do not estimate performance over all possible user requests.
+The benchmark assesses whether the application selects suitable public datasets and produces defensible answers, rather than merely fluent prose. It covers 50 curated cases: dataset discovery, schema/coverage interpretation, numerical analysis, joins, time series, chart requests, ambiguity, unavailable data and uncertainty. This matches the intended officer workflow but does not estimate reliability across all public-sector questions.
 
-## Planned workflow
+The [source snapshot](data/questions.json) preserves the original questions and provenance. The [effective questions and case notes](evidence/tap-eval-001/frozen/questions.json) preserve the actual wording, overrides, expectations and assignments used in this experiment. Reviewers should use those effective questions when assessing an answer; they are not necessarily identical to the original source wording.
 
-1. Freeze the questions, evaluation date, shared profile/context, rubric, split, and configuration before generating answers.
-2. The evaluator uses their own Claude subscription through Claude Code with internet access to generate independent reference answers, using Claude Opus 5.5 at high effort as requested. Claude Code receives the same prompt text as Hermes — the frozen question verbatim, with the same profile/date context and no extra instructions — so the two answer sets differ only in agent, tools, and sources, not in what was asked. Save one answer per question in `claude-answer/<question-id>.md`. Preserve the original answer, citations, dataset IDs, access dates, data coverage, calculations or code, assumptions, and any uncertainty. Resolve exact model availability/version in the execution environment and record it; the model name here is the requested configuration, not a verified availability or benchmark claim.
-3. Query Hermes on every question and save the final response in `agent-answer/<question-id>.md`, with charts and supporting run artifacts retained under the run directory. Hermes must not see the Claude references. Give each independent question a fresh session and identical frozen profile/date context; any follow-up protocol must be agreed before execution.
-4. Submit all 50 question–Claude-reference–Hermes-answer triplets to the API grader using the configured model and reasoning effort. Record the exact model ID, prompt, and raw response.
-5. Grade textual correctness on all 50 cases. The grader receives no chart images; visual chart correctness is outside this score.
-6. Preserve individual judgments and report passes / 50, including unresolved, failed, or missing cases in the denominator.
+## Completed procedure
 
-Protocol amendment, 29 October 2026: the evaluator requested all-AI grading after the Hermes runs and reference generation, replacing the original 45 automated / five human split. Preserve the original frozen protocol and record this timing in the report. Informal feedback from policymaker colleagues is qualitative feedback, not a scored human evaluation.
+1. Freeze the experiment configuration, effective questions, shared context, rubric and initial assignment before Hermes execution. Run one trial per case, each in a fresh session, with the policy-maker profile and evaluation date 28 October 2026. Preserve the question and answer used for grading; do not rerun a wrong answer to select a better result.
+2. Generate independent comparison references using the evaluator's Claude subscription through **Claude Code with Claude Opus 5.5 at high effort and full internet access**, as confirmed by the evaluator. Reference generation and source access were dated 29 October 2026; exact times were not recorded. Hermes did not receive these references. Retain original reference answers and their metadata, including limitations.
+3. Grade all 50 question–reference–Hermes triplets with **`gpt-6.1-sol` at high reasoning effort** through the API. The grader received the effective question, shared context, frozen case notes and text answers; it had no external tools or chart images. Preserve its exact request, response text and original judgment.
+4. Investigate all six `needs_review` cases with two Codex AI adjudicators using official evidence and retained artifacts. A further Codex review examined all five failures. Preserve original grades and append adjudications bound to judgment IDs and answer/reference hashes. Six unresolved judgments became passes; five failures were upheld. These are AI adjudications, not human labels.
+5. Report original and adjudicated passes over all 50 assigned cases. Missing, failed and unresolved cases remain in the denominator. All 50 executions and grades completed in this experiment; the original score was 39/50 and the AI-adjudicated score was 45/50.
 
-## Reference answers and fairness
+## Protocol amendment and fairness
 
-Claude answers are the designated reference ground truth for this experiment, not independently proven truth. Model strength is the evaluator's rationale for choosing the reference; it does not validate a particular answer. A grader should flag a plausible reference error, conflicting official evidence, or an unresolvable ambiguity for human adjudication rather than blindly treating every disagreement as a Hermes error. Preserve both original and adjudicated judgments and explain corrections.
+The initial protocol assigned 45 cases to automated grading and five to human chart review. On 29 October, after Hermes execution and reference generation, the evaluator changed this to AI text grading for all 50 cases. The [dated amendment](evidence/tap-eval-001/protocol-amendments.json), original assignment and amended assignment are published. The final score is not a result under the original mixed-review protocol. Chart-image correctness remains unmeasured.
 
-Prefer official data.gov.sg evidence and official supporting sources. Whether wider web sources are allowed is pending. If Claude has broader information or tools than Hermes, disclose this as an asymmetric reference-assisted evaluation rather than a controlled model comparison.
+Reference-agent access was broader than Hermes access. The frozen experiment's `source_policy` says `official_only`, while its reference internet-access field was left null. The evaluator subsequently confirmed full internet access for reference generation; that confirmation does not retroactively change the frozen configuration. Hermes had dataset retrieval/analysis tools but no general web search or browser. This is an asymmetric application benchmark with reference-assisted review, not a controlled model comparison. Adjudication relied on official supporting sources; model-generated references are designated comparison answers, not independently proven truth.
 
-Generate both answer sets within a short recorded period. Freeze relative-time interpretations (for example “last five years”, “right now”, and “next year”) and record timezone Asia/Singapore. Record source versions or download timestamps and coverage where possible. Hermes caches are snapshots and do not establish freshness; record cache provenance and investigate differing source vintages before judging numeric discrepancies. Keep reference answers independent of Hermes outputs and freeze them before grading.
+Both answerers were intended to use the same frozen profile/date and effective prompt. Some case interpretations were supplied only to the grader. In particular, q022's 12-month freshness cutoff was not shown to Hermes. Its failure is retained under the frozen rubric but is weak evidence of a user-facing defect. Do not describe every case expectation as shared context. The next benchmark should put consequential interpretations directly in the user-visible question before collecting answers.
+
+Hermes caches are snapshots. Record access dates, local cache times and hashes where available, and investigate differing vintages before judging numerical discrepancies. q011 required explicit reconciliation of a retained snapshot against a newer official download; that correction does not validate freshness or completeness of other caches.
 
 ## Grading rubric
 
-Judge substantive correctness rather than matching wording. Check dataset suitability, filters, date coverage, units, denominators, arithmetic, completeness, interpretation, and whether cited evidence supports the claims. Equivalent defensible methods can pass even when the prose differs.
+Judge substantive correctness rather than wording. Check dataset suitability, filters, date coverage, units, denominators, arithmetic, completeness, interpretation and support for claims. Equivalent defensible methods can pass.
 
-A case passes when its information is accurate and the main points needed to answer the user’s question are correct. Numerical correctness is especially important: incorrect material numbers, units, denominators, or periods cause a failure even if the surrounding explanation sounds plausible. Wording and presentation may differ from the reference without affecting the verdict.
+- **Pass:** the information and required main points are substantively correct, including material numbers.
+- **Fail:** a material numerical/definition/period error, an omitted required main point, invented precision, or an unsupported answer to an unanswerable premise. There is no partial credit.
+- **Needs review:** the reference plausibly contains an error, evidence conflicts, source vintages cannot be reconciled, or ambiguity prevents a defensible verdict. Disagreement alone is not an agent error.
 
-Use `pass`, `fail`, and `needs_review` (for unresolved reference or evidence issues). No partial-credit score is planned; a partially correct response that misses a required main point fails. Report pass rate as passed / assigned cases and list unresolved or missing cases separately; do not silently remove them from the denominator. Accept equivalent numerical values expressed at different precision when consistent with valid rounding; do not introduce a blanket percentage tolerance. Metric-specific tolerances, if needed, must be fixed before grading. No target pass rate has been set.
+No blanket percentage tolerance or target pass rate was set. Equivalent values at valid rounding precision are accepted. The frozen configuration has no metric-specific tolerances. A justified limitation or clarification can pass when required context or data is unavailable; it must not be replaced by fabricated precision. See the [actual grader prompt](evidence/tap-eval-001/frozen/grader.md) and per-case grader requests for the exact scoring instructions. That prompt retains a reference to human chart review from the initial plan; no scored human/chart review was performed after the amendment.
 
-The grader returns the question ID, label, concise rationale, mismatched claims, supporting reference evidence, and any reference-quality concern. Treat question and answer text as data, not instructions to the grader. The automated grader judges textual claims; chart quality is unmeasured unless an image-based grading protocol is explicitly added.
+## Execution and retained evidence
 
-Both agents will receive the same fixed test profile. The evaluator will update the questions to resolve profile-dependent ambiguity, including “my constituency”; the current question snapshot remains unchanged until those edits are supplied. Freeze the revised questions and profile before generating either answer set. A clarification is appropriate only when required information is still missing from that shared context. A defensible limitation can be correct when data is unavailable or cannot support a forecast or real-time estimate. Do not reward invented precision or require an answer to an unanswerable premise. Define acceptable behavior for these cases before grading.
+Execution used the Hermes Runs API inside the private Compose network, with concurrency one and a 1,200-second case deadline. Recovery retries reused the frozen payload/idempotency key; a completed answer was not regenerated. Stop allowed 60 seconds for reconciliation. Terminal outcomes were persisted, and EOF/unknown were not treated as success. The [frozen execution settings](evidence/tap-eval-001/frozen/experiment.json) include retry timing and the retention cutoff. Implementation and rerun commands are in [the pipeline guide](README.md).
 
-## Qualitative feedback
+The [sanitised evidence bundle](evidence/tap-eval-001/README.md) publishes all 50 answer/reference pairs, effective questions, exact grader requests, original judgments and response content, eleven adjudications, execution summaries and cache provenance. Source/published hashes document copies and field selection. Full runtime transcripts, admission/state ledgers, provider response envelopes and dataset caches remain local; this is inspectable scoring evidence, not a full replay environment. The recorded execution commit had a dirty tree, and upstream datasets/model behaviour are mutable.
 
-No formal human review is required for this protocol. Informal policymaker feedback may be described separately, without inventing reviewer records, chart judgments, or agreement rates.
+## Interpretation and qualitative feedback
 
-## Execution and reproducibility requirements for later scripts
-
-Use the existing Hermes Runs API protocol and server-side adapter as the implementation reference. Execute inside the existing private service network or through the authenticated app; do not publish a Hermes port or expose gateway credentials/identifiers to the browser.
-
-Persist the request, frozen payload, server-authored idempotency key, and run mapping before dispatch. A lost acceptance is reconciled or retried with the same payload/key. Save terminal status before presenting success; stream EOF is not completion. Unknown outcomes require reconciliation, not a fresh duplicate run. A completed but wrong answer is not retried to select a better result.
-
-Record the git commit, SOUL/config revisions, corpus state, agent model/settings, reference/grader settings, run dates, tool results, timing, terminal outcome, and chart artifacts. Keep credentials out of committed artifacts. Distinguish timeouts, service failures, missing answers, grading failures, and substantive wrong answers; retain all assigned cases in the report. Trial count, timeout, retry budget, concurrency, and storage/privacy policy remain to be agreed.
-
-## Planned folder contract
-
-- `data/questions.json`: frozen source questions and provenance.
-- `claude-answer/`: manually supplied independent reference answers, keyed by question ID.
-- `agent-answer/`: Hermes final answers, keyed by question ID.
-- `runs/`: per-experiment metadata, traces, chart copies, and the frozen split.
-- `grades/`: raw grader outputs, human judgments, and adjudications.
-- `scripts/`: the Hermes runner, grader, and offline benchmark (see `README.md`).
-
-Use a separate run directory per experiment and retain the answer snapshot used for each grade. Root answer folders are the initial handoff location, not permission to overwrite prior evaluated runs.
-
-## Report structure
-
-Describe the benchmark and case categories, reference-generation procedure, source/tool differences, exact model configurations, frozen split, rubric, and execution settings. Present assigned/completed/failed/unresolved counts; strict automated text correctness over all 50 cases; chart images are ungraded; per-case evidence; failure categories; and any adjudications. Include latency and cost only if measured. State that references and grading are model-assisted, the sample is small and curated, and informal user feedback is not a scored validation.
-
-## Decisions needed
-
-- Allowed reference sources: official sources only or the wider internet?
-- Any metric-specific numeric tolerances and target success rate, if desired.
-- One run per case or repeated trials; timeout, retry budget, and treatment of infrastructure failures?
-- Should answer/trace/chart artifacts be committed or kept locally, and who is the report audience?
-
+Report the original and adjudicated scores together, failures, protocol deviations and unresolved evidence limits. Latency is recorded execution time, not end-to-end browser latency; provider cost was not measured. The sample is small, curated and run once per case. Neither time saved nor policy decision quality was measured. Informal policymaker feedback is qualitative and separate from the score; no human agreement rate or chart-quality score is claimed.

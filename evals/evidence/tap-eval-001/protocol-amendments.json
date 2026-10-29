@@ -1,0 +1,16 @@
+[
+  {
+    "at": "2026-10-29T07:19:16+00:00",
+    "reason": "Evaluator requested AI text grading for all 50 cases on 29 October 2026, after Hermes execution and reference generation; replaces the original 45/5 split. Chart images remain ungraded. Informal policymaker feedback is qualitative and is not a scored human evaluation.",
+    "original_snapshot": "protocol-original-45-5",
+    "original_frozen": {
+      "experiment.json": "930941fc69662fcc18f7338cd4beeab39664d62e0fae3ba363c58c81b9f5542b",
+      "grader.md": "35a27446718ae07974cc78efee0d3f541b923a5938f2e7076f73435bf022b5db",
+      "methodology.md": "c7c3718091039e94e5b9ab3594241c2d77b7fe0d6d929531401230ea1aa6c9c0",
+      "provenance.json": "70d6dfd23a9e377d4309db6582942496b2bf9cb3fc67383c28e058ae72536749",
+      "questions.json": "ed01fca6b60fa9c7a3a44511c965c16de0fb8da783bebcdefcae518478ed99ce",
+      "source-questions.json": "b977f142b2663c6d43c5fee26ae9d11e9017f5e2d9a9c643f50cc61bdf9a9244",
+      "split.json": "19ecea00ffa19d7017fb11a6e42ad9fa6bd6f67886b7a522949de9370d257abc"
+    }
+  }
+]

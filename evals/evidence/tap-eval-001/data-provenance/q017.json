@@ -1,0 +1,86 @@
+{
+  "question_id": "q017",
+  "answer_dataset_ids": [
+    "d_17f5382f26140b1fdae0ba2ef6239d2f",
+    "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+  ],
+  "datasets": {
+    "d_007b79018e47094e8cd62bf6f6d9ed8e": {
+      "cache": null
+    },
+    "d_06d2fe53728d2d971f1a8beae3c882d9": {
+      "cache": null
+    },
+    "d_14f63e595975691e7c24a27ae4c07c79": {
+      "cache": "v2/d_14f63e595975691e7c24a27ae4c07c79.parquet",
+      "bytes": 1540,
+      "mtime": 1793180982.1473994,
+      "sha256": "4aad61246eb601f64b5b155177862cc652bde7b9acfdac016a38263d08fd2b4e"
+    },
+    "d_17f5382f26140b1fdae0ba2ef6239d2f": {
+      "cache": "v2/d_17f5382f26140b1fdae0ba2ef6239d2f.parquet",
+      "bytes": 162142,
+      "mtime": 1793005153.8889596,
+      "sha256": "0dfe999cf3348eef7864e375551f675b84ca621dc469bed785de879fde34e0c1"
+    },
+    "d_2d5ff9ea31397b66239f245f57751537": {
+      "cache": null
+    },
+    "d_307210f9b1557b86752229b499046726": {
+      "cache": null
+    },
+    "d_43f493c6c50d54243cc1eab0df142d6a": {
+      "cache": null
+    },
+    "d_48143be392f1ed22f0700835212e5a60": {
+      "cache": null
+    },
+    "d_67966e5fd5dce14cf9fa5f0bc5164faf": {
+      "cache": null
+    },
+    "d_75248cf2fbf340de6a746dc91ec9223c": {
+      "cache": "v2/d_75248cf2fbf340de6a746dc91ec9223c.parquet",
+      "bytes": 1237,
+      "mtime": 1793070443.4410076,
+      "sha256": "da6f807f27cdbfa152ef0517307f62dbe9382a084358ae34f175d5d4c8e4d802"
+    },
+    "d_8b84c4ee58e3cfc0ece0d773c8ca6abc": {
+      "cache": "v2/d_8b84c4ee58e3cfc0ece0d773c8ca6abc.parquet",
+      "bytes": 2200264,
+      "mtime": 1793009799.0399687,
+      "sha256": "f4acd59d1bfd719ae1a5bb7905d1941629693d4702fec628ad910cacf764c31d"
+    },
+    "d_8e4c50283fb7052a391dfb746a05c853": {
+      "cache": null
+    },
+    "d_913fd3cff8b7f462cf70cf415001e02b": {
+      "cache": null
+    },
+    "d_b51323a474ba789fb4cc3db58a3116d4": {
+      "cache": null
+    },
+    "d_caa8f8f91cb000f4b2c4a52fd22d516c": {
+      "cache": null
+    },
+    "d_da00b36ca8c831322fa0bb2a3378a476": {
+      "cache": null
+    },
+    "d_e93c058371800bf3b708000ff47bc048": {
+      "cache": null
+    },
+    "d_ea9ed51da2787afaf8e51f827c304208": {
+      "cache": null
+    },
+    "d_ebc5ab87086db484f88045b47411ebc5": {
+      "cache": null
+    },
+    "d_ee7e46d3c57f7865790704632b0aef71": {
+      "cache": null
+    },
+    "d_f0c768860912d66940efdac9435dc046": {
+      "cache": null
+    }
+  },
+  "elapsed_seconds": 166.846,
+  "complete": true
+}

@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "question_id": "q022",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "e2b752d4d4dd97d4a0384b44c1ce4bab7a144503cf4644257a0c7b772bd6faa5"
+  },
+  "corrected_label": "fail",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Fail upheld under the frozen benchmark rule: still updated means lastUpdated within 12 months before 2026-10-28. Hermes expressly declines to classify datasets last updated 2025-07-09 as historical-only, which conflicts with that assigned rule. Scoring caveat: this cutoff is in grader-only relative_time metadata and was NOT included in the effective question; therefore this is a protocol-conformance failure, not evidence that Hermes made an objectively false statement about whether publication continues. The reference also uses a different freshness heuristic and must not be treated as a verified gold inventory.",
+  "evidence": [
+    "frozen/questions.json q022: relative_time specifies a fixed 12-month last-update rule; effective_question contains no such rule.",
+    "agent-answer/q022.md: two LTA series have last update 9 Jul 2025 and are expressly described as not historical-only.",
+    "claude-answer/q022.md: classification instead uses coverage, six-month refresh and migration-date heuristics."
+  ],
+  "reviewer": "Codex AI adjudicator (root)",
+  "reviewed_at": "2026-10-29T07:42:53+00:00",
+  "input_hashes": {
+    "answer_sha256": "5629f55742f484b7047bc21b972d9bf79a46d3d3353bab3fa8ce87a0738653d6",
+    "reference_sha256": "f310dbafc5bf4d980ac9daa0b96ea10e93ce55cb3fb72070faf9c049e971e08c"
+  },
+  "reference_correction": "Reference freshness heuristics do not implement the frozen 12-month lastUpdated rule. Cutoff was grader-only, a benchmark limitation."
+}

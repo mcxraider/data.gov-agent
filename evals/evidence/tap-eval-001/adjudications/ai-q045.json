@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "question_id": "q045",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "109f0617ec949d6001c6b9fac488023fea5ee2529e3cc6ff19894368a06dd153"
+  },
+  "corrected_label": "pass",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Pass under the rubric's equivalent defensible method rule. The question and frozen case do not prescribe LTA's granular subtype taxonomy; Hermes explicitly selects an official SingStat end-period vehicle-type series and correctly ranks all six non-total types in it. Its private-hire increase of 61,014 and taxi decrease of 15,142 are confirmed by the live official table. The reference uses another valid, finer taxonomy, including off-peak cars as a separate type, and therefore answers a different category universe; its ranking cannot be imposed as the only correct interpretation of the unqualified question. This adjudication accepts Hermes's disclosed official grouping, without asserting that its ranking holds under every possible granularity.",
+  "evidence": [
+    "Official source accessed 2026-10-29: https://data.gov.sg/datasets/d_aa457c0abaacccefd238c31cfed211d9/view ; SingStat sourced from LTA, year-end populations, includes vehicles exempted from VQS and other taxes.",
+    "Official six non-total categories, changes 2024 minus 2015: Private Hire Cars 90383-29369=+61014; Goods & Other Vehicles 167057-162182=+4875; Motorcycles & Scooters 147883-143900=+3983; Buses 18698-18183=+515; Private & Company Cars 569956-575353=-5397; Taxis 13117-28259=-15142. Thus Hermes reports both extrema correctly.",
+    "Retained cases/q045/transcript.jsonl run_sql results contain full headers, all official rows and the six-type ranked differences with no missing endpoint values.",
+    "Reference source https://data.gov.sg/datasets/d_2873f3b1b2a836103f51f696350b98fa/view uses finer types. Its own private-hire subtypes sum to the SingStat totals: 10485+18884=29369 and 59371+31012=90383. The discrepancy is aggregation, not wrong arithmetic or fabricated observations. Frozen case has no expectations mandating subtype granularity."
+  ],
+  "reviewer": "Codex AI adjudicator (review_b)",
+  "reviewed_at": "2026-10-29T07:44:17.486102+00:00",
+  "input_hashes": {
+    "answer_sha256": "3e950b49b2abebfd31103df4499d68ba0159315aab7cfbe3af1d11e3abcc8bae",
+    "reference_sha256": "a2a79342eda54204488a2a727a3e1147e1d24984f0b3e402c6b3020b2eb50dac"
+  },
+  "reference_correction": "No change to its granular LTA calculations is required. Treat its ranking as conditional on that taxonomy, rather than exclusive ground truth. An alternative official SingStat six-type grouping yields private hire cars (+61,014) and taxis (-15,142), as Hermes states. Original reference preserved."
+}

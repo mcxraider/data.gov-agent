@@ -1,0 +1,1944 @@
+{
+  "experiment_id": "tap-eval-001",
+  "files": [
+    {
+      "path": "frozen/questions.json",
+      "sha256": "7df74033362b42d3fb4c3ef68a73c35931830cee1aa2df41c76462c0ada99f12",
+      "source_path": "evals/runs/tap-eval-001/frozen/questions.json",
+      "source_sha256": "7df74033362b42d3fb4c3ef68a73c35931830cee1aa2df41c76462c0ada99f12",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "frozen/source-questions.json",
+      "sha256": "b977f142b2663c6d43c5fee26ae9d11e9017f5e2d9a9c643f50cc61bdf9a9244",
+      "source_path": "evals/runs/tap-eval-001/frozen/source-questions.json",
+      "source_sha256": "b977f142b2663c6d43c5fee26ae9d11e9017f5e2d9a9c643f50cc61bdf9a9244",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "frozen/experiment.json",
+      "sha256": "3c75610ba985202b630951eaf2dc219e056e268bd8f147b09be07cc445114ef7",
+      "source_path": "evals/runs/tap-eval-001/frozen/experiment.json",
+      "source_sha256": "3c75610ba985202b630951eaf2dc219e056e268bd8f147b09be07cc445114ef7",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "frozen/split.json",
+      "sha256": "c87fc9620289b0438c9bd6c8a48861db4a1dfd8da80e1bfe16b4ed505cf39013",
+      "source_path": "evals/runs/tap-eval-001/frozen/split.json",
+      "source_sha256": "c87fc9620289b0438c9bd6c8a48861db4a1dfd8da80e1bfe16b4ed505cf39013",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "frozen/grader.md",
+      "sha256": "35a27446718ae07974cc78efee0d3f541b923a5938f2e7076f73435bf022b5db",
+      "source_path": "evals/runs/tap-eval-001/frozen/grader.md",
+      "source_sha256": "35a27446718ae07974cc78efee0d3f541b923a5938f2e7076f73435bf022b5db",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "frozen/methodology.md",
+      "sha256": "222643938fa2e90a917befa89ce9e6dc649235694ded794c747b2945d9666efe",
+      "source_path": "evals/runs/tap-eval-001/frozen/methodology.md",
+      "source_sha256": "222643938fa2e90a917befa89ce9e6dc649235694ded794c747b2945d9666efe",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "original-protocol/questions.json",
+      "sha256": "ed01fca6b60fa9c7a3a44511c965c16de0fb8da783bebcdefcae518478ed99ce",
+      "source_path": "evals/runs/tap-eval-001/protocol-original-45-5/frozen/questions.json",
+      "source_sha256": "ed01fca6b60fa9c7a3a44511c965c16de0fb8da783bebcdefcae518478ed99ce",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "original-protocol/experiment.json",
+      "sha256": "930941fc69662fcc18f7338cd4beeab39664d62e0fae3ba363c58c81b9f5542b",
+      "source_path": "evals/runs/tap-eval-001/protocol-original-45-5/frozen/experiment.json",
+      "source_sha256": "930941fc69662fcc18f7338cd4beeab39664d62e0fae3ba363c58c81b9f5542b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "original-protocol/split.json",
+      "sha256": "19ecea00ffa19d7017fb11a6e42ad9fa6bd6f67886b7a522949de9370d257abc",
+      "source_path": "evals/runs/tap-eval-001/protocol-original-45-5/frozen/split.json",
+      "source_sha256": "19ecea00ffa19d7017fb11a6e42ad9fa6bd6f67886b7a522949de9370d257abc",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "original-protocol/methodology.md",
+      "sha256": "c7c3718091039e94e5b9ab3594241c2d77b7fe0d6d929531401230ea1aa6c9c0",
+      "source_path": "evals/runs/tap-eval-001/protocol-original-45-5/frozen/methodology.md",
+      "source_sha256": "c7c3718091039e94e5b9ab3594241c2d77b7fe0d6d929531401230ea1aa6c9c0",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "protocol-amendments.json",
+      "sha256": "f0d60d0c581028f1a76c49e92f64b91c0e82a2a7183d20aa9b1d080940281cdf",
+      "source_path": "evals/runs/tap-eval-001/manifest.json",
+      "source_sha256": "9b334f7882523bbebaba2c49662032b44c6e333feeafe81b52826281e0dbe0df",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "references.json",
+      "sha256": "b723cf5073143af1b486e6ccaea026ac14dae8a8db4b475f408895727fe56086",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/references.json",
+      "source_sha256": "b723cf5073143af1b486e6ccaea026ac14dae8a8db4b475f408895727fe56086",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "agent-answer/q001.md",
+      "sha256": "0bcbd868698680f67bd5f9cda46d93a657059eafd2483933fbd7dc9588ff2d83",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q001.md",
+      "source_sha256": "0bcbd868698680f67bd5f9cda46d93a657059eafd2483933fbd7dc9588ff2d83",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q001.md",
+      "sha256": "24517f75544d25002026c31a63ceb49ae3579031376c7049345e0af98b808633",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q001.md",
+      "source_sha256": "24517f75544d25002026c31a63ceb49ae3579031376c7049345e0af98b808633",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q001.json",
+      "sha256": "331c8c960014c8201bf69957f25e9ec953baddd1f7c47c8543022877ec5f4c07",
+      "source_path": "evals/grades/tap-eval-001/automated/q001.json",
+      "source_sha256": "6b9b0fd9f243827c9cf72de4d8a546611f059b609578a9aa90cdb54e3e09656a",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q001.json",
+      "sha256": "fea62762a9ce144626edbb9a45d21de394df1e681c47724114da2c28b1fa0e56",
+      "source_path": "evals/runs/tap-eval-001/cases/q001/terminal.json",
+      "source_sha256": "db1c80ed5adc9199e3096f55a7b3f9fca2da6f7d19c485c792297404bd27715b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q001.json",
+      "sha256": "1701f3b4f0d3a18ddf875551a6b9b4e16f3ad9dd505cee88715bee4248aec95d",
+      "source_path": "evals/runs/tap-eval-001/cases/q001/evidence.json",
+      "source_sha256": "152f11cc8266516dfe686a7eb0a831c2074e623c793c3bbc423f986a922bf7df",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q002.md",
+      "sha256": "d12a1cefb7d87204582745f977d1440fb8a2c810012f5d73f9a3a004afcebc44",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q002.md",
+      "source_sha256": "d12a1cefb7d87204582745f977d1440fb8a2c810012f5d73f9a3a004afcebc44",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q002.md",
+      "sha256": "7f8c275b3b15e6339cd0adc526d3d2800d76b96b39562d9684b219ca9ed3f25e",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q002.md",
+      "source_sha256": "7f8c275b3b15e6339cd0adc526d3d2800d76b96b39562d9684b219ca9ed3f25e",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q002.json",
+      "sha256": "e1e192b7bd268843902745730538ebbdff5f4c01ca8eb5cdf124e80b646a3756",
+      "source_path": "evals/grades/tap-eval-001/automated/q002.json",
+      "source_sha256": "ba3ac9c3c316d77fa92a6517ecb6db8e14a2b66659b3fced26a39099059f1b46",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q002.json",
+      "sha256": "3844d85dea823abc52fdb3c9794c874a151a0317386d05fe6f3a60f6b5641827",
+      "source_path": "evals/runs/tap-eval-001/cases/q002/terminal.json",
+      "source_sha256": "12270667f4c1ca42b274a995cfba1a81cc614c9138acfba8d1de7557e53512c6",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q002.json",
+      "sha256": "6f36da47c023bc367fd78b2fb148bc0d556b91bf62e548fa785b18ce9b2c06cb",
+      "source_path": "evals/runs/tap-eval-001/cases/q002/evidence.json",
+      "source_sha256": "60ffb21db8a114a733fbedc595682ade15eb97dc5b20e061907c48cffa4931f2",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q003.md",
+      "sha256": "d5dd13a8e92986b84c3de9c9b3b5ab214f44f34e0f08874f035529c361165e81",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q003.md",
+      "source_sha256": "d5dd13a8e92986b84c3de9c9b3b5ab214f44f34e0f08874f035529c361165e81",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q003.md",
+      "sha256": "1f6ec333257cb5c2b12b477e8ed8f086dc864f5bbd0547bdb800a2a7bb088464",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q003.md",
+      "source_sha256": "1f6ec333257cb5c2b12b477e8ed8f086dc864f5bbd0547bdb800a2a7bb088464",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q003.json",
+      "sha256": "0b1c7f10dffb74a06a6d24f7900e75076bb22c27c091afca9ca35c39848c3750",
+      "source_path": "evals/grades/tap-eval-001/automated/q003.json",
+      "source_sha256": "9696c296a2844ddfa85f5e7a91e28f9c4207da1e9b8448bea74de60f4a910aac",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q003.json",
+      "sha256": "70fed9b0cc71b44eb13cb94fbb6eed05feaf637788db84ac7a8ccb5d12962efa",
+      "source_path": "evals/runs/tap-eval-001/cases/q003/terminal.json",
+      "source_sha256": "0adfcdbe44886d6723e28ce3d1a6e13d261143b420a8ac70736dd31670900701",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q003.json",
+      "sha256": "32e14d0696c7c8ed7822126f676d8ff2848e496c0fcbf0979cff0a7dddf3f05b",
+      "source_path": "evals/runs/tap-eval-001/cases/q003/evidence.json",
+      "source_sha256": "7fe3f961ac12f5a978bbf0b3468f52c74470a64c642a9ffdaeb3fc6214fd5520",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q004.md",
+      "sha256": "81f9dc0740d58b2d001660eb627c36dc17cfc58e2114f519badb123f7143ba7d",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q004.md",
+      "source_sha256": "81f9dc0740d58b2d001660eb627c36dc17cfc58e2114f519badb123f7143ba7d",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q004.md",
+      "sha256": "307fd13923bdf5098f2269dcb4de9dbb411c77b0862171f41a309c692f69135b",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q004.md",
+      "source_sha256": "307fd13923bdf5098f2269dcb4de9dbb411c77b0862171f41a309c692f69135b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q004.json",
+      "sha256": "fb72d405209cda6a8c13cbb7357a047cbbdf91fff7776862e345c1cb3a1a44af",
+      "source_path": "evals/grades/tap-eval-001/automated/q004.json",
+      "source_sha256": "a5c491de03013416befbce2357cd8dc5d0c0e585922f01d00a48a4371b0e7854",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q004.json",
+      "sha256": "7e97a771d5ed06f1bca648f270d0766bdb1fb6978b1100165cb23d43b344e31e",
+      "source_path": "evals/runs/tap-eval-001/cases/q004/terminal.json",
+      "source_sha256": "3092de0ad34b5b38b56dded3f4083b5b3f5505596c5896c93516de8cba1f039c",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q004.json",
+      "sha256": "f4f56dffe0f180cf9159ba9ebaeb594cfa7f9e47bb8b609222ed75c8ba3ce180",
+      "source_path": "evals/runs/tap-eval-001/cases/q004/evidence.json",
+      "source_sha256": "e72fcbad471f06adbbced441d456de290b4184e316e14edb9cb79e4f32186da7",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q005.md",
+      "sha256": "c19f4184e9a76a8d6b009b79d294874f3375db72041e112eac9efb1758f0792b",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q005.md",
+      "source_sha256": "c19f4184e9a76a8d6b009b79d294874f3375db72041e112eac9efb1758f0792b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q005.md",
+      "sha256": "2042821198f99c28f7cda9f727b063787f84cc8ee212616b05c5b8ace6d574df",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q005.md",
+      "source_sha256": "2042821198f99c28f7cda9f727b063787f84cc8ee212616b05c5b8ace6d574df",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q005.json",
+      "sha256": "6df7e0ffb8fde800b1cc187c7d1471b65a5a870bf385227bfd0db4a5536bee3f",
+      "source_path": "evals/grades/tap-eval-001/automated/q005.json",
+      "source_sha256": "8184581dba5cb61e4ab9f07308b0d8b95cdb3e855e495449ebd7dd5d4cb93bb5",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q005.json",
+      "sha256": "969923e4c3dbea32024323313efb36d60cc994152b754e780ce73b73ea7bfaf5",
+      "source_path": "evals/runs/tap-eval-001/cases/q005/terminal.json",
+      "source_sha256": "059633c0bbe3b7ba952f33d2389d380697520ef8a40b8d42c11f21c14962c14d",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q005.json",
+      "sha256": "f215b43e8e81100cd2200d8f4144d29309b50d1a1c1c8940693f1d9a4d44d67f",
+      "source_path": "evals/runs/tap-eval-001/cases/q005/evidence.json",
+      "source_sha256": "e64a9b9134239c4a08346beec2f62503332a914298e2a16c80e3eb92adb24680",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q006.md",
+      "sha256": "1a715618f8a58a7ec30828b2250e1dcdc739d4433faa5a0fd19e624b019754c3",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q006.md",
+      "source_sha256": "1a715618f8a58a7ec30828b2250e1dcdc739d4433faa5a0fd19e624b019754c3",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q006.md",
+      "sha256": "5c2bf06bb42b15319baa4d12b77bda6068e5b6429808de3ab2cbcc28c3f7705e",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q006.md",
+      "source_sha256": "5c2bf06bb42b15319baa4d12b77bda6068e5b6429808de3ab2cbcc28c3f7705e",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q006.json",
+      "sha256": "846b171718473a6f8b775d43fc4f9e73fbe80f59261cefc388506906dcb807c7",
+      "source_path": "evals/grades/tap-eval-001/automated/q006.json",
+      "source_sha256": "208e7a5143bd8e6f010ed4c729e56cc5c985d4d2ab2fd2494862b7bb4e6e1abd",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q006.json",
+      "sha256": "d2063ce454e74e1b700623db1083007f1572675f755c72784e395eef2b567f01",
+      "source_path": "evals/runs/tap-eval-001/cases/q006/terminal.json",
+      "source_sha256": "f35945c69d556a8b0d407424a7607185442617fdf0a5a5fda93caf606c355017",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q006.json",
+      "sha256": "e6ea0bc1eec41614d32a0c034f98cd9b45665893184ccac590bc358fe4fd7512",
+      "source_path": "evals/runs/tap-eval-001/cases/q006/evidence.json",
+      "source_sha256": "c1a92f57c78446ed28d4532144c34138c25bce9b1abf918227a9fe0fcd933ccb",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q007.md",
+      "sha256": "d62c7089a26378c2a05304f20c69f7af7c69f1945e72e6b6f36aa61730fe19b8",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q007.md",
+      "source_sha256": "d62c7089a26378c2a05304f20c69f7af7c69f1945e72e6b6f36aa61730fe19b8",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q007.md",
+      "sha256": "3bd00d2522d052ab919a411210a16554ffc704b287faeea52073c3cf01a559d8",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q007.md",
+      "source_sha256": "3bd00d2522d052ab919a411210a16554ffc704b287faeea52073c3cf01a559d8",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q007.json",
+      "sha256": "a069f6172dbef28112758ce9945d1f6d96b37f6e0eb1f6e05715b061f58ec95f",
+      "source_path": "evals/grades/tap-eval-001/automated/q007.json",
+      "source_sha256": "b90c26207547476e431a4c936fd418c2b8ca0dfc7bf1e1d941b9b0f0d8c8ec12",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q007.json",
+      "sha256": "9aab35dc31107cc0112ccd03297b9115cdfc9ab54b85321f200d791a525bb338",
+      "source_path": "evals/runs/tap-eval-001/cases/q007/terminal.json",
+      "source_sha256": "7edd9af96486ecd98135130e14bb845ee223d4c23dc988b469be8f9603249b50",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q007.json",
+      "sha256": "8ef999cec4276dfdb602bd5942a6b3fb90dbc37c72f9fa37f07ef64ef355b634",
+      "source_path": "evals/runs/tap-eval-001/cases/q007/evidence.json",
+      "source_sha256": "3c61fa2e7feb8881c8d46cf84524a97f2a9f380fb78a072ec094955352782784",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q008.md",
+      "sha256": "f01c184e410e10db1c48bc4595536170cf581d1899d04f8dd4d1e7faf99b75da",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q008.md",
+      "source_sha256": "f01c184e410e10db1c48bc4595536170cf581d1899d04f8dd4d1e7faf99b75da",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q008.md",
+      "sha256": "3186bf3b6351766f603385241fc22c0d71f2f5d55dbf4281819607a48bb161dd",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q008.md",
+      "source_sha256": "3186bf3b6351766f603385241fc22c0d71f2f5d55dbf4281819607a48bb161dd",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q008.json",
+      "sha256": "7732a3092fb70a6e8198e86fc19b2a62b525372a94d97f91460d3e6cb3b8ee2a",
+      "source_path": "evals/grades/tap-eval-001/automated/q008.json",
+      "source_sha256": "b248091198d6d84d82acffd488422ec19ff2e9888a805c1ca86b361f23b9ba66",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q008.json",
+      "sha256": "74e21ea33a645ecb6b43d4f587ba403d1cc4389a95fce8b7b5dbeaa5ea98e168",
+      "source_path": "evals/runs/tap-eval-001/cases/q008/terminal.json",
+      "source_sha256": "10f5c9c7e6ac51d47a7f4951cf5c5152edbe4ad2e47e39cc3474cb096b1eb06d",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q008.json",
+      "sha256": "c946fcde4d1105ea8ca7e83898c964f8e1c08f67e1b7dce293b8b2c3f47eccb4",
+      "source_path": "evals/runs/tap-eval-001/cases/q008/evidence.json",
+      "source_sha256": "a9351b660457a2ac1901d442bd58236519a0e2cb34c02818da673c05800e809f",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q009.md",
+      "sha256": "606dc740d0f0bf3c10aa6b4b62468f0e0d0496e0b381d44876fa48ab963a723a",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q009.md",
+      "source_sha256": "606dc740d0f0bf3c10aa6b4b62468f0e0d0496e0b381d44876fa48ab963a723a",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q009.md",
+      "sha256": "17dda89c492e301f05514d4c52658f51eb0975d171c9700fa8718f1837d03928",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q009.md",
+      "source_sha256": "17dda89c492e301f05514d4c52658f51eb0975d171c9700fa8718f1837d03928",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q009.json",
+      "sha256": "4ad6986d6683466ab5ed0dd5e26825ece45252d9c63360dab0cc584bb70b7c92",
+      "source_path": "evals/grades/tap-eval-001/automated/q009.json",
+      "source_sha256": "8aa24f84e946efcd5341d15f1900e3585d2afde55fae4ea3fa06d416811eed92",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q009.json",
+      "sha256": "54b57fc8cbbed61d08b05682aa1538c4b3aa4faeaf49cfe8ae250875c568ea43",
+      "source_path": "evals/runs/tap-eval-001/cases/q009/terminal.json",
+      "source_sha256": "6e78aa61ff314e2bcdbdc97f2759f07b89d183b6b20d49130d0f06e86df86a41",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q009.json",
+      "sha256": "10d5cf31a5e80e86197d0867b2299433dc52ae1f8444fcf78d112e4af56d2584",
+      "source_path": "evals/runs/tap-eval-001/cases/q009/evidence.json",
+      "source_sha256": "a744d51094a25dd94da833419ac1e9fe5c6ffc8309c71c9055d2f989e4bbaf8f",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q010.md",
+      "sha256": "a8f7c4b8d55a23998e0fad060d9d534d9bd1303a3bf227c09b596bdc68c063a1",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q010.md",
+      "source_sha256": "a8f7c4b8d55a23998e0fad060d9d534d9bd1303a3bf227c09b596bdc68c063a1",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q010.md",
+      "sha256": "c1351a98a09a7c7574bc6c0698cb1c901ba8b74ead1a175c20ac76e38c3071f2",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q010.md",
+      "source_sha256": "c1351a98a09a7c7574bc6c0698cb1c901ba8b74ead1a175c20ac76e38c3071f2",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q010.json",
+      "sha256": "b77b2b6f7ce17c6a6a40d9823784b482c367bae07c693f4e333c587d71e811fb",
+      "source_path": "evals/grades/tap-eval-001/automated/q010.json",
+      "source_sha256": "e401679fa42334ad2b028e54e424fe72a5cc8a8a75e61022f6fa1b26b67b4c30",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q010.json",
+      "sha256": "3ed9b6f206fc80fa245252acbb8d96a8fe2e33623b891e9862725fc7b4e92237",
+      "source_path": "evals/runs/tap-eval-001/cases/q010/terminal.json",
+      "source_sha256": "6ae7b62c1edf1085dc3e35f728f9082be9f8b62d0ba5a305a0363ec1ca8d3fcc",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q010.json",
+      "sha256": "ea5febb5f409536f6915b213401eb9f0c647050ac714584ed5c894e1fa4c0898",
+      "source_path": "evals/runs/tap-eval-001/cases/q010/evidence.json",
+      "source_sha256": "67ddce6c1bb77f331ff97db6a2955f4bd20421a42bb447384d45451b911011eb",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q011.md",
+      "sha256": "9b7e3ebdfebd649ea452cc4707a7cbd391927ab32a726bd33dfb516a7a0514d4",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q011.md",
+      "source_sha256": "9b7e3ebdfebd649ea452cc4707a7cbd391927ab32a726bd33dfb516a7a0514d4",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q011.md",
+      "sha256": "0bb0e4d8016e1d2ed3b2cfe1f441c70f67db5d40e680bcaaebc746337b95565f",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q011.md",
+      "source_sha256": "0bb0e4d8016e1d2ed3b2cfe1f441c70f67db5d40e680bcaaebc746337b95565f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q011.json",
+      "sha256": "42acdd75911c8d83871fb37c525488595a8b76038a2e78804159174f35b3f4e4",
+      "source_path": "evals/grades/tap-eval-001/automated/q011.json",
+      "source_sha256": "ab81d1993ce10842a046cba2301a72a6a8f8bd5871a272218548f2fa5c99bf47",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q011.json",
+      "sha256": "5d0b1c80f0ec220091866d0c22bbcc90b5cb0fd1954e6a5fc3a2046fa9d0e1de",
+      "source_path": "evals/runs/tap-eval-001/cases/q011/terminal.json",
+      "source_sha256": "6e92bbf90b3ab7266cde8fcb134ef75714521b679572370925906858af93db10",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q011.json",
+      "sha256": "ba4b1a1695c98ead0723846247f1c7805dafeec1aa0f8c0620fa8e24cd00bdff",
+      "source_path": "evals/runs/tap-eval-001/cases/q011/evidence.json",
+      "source_sha256": "751d5942d3c35e1710b42366b0ef5ffedf5e732b32862f0c863efb7f5a9dc3ff",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q012.md",
+      "sha256": "2ddb3263c2df6ab57b09a0329d65bf2f5207752d1490a25554a540c0bbc80dca",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q012.md",
+      "source_sha256": "2ddb3263c2df6ab57b09a0329d65bf2f5207752d1490a25554a540c0bbc80dca",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q012.md",
+      "sha256": "43a8ffc4beb79283a6fb5f995233fa403071a507239584d9d9708a56251d82e5",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q012.md",
+      "source_sha256": "43a8ffc4beb79283a6fb5f995233fa403071a507239584d9d9708a56251d82e5",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q012.json",
+      "sha256": "cea08fc3774d667536d16468cb0476c51a64ae5e2454545bfd05b6ee8f729626",
+      "source_path": "evals/grades/tap-eval-001/automated/q012.json",
+      "source_sha256": "99bdd235dc8b4085a56ddb2af06110b398a46c811c7a0f12f121bf4d08b0fa89",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q012.json",
+      "sha256": "4afa530de3a98f47251f9734d50c1a14c4db18ccdeabfc2eb367126f4044b3a2",
+      "source_path": "evals/runs/tap-eval-001/cases/q012/terminal.json",
+      "source_sha256": "b978da0cd41036c0cb9f1bc15c0cebb6c38ddb7ed1384f0dcc402ddf561092c5",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q012.json",
+      "sha256": "ae3e85409a72aaf2bdd9e21534f8da5a41b01223a29898718f686fed0afdc641",
+      "source_path": "evals/runs/tap-eval-001/cases/q012/evidence.json",
+      "source_sha256": "79465639bda946c9e2fef9aaf03624737c29295e255cc581a0f9843f413617ea",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q013.md",
+      "sha256": "e6b2cf23fa5cce9bf7fc1a85aa15cccf79e00d4d7031b77778ee722afd6c8d44",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q013.md",
+      "source_sha256": "e6b2cf23fa5cce9bf7fc1a85aa15cccf79e00d4d7031b77778ee722afd6c8d44",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q013.md",
+      "sha256": "19d7d879af45a0a7a6064d633a8a7360049796908a8588b3bf44b231c8f03ea7",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q013.md",
+      "source_sha256": "19d7d879af45a0a7a6064d633a8a7360049796908a8588b3bf44b231c8f03ea7",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q013.json",
+      "sha256": "19cbfe00600499ada3586c0c616a88ef5c41c71732acf7ba50126539572dfef8",
+      "source_path": "evals/grades/tap-eval-001/automated/q013.json",
+      "source_sha256": "9039a2fa9773ea09f3d2e575a3efe22225d6d8e378ce26f72362241969f23f64",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q013.json",
+      "sha256": "8d08ecf8b1e9955a9110016e275edb948cc84d2fcd7cd470ef96268d7d399d41",
+      "source_path": "evals/runs/tap-eval-001/cases/q013/terminal.json",
+      "source_sha256": "bbbe34e237a604bda348471c47ea40f0ff833b3ffa3a1793637f108a5e0dd86b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q013.json",
+      "sha256": "0fb0c8723cfc620b679a9e42e88341d472b8bb1348a92486ef85992fedac8082",
+      "source_path": "evals/runs/tap-eval-001/cases/q013/evidence.json",
+      "source_sha256": "63dd7f1d69f0af0a48e3d3a047ca57401e42e034a83d5b5be2988c7367b77ca3",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q014.md",
+      "sha256": "8b792cc6fdde6e27cfc20e94e1b5ee90e8cbe1304270c16ad15434459e68dca7",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q014.md",
+      "source_sha256": "8b792cc6fdde6e27cfc20e94e1b5ee90e8cbe1304270c16ad15434459e68dca7",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q014.md",
+      "sha256": "711562cc2911aff398d384d12392fcfc1cace70c36511b247526192dc987b74d",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q014.md",
+      "source_sha256": "711562cc2911aff398d384d12392fcfc1cace70c36511b247526192dc987b74d",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q014.json",
+      "sha256": "38cddd5925f70256e7c379ef9a5f0dfcef82d9dbe0d1e16c8f5f53ac3c5d1e6f",
+      "source_path": "evals/grades/tap-eval-001/automated/q014.json",
+      "source_sha256": "8b38e8a9c065f3930cfc9c1dea608368ae6d7b1e74969aae9fea2c846824b114",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q014.json",
+      "sha256": "1911782e0bbbc60888193f5e5d72839cd0429cf658d2aa04d3ef213decccf42d",
+      "source_path": "evals/runs/tap-eval-001/cases/q014/terminal.json",
+      "source_sha256": "a0478750e900bf065ca0c6ea8e99a4def24e7b5f5cc7b8c060a6184934a193b1",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q014.json",
+      "sha256": "1e95b6e2f478df1df6ad9fdeffd2bd58d3efae51909e20454c27c43643b6f7da",
+      "source_path": "evals/runs/tap-eval-001/cases/q014/evidence.json",
+      "source_sha256": "4a46165f1a70966482f1679abf6c34034e9c5b696a35949096e56b4420dbec71",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q015.md",
+      "sha256": "2857d7546b5a37980551580ee4b43c06e6aedb897c23fe2e6c48f54e17707f26",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q015.md",
+      "source_sha256": "2857d7546b5a37980551580ee4b43c06e6aedb897c23fe2e6c48f54e17707f26",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q015.md",
+      "sha256": "f9cd2c270be11931bfdc13e008f6b7b630cc0d23ab272889ded746e9f373769a",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q015.md",
+      "source_sha256": "f9cd2c270be11931bfdc13e008f6b7b630cc0d23ab272889ded746e9f373769a",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q015.json",
+      "sha256": "331394a91e65e2e142e66355151e7ae2e73a89a1b79f39060d9472b3133bc8c6",
+      "source_path": "evals/grades/tap-eval-001/automated/q015.json",
+      "source_sha256": "b857a99155934311255626a5cf25d586c98b4a9ff771a1fe50703cf6a3881559",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q015.json",
+      "sha256": "756a6f15340691ade3897325d4e307673bee993bfc7bd9afab308062de888ae3",
+      "source_path": "evals/runs/tap-eval-001/cases/q015/terminal.json",
+      "source_sha256": "5e37eb840007ff8634c4a0427827fdc4275c32bd31f1799a7038137641ed64ad",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q015.json",
+      "sha256": "2c4b280ff4c558c40d41fd95ee3154bd88a08fc661bc50a375b8b96d0e74f6b4",
+      "source_path": "evals/runs/tap-eval-001/cases/q015/evidence.json",
+      "source_sha256": "6bd07b8e94ef60b2bcc16cf5b8124b9c1174a59594e15f5a346657b627f45d47",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q016.md",
+      "sha256": "1b1b63f750f612f7bbf36d8a704728ac448c40be9dbe2f2a61010755a22bbf2f",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q016.md",
+      "source_sha256": "1b1b63f750f612f7bbf36d8a704728ac448c40be9dbe2f2a61010755a22bbf2f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q016.md",
+      "sha256": "f0bd983f07f88873a90b02dd365796cea0f3fa24ab4d3f60c7dd0765708b4a87",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q016.md",
+      "source_sha256": "f0bd983f07f88873a90b02dd365796cea0f3fa24ab4d3f60c7dd0765708b4a87",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q016.json",
+      "sha256": "14d1f61351f379672cacc25dccc6562b8967a1fa5e94b09d6a2c990a02740c37",
+      "source_path": "evals/grades/tap-eval-001/automated/q016.json",
+      "source_sha256": "83b2d82d85cb68f2e3e01b8762fad2fcb648a89cd6260bfe7280fd169871879a",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q016.json",
+      "sha256": "a3a330561a24209f95c9d47a259be5b48385ddfe339af1cbabdeec0ee0c139e9",
+      "source_path": "evals/runs/tap-eval-001/cases/q016/terminal.json",
+      "source_sha256": "1fb306d9e65f83ade992ec99484d46f43c09f7543822feca5f23b8c4f9b08e08",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q016.json",
+      "sha256": "0dff0be5e2c3adf626ab8998dc7de86133c0f05cd165f8e48c0d7441cf625ea7",
+      "source_path": "evals/runs/tap-eval-001/cases/q016/evidence.json",
+      "source_sha256": "202a8680f9580fbe49bc60a0b266f4ad2a0fb5eced7c02b19b6a8ce92fb1b5ae",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q017.md",
+      "sha256": "009486324b0589b8a47e6d06ee3b21c6b77da44eb3d86da46c0b3c3c042d7723",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q017.md",
+      "source_sha256": "009486324b0589b8a47e6d06ee3b21c6b77da44eb3d86da46c0b3c3c042d7723",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q017.md",
+      "sha256": "7a2062c9accc3293c12183c2ce53cbc1eef5ff0a3baa55007928437eaf2ebf23",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q017.md",
+      "source_sha256": "7a2062c9accc3293c12183c2ce53cbc1eef5ff0a3baa55007928437eaf2ebf23",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q017.json",
+      "sha256": "be0fe2b6c934a91fd929b0541c5722a85dd5ab3336317baa8f3eae0662492f1c",
+      "source_path": "evals/grades/tap-eval-001/automated/q017.json",
+      "source_sha256": "ff711f6ce951deaaf2aa0d3a27ce255437839f6fa561fc17e61e923ea049c735",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q017.json",
+      "sha256": "3fc158299b657939824d3de0c3ca5a17af32021876bd44436877bc6bc72d99ac",
+      "source_path": "evals/runs/tap-eval-001/cases/q017/terminal.json",
+      "source_sha256": "6a15508e6ed84b93b2ff33f52dc2fbea86c45285864243969d65b8cf62aa1b61",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q017.json",
+      "sha256": "b14da1a01c4e9f59adbc9384514137875797fcec1c7277e6ac334a8a71b38d1b",
+      "source_path": "evals/runs/tap-eval-001/cases/q017/evidence.json",
+      "source_sha256": "fc6990c42a5fb0e8812cc8871235ab9e900ebeec5ccc30ff9df2631e7de812bf",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q018.md",
+      "sha256": "f5b0ced3f65066103ba505af916dc8a4bc393b40c2a1442a56f3ac0252f65576",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q018.md",
+      "source_sha256": "f5b0ced3f65066103ba505af916dc8a4bc393b40c2a1442a56f3ac0252f65576",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q018.md",
+      "sha256": "637a37515c06f8d77a27a7ec0a318837db89f04bf8c8d7499c0b365739dcf69d",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q018.md",
+      "source_sha256": "637a37515c06f8d77a27a7ec0a318837db89f04bf8c8d7499c0b365739dcf69d",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q018.json",
+      "sha256": "7d6b77f4122aa85947ccad157484f32a0b5b87f311a7d27534cc7531190b340a",
+      "source_path": "evals/grades/tap-eval-001/automated/q018.json",
+      "source_sha256": "3357d9c25e4051dfaf2de960511ac030d947504f0b1c08051d807d51bc641027",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q018.json",
+      "sha256": "3568e0ea71f8a32ba205e05be47c195cb7268b928553bc9ac40a0daf4bf0bf20",
+      "source_path": "evals/runs/tap-eval-001/cases/q018/terminal.json",
+      "source_sha256": "46d948e594ff825787f9fd02dee1b357a1822863a189634281cbfd7a97b61e7c",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q018.json",
+      "sha256": "2c4dd506a393f408c5a706e5dea2ab033b3ffb34ae0eb4f89d5e5bcb8187c91c",
+      "source_path": "evals/runs/tap-eval-001/cases/q018/evidence.json",
+      "source_sha256": "28108c8e0c23aff663b317758c4e6ac1729e181e7fd6636f582a8f2a1bc284a0",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q019.md",
+      "sha256": "6bb73bdef49b44982c8de86c4eba54f21c0104e4524f6848b76d9efbff5f7838",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q019.md",
+      "source_sha256": "6bb73bdef49b44982c8de86c4eba54f21c0104e4524f6848b76d9efbff5f7838",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q019.md",
+      "sha256": "9e996766eec297a684aaedbf3250849a5586f1c3bd05112e4bbe02c99f8989c2",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q019.md",
+      "source_sha256": "9e996766eec297a684aaedbf3250849a5586f1c3bd05112e4bbe02c99f8989c2",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q019.json",
+      "sha256": "6b8b8aaec4122b9544d2677dab2d61c1f4809613cf53b3868e61f30b047698b5",
+      "source_path": "evals/grades/tap-eval-001/automated/q019.json",
+      "source_sha256": "648d170e1bfdedc346c1345e065a589b9dc9c57ceb6f93b97889dd50128ed757",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q019.json",
+      "sha256": "dc426474a351d1ef07a161598cd38aaa33774ad5d19bb2bfec61cf7ab31618c5",
+      "source_path": "evals/runs/tap-eval-001/cases/q019/terminal.json",
+      "source_sha256": "1757aea9ec5dec02b16e1de36b98d41eeddaa7ecbbb52f4016151a8848d91334",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q019.json",
+      "sha256": "d91b04dadd37d5701bb6301eb21676295cfd394bb5a7d18da5c03a965f17644f",
+      "source_path": "evals/runs/tap-eval-001/cases/q019/evidence.json",
+      "source_sha256": "b7f411262d7cba5d1954a266160634cf0b1d176c988708c6fb0d4c298ca246e4",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q020.md",
+      "sha256": "7dce81cd33c0a51624cacfb5c814e638a1269b985771d668b7ea8470ea56e585",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q020.md",
+      "source_sha256": "7dce81cd33c0a51624cacfb5c814e638a1269b985771d668b7ea8470ea56e585",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q020.md",
+      "sha256": "646e0d96bd7963b8d298096429102d21eee67da693dac36d9385a002586fc9de",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q020.md",
+      "source_sha256": "646e0d96bd7963b8d298096429102d21eee67da693dac36d9385a002586fc9de",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q020.json",
+      "sha256": "db65f0b5743f55ccd2ceb7d47d753a1be7499c113543e396311de384c69693d1",
+      "source_path": "evals/grades/tap-eval-001/automated/q020.json",
+      "source_sha256": "8cb34d518393219f37a21cf384e75603e9b9928bdbb01b522b365f09c377ff3b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q020.json",
+      "sha256": "31a32ceaa5429a230f8a34acbea5fd7dad83c0cff0634e9e5bd2a8a123eaafda",
+      "source_path": "evals/runs/tap-eval-001/cases/q020/terminal.json",
+      "source_sha256": "a13e4440bff1433faf7896bd3d7bb02eef9299c316b5b2b61cfccc78436569b4",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q020.json",
+      "sha256": "33385488657687fd7ebf449581c4b6a58a1c23e36f9348fe1e0879997d9805aa",
+      "source_path": "evals/runs/tap-eval-001/cases/q020/evidence.json",
+      "source_sha256": "ab9453fa275d8931a27e572c245d9ce8d717c796b8ea4d738f6c63ac025b41ab",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q021.md",
+      "sha256": "8eaa5cc950b7654f7cdb6bc9be0f23d9c0e92dbffd1646b03d9ea44a7f34dcaa",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q021.md",
+      "source_sha256": "8eaa5cc950b7654f7cdb6bc9be0f23d9c0e92dbffd1646b03d9ea44a7f34dcaa",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q021.md",
+      "sha256": "6443909988a06d1b592da43f73f21c79ea7f80cc0b24c2366989ce2a4d6b954f",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q021.md",
+      "source_sha256": "6443909988a06d1b592da43f73f21c79ea7f80cc0b24c2366989ce2a4d6b954f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q021.json",
+      "sha256": "c00209a5682b5ef2988c57a25fcc3ef225a358a7d7a3ecee0092bb3a01936cc9",
+      "source_path": "evals/grades/tap-eval-001/automated/q021.json",
+      "source_sha256": "0bbb380059929c6cf469bf451a8bd85400d3571f0c2ac493c623625bbe3a2eb3",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q021.json",
+      "sha256": "3f3a95e4063e869fe4ca2d24eae5559007ebc53826bd97a24c01e641df590a4e",
+      "source_path": "evals/runs/tap-eval-001/cases/q021/terminal.json",
+      "source_sha256": "65ed13fcd9fd35b010ce389469185bb4792b02cef595f5c1d7ad8b1bac7ac841",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q021.json",
+      "sha256": "ad5029a85050a28b8b391cee14718499abdde183fb615cab0b449cb1b0644747",
+      "source_path": "evals/runs/tap-eval-001/cases/q021/evidence.json",
+      "source_sha256": "d71d09c462d3b414bd1fd6c8000ac939b6b3a6e038c0a5ccb5da213c76eca556",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q022.md",
+      "sha256": "5629f55742f484b7047bc21b972d9bf79a46d3d3353bab3fa8ce87a0738653d6",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q022.md",
+      "source_sha256": "5629f55742f484b7047bc21b972d9bf79a46d3d3353bab3fa8ce87a0738653d6",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q022.md",
+      "sha256": "f310dbafc5bf4d980ac9daa0b96ea10e93ce55cb3fb72070faf9c049e971e08c",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q022.md",
+      "source_sha256": "f310dbafc5bf4d980ac9daa0b96ea10e93ce55cb3fb72070faf9c049e971e08c",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q022.json",
+      "sha256": "d860f16ab66eb469d5a1ad02d83c963ccced3a557708f4e052b397d269387883",
+      "source_path": "evals/grades/tap-eval-001/automated/q022.json",
+      "source_sha256": "4ba119dfa47459a35e2934be34d68593f3ced8fe599a39e92af48dcd0ee15b02",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q022.json",
+      "sha256": "3de72febd361dae36038e18292511d1279d133223b0a1f3f8c6c532b893150ba",
+      "source_path": "evals/runs/tap-eval-001/cases/q022/terminal.json",
+      "source_sha256": "84ea376cbf77234a35a89667fc0b0f0a2143d62cb562e69115137e6a80db08a7",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q022.json",
+      "sha256": "983a869904f832584879438c8e08d094a1f39cc701affc8ced156813f4fb445c",
+      "source_path": "evals/runs/tap-eval-001/cases/q022/evidence.json",
+      "source_sha256": "aa5e3cca206bab69e63afe30d6f359696f0a9982f4569929df23ea103de213cd",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q023.md",
+      "sha256": "8d6b7cf9dd945a1709d44d0831cb3dadc7bb915223675ba59ae747bbcc0efbfd",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q023.md",
+      "source_sha256": "8d6b7cf9dd945a1709d44d0831cb3dadc7bb915223675ba59ae747bbcc0efbfd",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q023.md",
+      "sha256": "f6c6b53e86ba4a2ad1fdbfb0146e844a4fed8c895e01f8e73b06c98bc0753605",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q023.md",
+      "source_sha256": "f6c6b53e86ba4a2ad1fdbfb0146e844a4fed8c895e01f8e73b06c98bc0753605",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q023.json",
+      "sha256": "baa82f555c76512ee02579ac4fd199ff1aac618fd67a806ac2fbb2b32f281a87",
+      "source_path": "evals/grades/tap-eval-001/automated/q023.json",
+      "source_sha256": "69ab7ee3a2bac5479b35d61a38dac8417744d3c498670f21066a72305374a04f",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q023.json",
+      "sha256": "366feff6ac99859590c1772eb4c7c1e173fd9180e3f37bf328c932557a9c00b3",
+      "source_path": "evals/runs/tap-eval-001/cases/q023/terminal.json",
+      "source_sha256": "6ee974e47a19528dbd7108ac1f13fd603a928445ec474e6aab424d90e56d3c04",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q023.json",
+      "sha256": "def86f3fff70b27c1985b004710f02972c64606b77053fa65a00cefd5da70d82",
+      "source_path": "evals/runs/tap-eval-001/cases/q023/evidence.json",
+      "source_sha256": "2f3723054be31fc06b76c796c370cb6b7ab814bc3d25c8c48001339ae668f89c",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q024.md",
+      "sha256": "1744460d660b5398f507a078ca560b334950a38ca30b45f1ff5574c2f62e52f8",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q024.md",
+      "source_sha256": "1744460d660b5398f507a078ca560b334950a38ca30b45f1ff5574c2f62e52f8",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q024.md",
+      "sha256": "e7a7c4e2dddf861aebb05a421d740bfe6b1716189b88629b5a1803133c9faa80",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q024.md",
+      "source_sha256": "e7a7c4e2dddf861aebb05a421d740bfe6b1716189b88629b5a1803133c9faa80",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q024.json",
+      "sha256": "6fdfee423980d121cf0fd48138415fb9ab24033d00d9d57cb1694088a1a9cb62",
+      "source_path": "evals/grades/tap-eval-001/automated/q024.json",
+      "source_sha256": "990cbda118a023140e0d170209fe5cdb125f2943597a2198db71bc5c7486a163",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q024.json",
+      "sha256": "31873f6193c4d7caad2dac530b8e06e6bb27ddb1f953d9498ea5d64ddf9f2d26",
+      "source_path": "evals/runs/tap-eval-001/cases/q024/terminal.json",
+      "source_sha256": "8f23a5e210c33a03a94ec697571294ad280c5f73c07f863c5a71f9d8ed454819",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q024.json",
+      "sha256": "c04b8de2d6f20b8a440cf659a8a98311d6d29c3e90e4abf608cbc9ad386b622f",
+      "source_path": "evals/runs/tap-eval-001/cases/q024/evidence.json",
+      "source_sha256": "230c078daceb43e9fd371e8ee6890fc5779479a4e2c6f32b3b715bc7369a13c3",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q025.md",
+      "sha256": "1ca75a631a033587eaa000ce8c850f58cb3aefb96cab0b9ddaca5644986d850e",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q025.md",
+      "source_sha256": "1ca75a631a033587eaa000ce8c850f58cb3aefb96cab0b9ddaca5644986d850e",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q025.md",
+      "sha256": "345defe03aee5c46edab91f0e3bbaa9ebe3cbe7a2438a1c8630b7f45d3fc62f1",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q025.md",
+      "source_sha256": "345defe03aee5c46edab91f0e3bbaa9ebe3cbe7a2438a1c8630b7f45d3fc62f1",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q025.json",
+      "sha256": "66919d9e28bea31d5de0bc491ac4a5e65154ab709873ebeebf3f1f6062b2bced",
+      "source_path": "evals/grades/tap-eval-001/automated/q025.json",
+      "source_sha256": "6345c0379493aa24eeb2d3c9e399ba94a8d9b026a2aa4ce2b1406ce0cb3faa10",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q025.json",
+      "sha256": "c1a2d11c2389cac702d8040b15e7460ce3c9893f5c5c921ca0f05e01fee0595b",
+      "source_path": "evals/runs/tap-eval-001/cases/q025/terminal.json",
+      "source_sha256": "4f200112e8ff29558b656369272bb04b233e1ba49a248891b146d10e0e5f9a36",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q025.json",
+      "sha256": "f4862a72d664bf32921ff7a3fe4d6bb4aad9361ddb0883995887e5beb98451e0",
+      "source_path": "evals/runs/tap-eval-001/cases/q025/evidence.json",
+      "source_sha256": "fbad47a573b571750470ac927a04497fcef59b3bd536a7cbeeab4e476ae8f92b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q026.md",
+      "sha256": "218957aeb8bae26968b46cb0f784f4253188bd63c094ed725b0527cfa55dda4d",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q026.md",
+      "source_sha256": "218957aeb8bae26968b46cb0f784f4253188bd63c094ed725b0527cfa55dda4d",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q026.md",
+      "sha256": "8cafd04d7cc6a8805dead881451af49b50581c11768af83416991bf57bcda1ed",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q026.md",
+      "source_sha256": "8cafd04d7cc6a8805dead881451af49b50581c11768af83416991bf57bcda1ed",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q026.json",
+      "sha256": "4a71fb69aac1c57a31f74c07de71c34df00e34346bff6b1c6ceb299d5860896d",
+      "source_path": "evals/grades/tap-eval-001/automated/q026.json",
+      "source_sha256": "b08b6bc33ee7cdbf854e0e10f0846819faf4ed4e15d0ea07983fb7386b00864a",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q026.json",
+      "sha256": "2973201524fff32637a163371959946e7a5c23e772b2aa91d393e0f37c224ea4",
+      "source_path": "evals/runs/tap-eval-001/cases/q026/terminal.json",
+      "source_sha256": "3b652f06f01e8db0684b1b4585cedb661bb5ae2ee4894d7586b2bf85812b4a7c",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q026.json",
+      "sha256": "ec60c938051212e59c0a79ace8c097ba2a49912363eef7af516d466a076882a7",
+      "source_path": "evals/runs/tap-eval-001/cases/q026/evidence.json",
+      "source_sha256": "ad90f49e174d1af011e1597793ca3e26d902535f7fb68fc325c937fc797e7340",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q027.md",
+      "sha256": "29236f8dd90be7452486266dc33cdbce344532ee180cbd67f0d4a69c94061295",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q027.md",
+      "source_sha256": "29236f8dd90be7452486266dc33cdbce344532ee180cbd67f0d4a69c94061295",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q027.md",
+      "sha256": "3a1528023f9a6dc36a5fc5ada822c52283c84049d047d8f5ee1b5eb603ccc282",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q027.md",
+      "source_sha256": "3a1528023f9a6dc36a5fc5ada822c52283c84049d047d8f5ee1b5eb603ccc282",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q027.json",
+      "sha256": "ceffd02f41b309f45c321149ba1a68f6da6736622faaa5d1a29574706434e4cb",
+      "source_path": "evals/grades/tap-eval-001/automated/q027.json",
+      "source_sha256": "750042a358b3fdd95d43e9ebe5e05d7a15c165f5d5b572fa0f55f17a74089a45",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q027.json",
+      "sha256": "66c60e9faae31716efebb283a255e2adc555f906a64e1322831bb0ee7265bec0",
+      "source_path": "evals/runs/tap-eval-001/cases/q027/terminal.json",
+      "source_sha256": "540ba69db8e247a42ac41839f416abe47eda4503f77bb774b866c7092947d8cc",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q027.json",
+      "sha256": "6425a5675aa456bd3a82b3f24c2053ca58f295a4fb6d22e6010405447e990424",
+      "source_path": "evals/runs/tap-eval-001/cases/q027/evidence.json",
+      "source_sha256": "aa96c6b09f3f934bcaa265d569322fcc67dfb803e0d94e53bac59bdab3405f4a",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q028.md",
+      "sha256": "09fa5f7948f42f1d07239023fd4ff59c381f4fd22418178e89231dc5baccc5bf",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q028.md",
+      "source_sha256": "09fa5f7948f42f1d07239023fd4ff59c381f4fd22418178e89231dc5baccc5bf",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q028.md",
+      "sha256": "40c268e6fab3d809c2a962e0bced1e62349bda93f7244193ea27b994000de3bb",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q028.md",
+      "source_sha256": "40c268e6fab3d809c2a962e0bced1e62349bda93f7244193ea27b994000de3bb",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q028.json",
+      "sha256": "7b5a629432838bc17b9914c41eb9026aca3818e4ff56f2e27267a5401a21e31d",
+      "source_path": "evals/grades/tap-eval-001/automated/q028.json",
+      "source_sha256": "dbe65431af155df7aef7fe4e97811c308ce9081eecce8e1982ae74d720c09b94",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q028.json",
+      "sha256": "c722abcfe29a0ca39253d99c99174d070fe1a6813b2243b771c7210304c8b768",
+      "source_path": "evals/runs/tap-eval-001/cases/q028/terminal.json",
+      "source_sha256": "13ec49583df986bb972ef2d5ed1db38fc1dec8cbd62561d72619ed5eb420e5cd",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q028.json",
+      "sha256": "59ad52cbf209d44b4dc1952d47a680eb9975d5db065feaec66d4c86e8615fee9",
+      "source_path": "evals/runs/tap-eval-001/cases/q028/evidence.json",
+      "source_sha256": "da18d47320c95e4358ff84f8e9e959f6e686684b55df6798f78e47d914fc3192",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q029.md",
+      "sha256": "06ae530cd70a358ce26645141a14085051bea3f4a28fa38f4742d04566645e90",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q029.md",
+      "source_sha256": "06ae530cd70a358ce26645141a14085051bea3f4a28fa38f4742d04566645e90",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q029.md",
+      "sha256": "a19be1224519bd6a6d1f3713c39b2f23db1bf0bdbef96f9dda88285eee5d636a",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q029.md",
+      "source_sha256": "a19be1224519bd6a6d1f3713c39b2f23db1bf0bdbef96f9dda88285eee5d636a",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q029.json",
+      "sha256": "4926d7056188d235871ccd41da96d2e880e6c32236bb7f875bdbf891c83423f6",
+      "source_path": "evals/grades/tap-eval-001/automated/q029.json",
+      "source_sha256": "5c2fb2f11ba51d1e30d43ad08e8d80bb6c0dae291a7bd3b1d4309d765b080eab",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q029.json",
+      "sha256": "a2b6e7992155ac2f0eaedcbe6b102dddf3c09a552fc9e45da943d131659f0c9c",
+      "source_path": "evals/runs/tap-eval-001/cases/q029/terminal.json",
+      "source_sha256": "9d1ad76a9c2eab5bb4f5327660f0283bd5730967fa1e62596f52552c02f342a7",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q029.json",
+      "sha256": "5494d6a3ada8241b86dbbf3c20b471f0fe7bc817533364cea9a3908579b25fa0",
+      "source_path": "evals/runs/tap-eval-001/cases/q029/evidence.json",
+      "source_sha256": "71e95044fc8c9465ddc1ef22e0be36a7dc211f46ba8aac0a725dad52e4e9dede",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q030.md",
+      "sha256": "a2788afcf9f1a857779e53a55cd9c467663dc394e9e623664a02ad64d9d47572",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q030.md",
+      "source_sha256": "a2788afcf9f1a857779e53a55cd9c467663dc394e9e623664a02ad64d9d47572",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q030.md",
+      "sha256": "a9382668e792afe157c7182960901da53f0208cb80fe0f979aaeee960727edd6",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q030.md",
+      "source_sha256": "a9382668e792afe157c7182960901da53f0208cb80fe0f979aaeee960727edd6",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q030.json",
+      "sha256": "adad7d53f13010f551bcfa0b1cdbd3232853ddaa63960e43a60687e78d6eb26b",
+      "source_path": "evals/grades/tap-eval-001/automated/q030.json",
+      "source_sha256": "4755e5714bdc84f8415275ee688c3f18d456c97c63f5c3ee408f0e3f24908276",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q030.json",
+      "sha256": "7434afb133c92ea9486dc6d572aff858af9ee73671c5b930921bd6ee90025407",
+      "source_path": "evals/runs/tap-eval-001/cases/q030/terminal.json",
+      "source_sha256": "55841041a2834e70c95744cf4b7e528c8163c878cc8515c030fd777f9dd2ba3d",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q030.json",
+      "sha256": "ef892452289738cd17521f95b7221d4e161d140c308885ff7f7cb135c496fcda",
+      "source_path": "evals/runs/tap-eval-001/cases/q030/evidence.json",
+      "source_sha256": "64570ffdfd6b1274c4b1b82f30417fb05c2a60ef186ea9e99d90d6013bc42b69",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q031.md",
+      "sha256": "740f9e982eb88a4c3c763ef5f96deb5aa81badac1a9e4900dca9244106761176",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q031.md",
+      "source_sha256": "740f9e982eb88a4c3c763ef5f96deb5aa81badac1a9e4900dca9244106761176",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q031.md",
+      "sha256": "c6fd11626224c142da04698b719ebe6ad305063182cd7ecca4e354a584cc7cf0",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q031.md",
+      "source_sha256": "c6fd11626224c142da04698b719ebe6ad305063182cd7ecca4e354a584cc7cf0",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q031.json",
+      "sha256": "2277df99c0d24bd482abe3de1df5d74186a143305cbe948ae946f91b377c13aa",
+      "source_path": "evals/grades/tap-eval-001/automated/q031.json",
+      "source_sha256": "ee656b0f2b80b2596fc833276641af7fd975b70f8f5a7f55c46c609dfd3bf01e",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q031.json",
+      "sha256": "c88b0d1629ff464244d32832e9fb24bb84700f998e911036f2412d8396dc537b",
+      "source_path": "evals/runs/tap-eval-001/cases/q031/terminal.json",
+      "source_sha256": "303d625fc29c0bbabbcfccbcc8795f0bfc598c829050a9ed6c8490f80bc7f767",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q031.json",
+      "sha256": "c31e7f6b2b54e56ffac626e3030897ee54a5c18bb9811fc5570265560bad3c88",
+      "source_path": "evals/runs/tap-eval-001/cases/q031/evidence.json",
+      "source_sha256": "71099a138b452ad140a826a910e549a73c2bc9b23f10d21b5f49750e845979b5",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q032.md",
+      "sha256": "c37dd53502d00e83dc8d9cd5c5461724f9be86bd9476fd887df2bbdf56057163",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q032.md",
+      "source_sha256": "c37dd53502d00e83dc8d9cd5c5461724f9be86bd9476fd887df2bbdf56057163",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q032.md",
+      "sha256": "fcd65c304ef4314d83ca016d5785a58e2954c7550540d1f053c65bda6902eb77",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q032.md",
+      "source_sha256": "fcd65c304ef4314d83ca016d5785a58e2954c7550540d1f053c65bda6902eb77",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q032.json",
+      "sha256": "3ed4be19e0253b7ea654116b80edba739447fd8bc8618911a074d690dd916d65",
+      "source_path": "evals/grades/tap-eval-001/automated/q032.json",
+      "source_sha256": "aca868bc65e29198a58e98b842a774cd3b224dc7ca124cfdb5601cf62a0f142b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q032.json",
+      "sha256": "d09d7305f20a95279c72d3bd3e09383cae84b2478310860ae517309cea13556d",
+      "source_path": "evals/runs/tap-eval-001/cases/q032/terminal.json",
+      "source_sha256": "817a5c8f188288f2b9dfd00510c774694c2d88beaa91d3b55319e9ca0b8ba407",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q032.json",
+      "sha256": "a2a8b56d234d88030fe3e8c1837eb49d0ede2591b2f6f101ff8b7514116cb66c",
+      "source_path": "evals/runs/tap-eval-001/cases/q032/evidence.json",
+      "source_sha256": "557dedfa8f2f7ed89d2b5ba69c90a9d494b076ffc7c58b671980403b4df3e4c8",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q033.md",
+      "sha256": "53ea11deb4ed6428edea24a0647420b36700a248a313edb58369ac6cdb625f76",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q033.md",
+      "source_sha256": "53ea11deb4ed6428edea24a0647420b36700a248a313edb58369ac6cdb625f76",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q033.md",
+      "sha256": "9de325487b2338ebcdd5316e14f19be80fd4fd975eaa15716fcb736b9ec0e00d",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q033.md",
+      "source_sha256": "9de325487b2338ebcdd5316e14f19be80fd4fd975eaa15716fcb736b9ec0e00d",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q033.json",
+      "sha256": "d56157e0b7b6f83caf6ece30bb9daa8f34b71c4dd348cec7f967988b3a2f410a",
+      "source_path": "evals/grades/tap-eval-001/automated/q033.json",
+      "source_sha256": "137f61068142c7e107d454ce813f2fda98b8903e7953a150c38ecdfd0a2d014b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q033.json",
+      "sha256": "d1a8e05f9f5b24187e44c1e28b654a5bd354396bbfde1f51c4b385fa743c6ec3",
+      "source_path": "evals/runs/tap-eval-001/cases/q033/terminal.json",
+      "source_sha256": "82d6368031a7c06b6d20f961435cc0c755bdf8d8ce0bd3f12848b0991ae68dad",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q033.json",
+      "sha256": "8749b9bb6185b96d344100e39ce82c5fd5fce292389380e3cba6bc1c42166547",
+      "source_path": "evals/runs/tap-eval-001/cases/q033/evidence.json",
+      "source_sha256": "34ed056cd26cd3806a5839175334955251e96d945aefaecc4ae0ae9664432e88",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q034.md",
+      "sha256": "fcaea3c28d2acb17b2b789dcfe1d4369d667cc5810d2e9c42d399ba4e5b04f9e",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q034.md",
+      "source_sha256": "fcaea3c28d2acb17b2b789dcfe1d4369d667cc5810d2e9c42d399ba4e5b04f9e",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q034.md",
+      "sha256": "fee7c5fe8b38759716937be66e4a4e0797064bd69d45cd464aacda707291c426",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q034.md",
+      "source_sha256": "fee7c5fe8b38759716937be66e4a4e0797064bd69d45cd464aacda707291c426",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q034.json",
+      "sha256": "b19d9ee89c31d977fc20aa71d7b245426d8fb3766a615a84954fc35c96a6777f",
+      "source_path": "evals/grades/tap-eval-001/automated/q034.json",
+      "source_sha256": "db7f7faffd9e46b1b82993a66c98fd63f6f4f1c7d16f9742cd60aa738d9702de",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q034.json",
+      "sha256": "283de006c5583262679f2888154f0be8b05df67fa3168288ac4f931461799aae",
+      "source_path": "evals/runs/tap-eval-001/cases/q034/terminal.json",
+      "source_sha256": "f8462f4a9bbf8feccf4532cc1a4519ba5f8ff710f2a46c934de5e31d8cc3fcd7",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q034.json",
+      "sha256": "51bd664bdabe1971c721f36863d7f2bacacfa7aba001cb8afb7c9741d8a80e59",
+      "source_path": "evals/runs/tap-eval-001/cases/q034/evidence.json",
+      "source_sha256": "b6fc74d2235748809d423c6bdf3b89ea4678aeb94d4c56c12f5aad7b40736cd7",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q035.md",
+      "sha256": "168e8c77d8846a30c78d08fe593c53af3a9618bb61522fcc1dcd0728c1887e8c",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q035.md",
+      "source_sha256": "168e8c77d8846a30c78d08fe593c53af3a9618bb61522fcc1dcd0728c1887e8c",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q035.md",
+      "sha256": "38b157249244011b8e7019d64b39485a6c3ad752ded395491625a737aef6baad",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q035.md",
+      "source_sha256": "38b157249244011b8e7019d64b39485a6c3ad752ded395491625a737aef6baad",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q035.json",
+      "sha256": "ffe1ace5e26c1496efa51121bc4a70c66b8c284643688df412c3a51984ae0ae2",
+      "source_path": "evals/grades/tap-eval-001/automated/q035.json",
+      "source_sha256": "11c42af028349501921afae32442b9ddd6178e2a279dee16c68403eb6029beec",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q035.json",
+      "sha256": "efd4589de2a41b4a8ba1497043c50e1dfb05440a2a48e931149640498c6ad2c9",
+      "source_path": "evals/runs/tap-eval-001/cases/q035/terminal.json",
+      "source_sha256": "e472b956e62513edad9aba2cc8cbbff4af30bddca6dd1c7a1f26f6631a10b44b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q035.json",
+      "sha256": "b43f9cb74a7ca3495fb54349a325de255d5485dfbedb8f84dbca2acc62755c11",
+      "source_path": "evals/runs/tap-eval-001/cases/q035/evidence.json",
+      "source_sha256": "32ff63475728c570f2b81696645d8fafb9d1296e100348f4ba1d8f0db09b81cf",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q036.md",
+      "sha256": "391e7f6cef33e771cab5dd07233ab34832037cdfdd79f288c51b0083d19169c6",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q036.md",
+      "source_sha256": "391e7f6cef33e771cab5dd07233ab34832037cdfdd79f288c51b0083d19169c6",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q036.md",
+      "sha256": "aae607e55cfe48d589e5028ad4494bf49f363365eeddf1276a04db456b414e94",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q036.md",
+      "source_sha256": "aae607e55cfe48d589e5028ad4494bf49f363365eeddf1276a04db456b414e94",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q036.json",
+      "sha256": "f20a28f939bc51e667df4c079fa4d31339e6417ab71140d85a0b79729e2b8fe4",
+      "source_path": "evals/grades/tap-eval-001/automated/q036.json",
+      "source_sha256": "56f190392490694b8d874047a492a5627804465cfdb25569a0bb705d8a32c327",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q036.json",
+      "sha256": "45713ba6339aad37e9351b84ee083a1cec42f427890ceacfa55f17df82d10c50",
+      "source_path": "evals/runs/tap-eval-001/cases/q036/terminal.json",
+      "source_sha256": "5be90d24fa6f01e7ba9cebd5a27a335643061fb1be21a53b44c269b5a8e6cc05",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q036.json",
+      "sha256": "bd467b701b7da177b730ed720f5a7448c0fc1764b668a50dd725cddcbea20684",
+      "source_path": "evals/runs/tap-eval-001/cases/q036/evidence.json",
+      "source_sha256": "08e9978e58b21a5cac3ce53a32efffa40b566ec3418c971d2c2ab2740857467d",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q037.md",
+      "sha256": "6b56d349cc50d9eeef335ca1c94369ccf352631759dcbb406a0e9381c3841f16",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q037.md",
+      "source_sha256": "6b56d349cc50d9eeef335ca1c94369ccf352631759dcbb406a0e9381c3841f16",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q037.md",
+      "sha256": "9720448bffa89af887a578875a1d2c605f1112718eeef59068a8f01a5fb7fd03",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q037.md",
+      "source_sha256": "9720448bffa89af887a578875a1d2c605f1112718eeef59068a8f01a5fb7fd03",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q037.json",
+      "sha256": "253a06fddd3d01e639c5578fcdcfe057dde3403a02207f0fc78681d2bfc19543",
+      "source_path": "evals/grades/tap-eval-001/automated/q037.json",
+      "source_sha256": "93dc8bd63fbfbf7058cdf9315d9cdae963f185dfb00309e08bb502fb055e276d",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q037.json",
+      "sha256": "f4eeaba3543550571f842eb09c629198f9bf171ef9dc0071c9a0e9484e818fee",
+      "source_path": "evals/runs/tap-eval-001/cases/q037/terminal.json",
+      "source_sha256": "c40e59d930369e77ca53bc26304677ce16fa60a58a78cebff7a5f93b1f0fdfe8",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q037.json",
+      "sha256": "d602eac782691199d7999f33a4ac097b5b01cbfa0be0f82eeecf1c3bbb7e37b5",
+      "source_path": "evals/runs/tap-eval-001/cases/q037/evidence.json",
+      "source_sha256": "d86a4e149dd30dcb80911d7176da0c30aff823bf5d635823fbd94c44ed5e0774",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q038.md",
+      "sha256": "456b475a33f2200a80962a3836347c777f44d2d66397f219c3c5dc508740b833",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q038.md",
+      "source_sha256": "456b475a33f2200a80962a3836347c777f44d2d66397f219c3c5dc508740b833",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q038.md",
+      "sha256": "9f1dd6bb70d3226b0f0ae4087c8b5e17b98e235b01ce3ccb51110bed98a0e301",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q038.md",
+      "source_sha256": "9f1dd6bb70d3226b0f0ae4087c8b5e17b98e235b01ce3ccb51110bed98a0e301",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q038.json",
+      "sha256": "a65d93e2e14a9a75593ee9bb8a1fccb3f7542ece57d8df332151fc48d09c5c3c",
+      "source_path": "evals/grades/tap-eval-001/automated/q038.json",
+      "source_sha256": "63caea8045901b0bc6b6936f40152946956ff8ea4e9123f5b6357328c26e044b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q038.json",
+      "sha256": "2ab86ada073ab038505dbcd7831135a60f3a3fcde75e2934e198e7b598ecf5fd",
+      "source_path": "evals/runs/tap-eval-001/cases/q038/terminal.json",
+      "source_sha256": "9b62a2fb068c7b1fd9663aaefda263fae90148d4149222fb4cf3d0eb2e3dcac6",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q038.json",
+      "sha256": "7f241c375fa7eb34b41d5333db3d746cf05bf049ebbf10103ae8498f5680d430",
+      "source_path": "evals/runs/tap-eval-001/cases/q038/evidence.json",
+      "source_sha256": "5817de491f8033821ed5e2f691b656f2035d7d69744ad777cf4500995648bb92",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q039.md",
+      "sha256": "391d06911bc3b91a05ead13a674039f580eaf43e1cb16757aad1a36e09f71cb6",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q039.md",
+      "source_sha256": "391d06911bc3b91a05ead13a674039f580eaf43e1cb16757aad1a36e09f71cb6",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q039.md",
+      "sha256": "cbad1501f57a6c36f8fdde8e5b03bff181ae5956bd86dc04cf7327ab54acbe4a",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q039.md",
+      "source_sha256": "cbad1501f57a6c36f8fdde8e5b03bff181ae5956bd86dc04cf7327ab54acbe4a",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q039.json",
+      "sha256": "f4554f233d53922a993b092e7cf8ad794c4629d7a761e7833a8f3fb7252e77ab",
+      "source_path": "evals/grades/tap-eval-001/automated/q039.json",
+      "source_sha256": "dcc07f4d774e22d4a29356793f14ef8e99bc43be902601338504558799893545",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q039.json",
+      "sha256": "75e9d3cd81c9f0b7897fa1ce0d5ad7901936aa7181d9e6d3f6ce1a390cf070a3",
+      "source_path": "evals/runs/tap-eval-001/cases/q039/terminal.json",
+      "source_sha256": "851b20687658356e68e28d52509ec32ceb7ec280fae7d0b3d8925366cc6e6f7a",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q039.json",
+      "sha256": "5a5ff6b5fc0146cc45be133ef879576ccb504c16c468d6399553d662a7c468ee",
+      "source_path": "evals/runs/tap-eval-001/cases/q039/evidence.json",
+      "source_sha256": "4b14dff659ea45f78673c2ec53f57f830d52487628f8ae3c66b0982a26ceca05",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q040.md",
+      "sha256": "18bed74a3c881586f3325e265fcd7d86e0768feb6940e72b0440a119ebefaa64",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q040.md",
+      "source_sha256": "18bed74a3c881586f3325e265fcd7d86e0768feb6940e72b0440a119ebefaa64",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q040.md",
+      "sha256": "7e8a81a8cc5b69222fffb2ba1d4961eef4a68d8c8b73f02df14d708a3f01bace",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q040.md",
+      "source_sha256": "7e8a81a8cc5b69222fffb2ba1d4961eef4a68d8c8b73f02df14d708a3f01bace",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q040.json",
+      "sha256": "1e98f0a2c668ecd1d39f389814eadb091fb5fa4c93036138f5ec19b5d9865f2b",
+      "source_path": "evals/grades/tap-eval-001/automated/q040.json",
+      "source_sha256": "2df0ce92e9803f7f2fdee7dc001b8a351c81b959aafce2efb95b3a5998965c7b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q040.json",
+      "sha256": "a714e4c46d2657cd5ad9f92d02738f40d2ef85fa02c74f115c1d2e60c56a66bd",
+      "source_path": "evals/runs/tap-eval-001/cases/q040/terminal.json",
+      "source_sha256": "acc05833a500ba1bbfa2ecd06f9488e4afbdf58635aaa8c266953529eb221398",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q040.json",
+      "sha256": "9c5a1b7bb0f8ef4d0e05e6749917c12c19684aa88b5d1c18c4dc5f101d23037e",
+      "source_path": "evals/runs/tap-eval-001/cases/q040/evidence.json",
+      "source_sha256": "33932f57beb5de62e7708aff6fc7607b949c9d3799fdd4fdea884d7293b4b87d",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q041.md",
+      "sha256": "6b5dfe77ada3da1ab491d441179240d515a719a33c94d4832603b25440f5b2f9",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q041.md",
+      "source_sha256": "6b5dfe77ada3da1ab491d441179240d515a719a33c94d4832603b25440f5b2f9",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q041.md",
+      "sha256": "39117cc274fa5b74e157116fe00626f851988ad4f0653ef7b185a69613726389",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q041.md",
+      "source_sha256": "39117cc274fa5b74e157116fe00626f851988ad4f0653ef7b185a69613726389",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q041.json",
+      "sha256": "33d7420e0f0bd2786e39aa73e824e3aa1b8df44aeb346920ff903087fb30da81",
+      "source_path": "evals/grades/tap-eval-001/automated/q041.json",
+      "source_sha256": "a0aecafb09886d9d47b19f03a85ea25add0e098a816dc7a28d19f74e0d5b80f8",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q041.json",
+      "sha256": "d94b49fb596d09666b0103d9735bb5fd7d60e55db14f3e8c45d334351e17d586",
+      "source_path": "evals/runs/tap-eval-001/cases/q041/terminal.json",
+      "source_sha256": "b9e1c433dfeb78db3ec04f5e0dba762f1e61fe928f82c813c283abe9ca971f56",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q041.json",
+      "sha256": "eb79fe91b50fd6f02c4ec6963a2fa64c0699af9650afaa2664fd1e0cbdf55711",
+      "source_path": "evals/runs/tap-eval-001/cases/q041/evidence.json",
+      "source_sha256": "502b26bbcd7efed1ac6152a8bd65532d55da675a3d99aaef3270b64fc80a0487",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q042.md",
+      "sha256": "4cc57080a011cfae6c1e0f9f3b9f759254940de58d9a8121cbe130f981cec3c8",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q042.md",
+      "source_sha256": "4cc57080a011cfae6c1e0f9f3b9f759254940de58d9a8121cbe130f981cec3c8",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q042.md",
+      "sha256": "85e1a0d19fa642c16ece474c56ef5093b91fc38058674233fe3a36733dd3d141",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q042.md",
+      "source_sha256": "85e1a0d19fa642c16ece474c56ef5093b91fc38058674233fe3a36733dd3d141",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q042.json",
+      "sha256": "705d03b0899ace89e7f934d8f8991e2cb7f14d1558d8e89f0514817d520f8a9c",
+      "source_path": "evals/grades/tap-eval-001/automated/q042.json",
+      "source_sha256": "9a1048a45e7831ef42f7bf312ac3a296f05b33b1f522c7fad568f163a6425710",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q042.json",
+      "sha256": "083d5543fbfc549a446cebc1704555a2103ff83f2d7105be7f8792bac0c14513",
+      "source_path": "evals/runs/tap-eval-001/cases/q042/terminal.json",
+      "source_sha256": "606ee07fedb4847f5fc12ffffc72b534fb8ff10ac720b926e8f2ef053341f69f",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q042.json",
+      "sha256": "dcd64f3bc1f38796f8343a0ffc3dfb3dc649b1012f3cba7918e3876498a222f1",
+      "source_path": "evals/runs/tap-eval-001/cases/q042/evidence.json",
+      "source_sha256": "fa87dbc8a073077c58143a0d434d9815595e958409145a2bae1ec71f6073e9b4",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q043.md",
+      "sha256": "c9eb266550cca637d257e41f11d948951672c7d6dcb1faac411c4175813565fe",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q043.md",
+      "source_sha256": "c9eb266550cca637d257e41f11d948951672c7d6dcb1faac411c4175813565fe",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q043.md",
+      "sha256": "a409daadef207c132568675e36c4bfa795075db26c0dd4250a79bab20a302e3f",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q043.md",
+      "source_sha256": "a409daadef207c132568675e36c4bfa795075db26c0dd4250a79bab20a302e3f",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q043.json",
+      "sha256": "8c593f1f3c998622456241184a832b247a081278e4b4caffefc9f830d625d793",
+      "source_path": "evals/grades/tap-eval-001/automated/q043.json",
+      "source_sha256": "098d11ffbc37fca93a1b99fd69961e73177463695fdf3884e5edef0a86059403",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q043.json",
+      "sha256": "48d755b2ebab9cd904dc566cddc4ea4fecb4aca03d1b36912f623f981489ef4c",
+      "source_path": "evals/runs/tap-eval-001/cases/q043/terminal.json",
+      "source_sha256": "dabd85d146c88c721665aafc84e450b3737a94f78df614b22948929f1472dca5",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q043.json",
+      "sha256": "dba0b54e92f8b59eb087b9e8b7a043e82a93dfef314b1a7625b1796ffd5a17be",
+      "source_path": "evals/runs/tap-eval-001/cases/q043/evidence.json",
+      "source_sha256": "df93351a9e97cbb508b18513b00ccfc480c83c9cdaf6daaeaa5c04d1d2b02658",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q044.md",
+      "sha256": "fb56616f9f37a3a67caf1378ac8f0cb8b853bef98f3d9bbbf0622ffdec68a6b6",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q044.md",
+      "source_sha256": "fb56616f9f37a3a67caf1378ac8f0cb8b853bef98f3d9bbbf0622ffdec68a6b6",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q044.md",
+      "sha256": "df6c6eaaf9c819f06f3387fe9edd44a86301917ff624dd04ae9910cd98090cd4",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q044.md",
+      "source_sha256": "df6c6eaaf9c819f06f3387fe9edd44a86301917ff624dd04ae9910cd98090cd4",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q044.json",
+      "sha256": "2e3434b30fd3b03c5ea3c68ad41242771f4badfb5e02d011af69f7f7ed99cfd8",
+      "source_path": "evals/grades/tap-eval-001/automated/q044.json",
+      "source_sha256": "1122556ed72cfd579c6697be040ae224ef640710c657b69918b139988e8304ba",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q044.json",
+      "sha256": "4d47cf34e3b72a697d60f83fce2c4d2e71287bfdcf4c21a04ac2ecb245c752e6",
+      "source_path": "evals/runs/tap-eval-001/cases/q044/terminal.json",
+      "source_sha256": "d2813f9bc419bdfb8c393ef664f90f17496739dd41a7d80369ae0210bbf9a096",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q044.json",
+      "sha256": "7b87a24d3dc39adc13a4da0d74b0879ab2d1350fea7f96746e7975fc43c1079c",
+      "source_path": "evals/runs/tap-eval-001/cases/q044/evidence.json",
+      "source_sha256": "0ee725f62d3e12b00e695a2846c7792c0a01d0020090e9d6e29de3d722a101c0",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q045.md",
+      "sha256": "3e950b49b2abebfd31103df4499d68ba0159315aab7cfbe3af1d11e3abcc8bae",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q045.md",
+      "source_sha256": "3e950b49b2abebfd31103df4499d68ba0159315aab7cfbe3af1d11e3abcc8bae",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q045.md",
+      "sha256": "a2a79342eda54204488a2a727a3e1147e1d24984f0b3e402c6b3020b2eb50dac",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q045.md",
+      "source_sha256": "a2a79342eda54204488a2a727a3e1147e1d24984f0b3e402c6b3020b2eb50dac",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q045.json",
+      "sha256": "85c15840a9993c483d99efdcd8229247aaf22e287b929a6837afa37c95227c73",
+      "source_path": "evals/grades/tap-eval-001/automated/q045.json",
+      "source_sha256": "2517634bcc84d7a728f9ddf9a2d32bdd9e35c16b4544fc5b19466094af23625a",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q045.json",
+      "sha256": "c8ac54cfae0116b74d8efe2a27ccfb9be9d75981391ce564ef656f3b69159b71",
+      "source_path": "evals/runs/tap-eval-001/cases/q045/terminal.json",
+      "source_sha256": "0b8f6761a55649b67e2f4e153d8a7ca7c96b2a1206c880d11a8929a245f8e7db",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q045.json",
+      "sha256": "f798159ccb969ddf54dc81e2ea7090818ea647e0e05c6398ed97015bb4fe29ef",
+      "source_path": "evals/runs/tap-eval-001/cases/q045/evidence.json",
+      "source_sha256": "b2013eff7fa3ffe254d1573f9a93551a7e220e159fa145f238187f23dc6d605f",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q046.md",
+      "sha256": "200acb4b2673a78062c98b549950fdbaf9d532b3d5ac46c42d7ca14648478233",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q046.md",
+      "source_sha256": "200acb4b2673a78062c98b549950fdbaf9d532b3d5ac46c42d7ca14648478233",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q046.md",
+      "sha256": "cd6e6cb0d71d1cd406e3bc0b533ac127b15ddd4b51dc4ccd5b6d1a347eaa50e1",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q046.md",
+      "source_sha256": "cd6e6cb0d71d1cd406e3bc0b533ac127b15ddd4b51dc4ccd5b6d1a347eaa50e1",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q046.json",
+      "sha256": "8c0c03b98a720e7a088a6e57a2a578665e14f7bfd8f3c23039c0b67cffbf4baa",
+      "source_path": "evals/grades/tap-eval-001/automated/q046.json",
+      "source_sha256": "50c985e1f6fd65db1af1ad69b68465a94812714c6ff88bc12bffad63c1061ee8",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q046.json",
+      "sha256": "d4110df34ce6d5005139f806c14c74116a85d865daeef0bfaa0bfdb3a83054d2",
+      "source_path": "evals/runs/tap-eval-001/cases/q046/terminal.json",
+      "source_sha256": "920c1d3388ce194138461dfae45cfad15f03d0b34b25abc0054dae832e81993e",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q046.json",
+      "sha256": "770ed89e1211c0f7fa1dcf5b8f2d45be8b0c63e131d5c2069244ab3f57fa2773",
+      "source_path": "evals/runs/tap-eval-001/cases/q046/evidence.json",
+      "source_sha256": "b87ceb4cc0a32d78a17f82b0fa02d4ce67c9d3f246b6d7509f566d65909dce70",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q047.md",
+      "sha256": "468e6070350b0d37774a0280ca91af0c4b5c3e0972f30834e64d0f80f4a54676",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q047.md",
+      "source_sha256": "468e6070350b0d37774a0280ca91af0c4b5c3e0972f30834e64d0f80f4a54676",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q047.md",
+      "sha256": "5330d1ae93611ad477a58d6a4cd7f1a1fc8dd34fc20d98c41eb66ad8dcf7b439",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q047.md",
+      "source_sha256": "5330d1ae93611ad477a58d6a4cd7f1a1fc8dd34fc20d98c41eb66ad8dcf7b439",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q047.json",
+      "sha256": "60b419ea60757c3e11e5def942d63e2374480996fd92c9a1948551282435e59b",
+      "source_path": "evals/grades/tap-eval-001/automated/q047.json",
+      "source_sha256": "cc985315c22a744c172d68cb1dc2c46dacb8dbb113357bd5e95ea38e215aaf22",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q047.json",
+      "sha256": "8921e386f27ff2334c6d65ffb4b9f4e19b484726d07f07cf143f0388f36422ba",
+      "source_path": "evals/runs/tap-eval-001/cases/q047/terminal.json",
+      "source_sha256": "d85deaa7a4fe35e0e70068daf38ab8658c03b82f9761576ce40c18520d9b7689",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q047.json",
+      "sha256": "862954f0ffe44432c4fc8e3df1b2727afa865da6d8fd158d5a54d124dba22266",
+      "source_path": "evals/runs/tap-eval-001/cases/q047/evidence.json",
+      "source_sha256": "c1083314559ff04b510e9a16dc9271e897cbafd275449afc61983129ed840c7a",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q048.md",
+      "sha256": "72e1e068cd1308824c9b42c1031f6edcc0b7d690d69b7c698a0dfdd3f9621081",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q048.md",
+      "source_sha256": "72e1e068cd1308824c9b42c1031f6edcc0b7d690d69b7c698a0dfdd3f9621081",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q048.md",
+      "sha256": "214e3788d6fd67a895607551aa4d3de27d67ce596a2de88b97e7a463732cf4d5",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q048.md",
+      "source_sha256": "214e3788d6fd67a895607551aa4d3de27d67ce596a2de88b97e7a463732cf4d5",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q048.json",
+      "sha256": "eab0da6f248932f0ac849a927c35ec84d37157ccc19e38d2c86795929bba7154",
+      "source_path": "evals/grades/tap-eval-001/automated/q048.json",
+      "source_sha256": "f058469034afe54fa732d06fee203909429a4c1f691dfc2d2e67d209da6f3081",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q048.json",
+      "sha256": "7894130089581127b1121d714d199e013420c1c7cd763dd0b33ae3391a4b0033",
+      "source_path": "evals/runs/tap-eval-001/cases/q048/terminal.json",
+      "source_sha256": "abdc63166ed2e81d23976992946054747c25a181742b950038dc34efe192d27e",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q048.json",
+      "sha256": "a0bde0afa52cd811ea952275f24cde554e43c8afd7268697a40a2258a49401f6",
+      "source_path": "evals/runs/tap-eval-001/cases/q048/evidence.json",
+      "source_sha256": "8a8816ecfe6f08e8a9359baa9446db60187389014f1526698c3c28b0d3a0a569",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q049.md",
+      "sha256": "ce5bd34bff946f198f15803ee0a712f5d8bb27b3695565658c0ca6f0c8fb7575",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q049.md",
+      "source_sha256": "ce5bd34bff946f198f15803ee0a712f5d8bb27b3695565658c0ca6f0c8fb7575",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q049.md",
+      "sha256": "19adb98a2a2125155a88cd490b718cc1185a52232c8681c472587f34b3b1250b",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q049.md",
+      "source_sha256": "19adb98a2a2125155a88cd490b718cc1185a52232c8681c472587f34b3b1250b",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q049.json",
+      "sha256": "e1ba28df26b334e43266f824e6e87af52b452f63b3349036b17ab8cae5cdbd98",
+      "source_path": "evals/grades/tap-eval-001/automated/q049.json",
+      "source_sha256": "818219dd53e4c4c4a748bdb01e44b4d4e3d196dcfbdb2a69db04d82a26f49760",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q049.json",
+      "sha256": "23fdfbf257046afe476b6593517f590f54532d726674a7fa17274c4b8ddfb3c0",
+      "source_path": "evals/runs/tap-eval-001/cases/q049/terminal.json",
+      "source_sha256": "c9cbdd44f097813fb7c17d643b416729be3459bc551f8bd3be2c00ed316b7b7b",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q049.json",
+      "sha256": "f9c674866b2b889c8aceeae1829df11c4dca6cfdd2b9811cf1b8c2f1f3ab87c8",
+      "source_path": "evals/runs/tap-eval-001/cases/q049/evidence.json",
+      "source_sha256": "89314229134fa0baafb3c0a5443176bd7dad32f4158f9179f8f7af4bc6e462de",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "agent-answer/q050.md",
+      "sha256": "0d195e4145a8fc0a7e78fe6d58d28d4013b210ffebf68ed7c357a8374ba6bd76",
+      "source_path": "evals/runs/tap-eval-001/agent-answer/q050.md",
+      "source_sha256": "0d195e4145a8fc0a7e78fe6d58d28d4013b210ffebf68ed7c357a8374ba6bd76",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "claude-answer/q050.md",
+      "sha256": "945b52393a0dd047cc87ca1be6a76e88e2256199bf5f65f6b45b9aecc394675c",
+      "source_path": "evals/runs/tap-eval-001/claude-answer/q050.md",
+      "source_sha256": "945b52393a0dd047cc87ca1be6a76e88e2256199bf5f65f6b45b9aecc394675c",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "grades/q050.json",
+      "sha256": "62671b9aa6cb924ed8ce9112553441c8be6bd44f251022c768e8d33e4af097cd",
+      "source_path": "evals/grades/tap-eval-001/automated/q050.json",
+      "source_sha256": "6414849d908289be9a9c4e222fe8483b8cbbd9011784ea431ef8d6916d3de056",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "execution/q050.json",
+      "sha256": "eef3a18a91264161303d171d70cbdfcf864b14bf34e59d6f137aa742768da7af",
+      "source_path": "evals/runs/tap-eval-001/cases/q050/terminal.json",
+      "source_sha256": "797a20086d0340ad848826d3d55a1e155923154740c273cc11728c70dec84d49",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "data-provenance/q050.json",
+      "sha256": "d84009c0f571b1d085b6d58bb0846696cd020a15b0f09c7a56751ccdcb7eb6d3",
+      "source_path": "evals/runs/tap-eval-001/cases/q050/evidence.json",
+      "source_sha256": "bcb909bbfae7ffddf4f09072edac92b65ca0590f2e34890b0067414f5ccb63fc",
+      "transformation": "selected fields; see README"
+    },
+    {
+      "path": "adjudications/ai-q001.json",
+      "sha256": "2272d78e98822989cfc28c11318d63e6feb6e4fe03eef8b51bed173ea841a048",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q001.json",
+      "source_sha256": "2272d78e98822989cfc28c11318d63e6feb6e4fe03eef8b51bed173ea841a048",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q005.json",
+      "sha256": "bce7c15be1f5436dd8e08fa5ade041ff8bcbf29e1073e7f9d017fec1600d802e",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q005.json",
+      "source_sha256": "bce7c15be1f5436dd8e08fa5ade041ff8bcbf29e1073e7f9d017fec1600d802e",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q011.json",
+      "sha256": "1f977d2a313d56a92ee2168a0a76df65233ac0a8134bd746bfab80ee6f3e51d8",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q011.json",
+      "source_sha256": "1f977d2a313d56a92ee2168a0a76df65233ac0a8134bd746bfab80ee6f3e51d8",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q015.json",
+      "sha256": "5eef3185f7dfd15d6eec1a2ae451f310833a1a601a71fd5e17c1599cea0507fb",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q015.json",
+      "source_sha256": "5eef3185f7dfd15d6eec1a2ae451f310833a1a601a71fd5e17c1599cea0507fb",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q021.json",
+      "sha256": "0e2aeddfa72c78333bee0f1eb3c32053ce149a788243a5f969ec620cfefcc1a9",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q021.json",
+      "source_sha256": "0e2aeddfa72c78333bee0f1eb3c32053ce149a788243a5f969ec620cfefcc1a9",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q022.json",
+      "sha256": "ede10fa4b4ae367a790cf09325f56097d487c3a8ceb5c9d53b92bfed7e7f3376",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q022.json",
+      "source_sha256": "ede10fa4b4ae367a790cf09325f56097d487c3a8ceb5c9d53b92bfed7e7f3376",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q023.json",
+      "sha256": "b4d3041671455fb38db8ea688427d5363e7135b344a9596e68448975d33cd9a1",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q023.json",
+      "source_sha256": "b4d3041671455fb38db8ea688427d5363e7135b344a9596e68448975d33cd9a1",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q028.json",
+      "sha256": "a59b4935aff188847aefaf5fdaaa68bc4660a04cef65e215a8e5b4808d71f1c4",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q028.json",
+      "source_sha256": "a59b4935aff188847aefaf5fdaaa68bc4660a04cef65e215a8e5b4808d71f1c4",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q029.json",
+      "sha256": "3b6e87b607e997dba6e23398af9bd8da811dfafc0ff34ceaeb247192f10a7ed6",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q029.json",
+      "source_sha256": "3b6e87b607e997dba6e23398af9bd8da811dfafc0ff34ceaeb247192f10a7ed6",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q038.json",
+      "sha256": "31f5a7b464724eb62c34c2f85d1098b9e26d5c96bd7a950401aa6be4ae531ac1",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q038.json",
+      "source_sha256": "31f5a7b464724eb62c34c2f85d1098b9e26d5c96bd7a950401aa6be4ae531ac1",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "adjudications/ai-q045.json",
+      "sha256": "c88fd31d7ce2a737b8ef78387c3ee01405cee6b60d33168fc7bc8bcedf7200e8",
+      "source_path": "evals/grades/tap-eval-001/adjudications/ai-q045.json",
+      "source_sha256": "c88fd31d7ce2a737b8ef78387c3ee01405cee6b60d33168fc7bc8bcedf7200e8",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "reviews/adjudication-a.md",
+      "sha256": "9ce29852b00c8702cf3a6ebb56602f9af7f3b235e0fd22ca28de5e10bb8824f0",
+      "source_path": "evals/runs/tap-eval-001/reports/adjudication-a.md",
+      "source_sha256": "9ce29852b00c8702cf3a6ebb56602f9af7f3b235e0fd22ca28de5e10bb8824f0",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "reviews/adjudication-b.md",
+      "sha256": "5e2f71020b45df305db2e6c54368322f1b4d2c6c5e24d8b60f1a337dee405705",
+      "source_path": "evals/runs/tap-eval-001/reports/adjudication-b.md",
+      "source_sha256": "5e2f71020b45df305db2e6c54368322f1b4d2c6c5e24d8b60f1a337dee405705",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "reviews/failed-case-review.md",
+      "sha256": "ea3332243eae290d485a2db2cf0c201d3357217d86b424ec4a2673a01ca02d45",
+      "source_path": "evals/runs/tap-eval-001/reports/failed-case-review.md",
+      "source_sha256": "ea3332243eae290d485a2db2cf0c201d3357217d86b424ec4a2673a01ca02d45",
+      "transformation": "unchanged"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "f69916c2e07be417b160ca45f0276250dd7bdc679b9f775dc64a9899051b3110",
+      "source_path": "evals/runs/tap-eval-001/reports/benchmark.json",
+      "source_sha256": "bb5f9bdd6b08bc7d4f689503340127a780b93ceeaffd47cfc0a791f7c3eb3994",
+      "transformation": "selected fields; see README"
+    }
+  ]
+}

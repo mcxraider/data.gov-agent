@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "question_id": "q005",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "18ac5dc4f00b03553ae1f855317595dbb25d4f99a9f1cf461784d81d535506e6"
+  },
+  "corrected_label": "pass",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Pass: independent live retrieval of the dataset actually cited by Hermes reproduces all 13 annual figures and the exact FY2008–FY2020 sum of 211,445. The decisive FY2020 value of 8,234 is independently corroborated by HDB’s own annual report, explicitly excluding DBSS; it consists of 7,117 BTO, 810 SERS and 307 rental flats. The reference’s town-level/cumulative discrepancies do not invalidate the directly published national completion flow.",
+  "evidence": [
+    "Official dataset https://data.gov.sg/datasets/d_582672d2f972194786d01efe151892b7/view; live datagov.fetch_rows called inside the existing datagov-mcp container on 2026-10-29, filtered type=HDB Flats, status=Completed, 2008<=financial_year<=2020. Values by year: 1769,7050,11888,17947,11541,16881,26723,23716,25530,31325,15748,13093,8234; sum=211445. Retained cache independently returns identical rows, SHA256 57e30a5cede40b6ea05ffc344606626e239e47c6bfa9b38aee4fbb43f5dd5bbb, matching cases/q005/evidence.json.",
+    "HDB Annual Report 2020/21, narrative printed page 15: https://assets.hdb.gov.sg/about-us/news-and-publications/annual-report/2021/assets/ebooks/annual-report-2021.pdf. Reports 8,234 flats completed: 7,117 BTO, 810 SERS, 307 rental. HDB statistical highlights https://assets.hdb.gov.sg/about-us/news-and-publications/annual-report/2021/assets/ebooks/key-statistics.pdf gives 8,234 residential completions and footnote @ excludes DBSS.",
+    "The national dataset column legend identifies Completed as units completed within the financial year, so summing annual flow rows rather than differencing cumulative stock is appropriate. HDB Flats and DBSS are separate type rows; the annual report independently resolves the FY2020 exclusion."
+  ],
+  "reviewer": "Codex AI adjudicator (review_a)",
+  "reviewed_at": "2026-10-29T07:45:04+00:00",
+  "input_hashes": {
+    "answer_sha256": "c19f4184e9a76a8d6b009b79d294874f3375db72041e112eac9efb1758f0792b",
+    "reference_sha256": "2042821198f99c28f7cda9f727b063787f84cc8ee212616b05c5b8ace6d574df"
+  },
+  "reference_correction": "For the national annual-completions series actually cited by Hermes, FY2020 is 8,234 and FY2008–FY2020 sums to 211,445. The reference’s primary town-series sum of 210,665 and FY2020=7,454 should not be treated as the sole truth; its cumulative difference of 8,233 is not the direct flow. HDB’s annual report corroborates the 8,234 flow. The underlying cause of inconsistent town/cumulative datasets is not established here."
+}

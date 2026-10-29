@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "question_id": "q038",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "48009d182778c74fc03f8f3f1354c858b681314c7dab54c1793a5b39ebcccd7d"
+  },
+  "corrected_label": "fail",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Fail upheld: the response neither identifies the leading town nor gives its average. The official HDB Property Information page contains Residential, Bldg Contract Town and Total Dwelling Units columns, so a suitable source exists and the claim that the needed dataset could not be located reflects a retrieval miss. This review does not independently recompute the reference value 151.9 or prove cache completeness; neither is necessary to establish that Hermes omitted the required answer.",
+  "evidence": [
+    "https://data.gov.sg/datasets/d_17f5382f26140b1fdae0ba2ef6239d2f/view — official HDB schema includes required residential, town and units columns.",
+    "agent-answer/q038.md asks for a dataset link and supplies only a formula."
+  ],
+  "reviewer": "Codex AI adjudicator (root)",
+  "reviewed_at": "2026-10-29T07:42:53+00:00",
+  "input_hashes": {
+    "answer_sha256": "456b475a33f2200a80962a3836347c777f44d2d66397f219c3c5dc508740b833",
+    "reference_sha256": "9f1dd6bb70d3226b0f0ae4087c8b5e17b98e235b01ce3ccb51110bed98a0e301"
+  },
+  "reference_correction": null
+}

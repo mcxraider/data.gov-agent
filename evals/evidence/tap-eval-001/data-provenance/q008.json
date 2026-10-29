@@ -1,0 +1,46 @@
+{
+  "question_id": "q008",
+  "answer_dataset_ids": [
+    "d_75248cf2fbf340de6a746dc91ec9223c"
+  ],
+  "datasets": {
+    "d_120bba76c28dd4706e0cf85693827e64": {
+      "cache": null
+    },
+    "d_1e8c9a3f599bca92c76bdb7d8a52a79a": {
+      "cache": null
+    },
+    "d_25143d3091b8d911193044d8c6d3d526": {
+      "cache": null
+    },
+    "d_2ca29f673b89e0cfddbb7c74516fa4d3": {
+      "cache": null
+    },
+    "d_3136f317a1f282a33fe7a2f6a907c047": {
+      "cache": null
+    },
+    "d_34dc2eb007a14ef406474abfb43c8671": {
+      "cache": null
+    },
+    "d_6877490600b1cc6c4dba2f692b8ddabb": {
+      "cache": null
+    },
+    "d_75248cf2fbf340de6a746dc91ec9223c": {
+      "cache": "v2/d_75248cf2fbf340de6a746dc91ec9223c.parquet",
+      "bytes": 1237,
+      "mtime": 1793070443.4410076,
+      "sha256": "da6f807f27cdbfa152ef0517307f62dbe9382a084358ae34f175d5d4c8e4d802"
+    },
+    "d_ba615ec4cc5d9f5b7800ad82057f36f1": {
+      "cache": "v2/d_ba615ec4cc5d9f5b7800ad82057f36f1.parquet",
+      "bytes": 6933,
+      "mtime": 1793070433.8734446,
+      "sha256": "8a46783b962404047b3cc5c6fc22338c455bb5f95bda084acfee18ad7141d371"
+    },
+    "d_d6921f812624c2b1bb1d68269354dc71": {
+      "cache": null
+    }
+  },
+  "elapsed_seconds": 31.916,
+  "complete": true
+}

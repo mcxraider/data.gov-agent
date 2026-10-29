@@ -1,0 +1,69 @@
+{
+  "automated": {
+    "adjudicated": {
+      "pass": 45,
+      "fail": 5,
+      "needs_review": 0,
+      "unjudged": 0,
+      "assigned": 50,
+      "pass_rate": 0.9
+    },
+    "original": {
+      "pass": 39,
+      "fail": 5,
+      "needs_review": 6,
+      "unjudged": 0,
+      "assigned": 50,
+      "pass_rate": 0.78
+    },
+    "by_status": {
+      "graded": 50,
+      "not_submitted": 0,
+      "grading_error": 0,
+      "stale": 0,
+      "missing": 0
+    }
+  },
+  "execution": {
+    "completed": 50,
+    "execution_failure": 0,
+    "timeout": 0,
+    "infrastructure_failure": 0,
+    "unresolved": 0,
+    "missing": 0,
+    "assigned": 50,
+    "completion_rate": 1.0
+  },
+  "latency": {
+    "measured_cases": 50,
+    "median_seconds": 53.3,
+    "max_seconds": 166.8
+  },
+  "adjudication_files": [
+    "ai-q001.json",
+    "ai-q005.json",
+    "ai-q011.json",
+    "ai-q015.json",
+    "ai-q021.json",
+    "ai-q022.json",
+    "ai-q023.json",
+    "ai-q028.json",
+    "ai-q029.json",
+    "ai-q038.json",
+    "ai-q045.json"
+  ],
+  "draft": false,
+  "provenance": {
+    "repository_commit": "70da0d7477140d501b3a4ba8ef9918ea1b0b5a4f",
+    "working_tree_was_dirty": true,
+    "frozen_hashes": {
+      "experiment.json": "3c75610ba985202b630951eaf2dc219e056e268bd8f147b09be07cc445114ef7",
+      "grader.md": "35a27446718ae07974cc78efee0d3f541b923a5938f2e7076f73435bf022b5db",
+      "methodology.md": "222643938fa2e90a917befa89ce9e6dc649235694ded794c747b2945d9666efe",
+      "provenance.json": "70d6dfd23a9e377d4309db6582942496b2bf9cb3fc67383c28e058ae72536749",
+      "questions.json": "7df74033362b42d3fb4c3ef68a73c35931830cee1aa2df41c76462c0ada99f12",
+      "source-questions.json": "b977f142b2663c6d43c5fee26ae9d11e9017f5e2d9a9c643f50cc61bdf9a9244",
+      "split.json": "c87fc9620289b0438c9bd6c8a48861db4a1dfd8da80e1bfe16b4ed505cf39013"
+    }
+  }
+}

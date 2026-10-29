@@ -1,0 +1,78 @@
+{
+  "question_id": "q001",
+  "answer_dataset_ids": [
+    "d_17f5382f26140b1fdae0ba2ef6239d2f",
+    "d_7f243956483d5901f237e6f87b096636",
+    "d_c6edbb9c9c3ed1642a89e7515a6baca7"
+  ],
+  "datasets": {
+    "d_17f5382f26140b1fdae0ba2ef6239d2f": {
+      "cache": "v2/d_17f5382f26140b1fdae0ba2ef6239d2f.parquet",
+      "bytes": 162142,
+      "mtime": 1793005153.8889596,
+      "sha256": "0dfe999cf3348eef7864e375551f675b84ca621dc469bed785de879fde34e0c1"
+    },
+    "d_1a5bb230195b27f5982682d4bb66bcb0": {
+      "cache": null
+    },
+    "d_26bcaadd552d0b77bb13ea9c671bac6b": {
+      "cache": null
+    },
+    "d_307210f9b1557b86752229b499046726": {
+      "cache": null
+    },
+    "d_5232a4da63a47af020617483693d5195": {
+      "cache": null
+    },
+    "d_5f446ba7edac1ef0e606195606a41a6a": {
+      "cache": null
+    },
+    "d_75248cf2fbf340de6a746dc91ec9223c": {
+      "cache": "v2/d_75248cf2fbf340de6a746dc91ec9223c.parquet",
+      "bytes": 1237,
+      "mtime": 1793070443.4410076,
+      "sha256": "da6f807f27cdbfa152ef0517307f62dbe9382a084358ae34f175d5d4c8e4d802"
+    },
+    "d_7f243956483d5901f237e6f87b096636": {
+      "cache": null
+    },
+    "d_88e252fe9febb6cf122a24f9193f1138": {
+      "cache": null
+    },
+    "d_995d47e4632e72e4f0a589ed5e51bd36": {
+      "cache": null
+    },
+    "d_9c6271959306ec3d2726f1fc296794e8": {
+      "cache": null
+    },
+    "d_a24664d0ad7d21edfc7245e0195d7503": {
+      "cache": null
+    },
+    "d_ae8f6f7e9184361a187dd335fa04b684": {
+      "cache": null
+    },
+    "d_c24f6b8078ee721f7191906ca1b3a367": {
+      "cache": null
+    },
+    "d_c5f8097e161feac48fd76a8577844fc9": {
+      "cache": null
+    },
+    "d_c6edbb9c9c3ed1642a89e7515a6baca7": {
+      "cache": null
+    },
+    "d_c95c9a544fd3ac3a3a3e0945c8c56c4b": {
+      "cache": null
+    },
+    "d_c99a6b0384bcfc0d7f7a175da170f7ca": {
+      "cache": null
+    },
+    "d_cb55223f678fb7702181fc95c587e03f": {
+      "cache": null
+    },
+    "d_fcfc5a44d2e3d783b895f4b4016b84d9": {
+      "cache": null
+    }
+  },
+  "elapsed_seconds": 66.116,
+  "complete": true
+}

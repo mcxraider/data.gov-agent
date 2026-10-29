@@ -2,7 +2,9 @@
 
 Implements `methodology.md`. Python only; one Hermes run per question, 50 AI-graded
 cases, an offline benchmark at the end. Everything under `inputs/`, `claude-answer/`,
-`agent-answer/`, `runs/` and `grades/` is local and gitignored.
+`agent-answer/`, `runs/` and `grades/` is local and gitignored. The completed experiment’s
+[sanitised evidence snapshot](evidence/tap-eval-001/README.md) is published separately, including
+an offline verifier; see the [benchmark report](benchmark-report.md) for results.
 
 ## Published result
 

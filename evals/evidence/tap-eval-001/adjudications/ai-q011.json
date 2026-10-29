@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "question_id": "q011",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "0a4f481fe137ea539de5dd1f26f3160fd45d7c2b87986b82734ed9bafdd330f9"
+  },
+  "corrected_label": "pass",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Pass for text: the disputed figures are correct for the explicitly disclosed 26 October snapshot. Recomputed hash-matched retained cache gives November 2021 median S$340,000 and October 2026 median S$415,000 from 27 transactions. A fresh official download reproduces the reference’s 37 transactions/S$425,000; multiset comparison identifies exactly ten additional October transactions and no removed or changed prior rows. The frozen 60-month coverage is met, monthly medians are valid, and Hermes clearly warns that October is incomplete and identifies its snapshot date; chart pixels remain ungraded.",
+  "evidence": [
+    "Official source https://data.gov.sg/datasets/d_8b84c4ee58e3cfc0ece0d773c8ca6abc/view identifies registration-date coverage Jan2017–Oct2026 and daily updates. The publication excludes non-full-market transactions as described in the answer.",
+    "Retained data/cache/parquet/v2/d_8b84c4ee58e3cfc0ece0d773c8ca6abc.parquet SHA256 f4acd59d1bfd719ae1a5bb7905d1941629693d4702fec628ad910cacf764c31d matches cases/q011/evidence.json. Original transcript load_dataset result records cachedAt=2026-10-26T10:16:39+00:00, 243500 total rows. Independent DuckDB grouping over town=ANG MO KIO, flat_type=3 ROOM, months2021-11..2026-10 gives 2585 rows, Nov2021=43/340000, Oct2026=27/415000 and all 60 months present.",
+    "2026-10-29 live bulk download via existing datagov.download_dataset, temporary CSV only (shared cache unchanged): same filter gives2595 rows and Oct2026=37/425000. Full-column string-row multiset comparison against retained cache: added10, removed0; all additions are2026-10. Added prices=[388000,395000,408000,410888,458000,470000,473888,480000,700000,770000]. Every selected row outside October is unchanged. This independently explains the complete numerical disagreement.",
+    "Frozen q011 defines last five years as60 months ending latest available month as of2026-10-28, roughly Nov2021–Oct2026. The answer uses exactly that period and labels the cache date and partial month. This verdict accepts a transparently dated snapshot, not a claim that the cache is current as of reference generation."
+  ],
+  "reviewer": "Codex AI adjudicator (review_a)",
+  "reviewed_at": "2026-10-29T07:45:04+00:00",
+  "input_hashes": {
+    "answer_sha256": "9b7e3ebdfebd649ea452cc4707a7cbd391927ab32a726bd33dfb516a7a0514d4",
+    "reference_sha256": "0bb0e4d8016e1d2ed3b2cfe1f441c70f67db5d40e680bcaaebc746337b95565f"
+  },
+  "reference_correction": "No correction to the reference’s 29 October October count/median is needed: live data independently reproduces37/S$425,000. The correction is to comparison provenance: those newer figures cannot disprove the disclosed 26 October27/S$415,000 snapshot; ten added transactions explain the gap exactly. Both original answer and reference remain unchanged."
+}

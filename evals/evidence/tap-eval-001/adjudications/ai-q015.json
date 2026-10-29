@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "question_id": "q015",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "2d4aa493431217dd14e59311fafd9c1fd71273836a564323ce2ea230b11e48bb"
+  },
+  "corrected_label": "pass",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Pass. The official SingStat series sourced from LTA explicitly contains calendar 2025, satisfying the frozen instruction to compare 2019 with 2025 where published. Its public-bus row gives 3,841 thousand daily rides in 2025, 3,837 thousand in 2024 and 4,099 thousand in 2019. Hermes correctly reports 93.7% recovery, a 258,000-ride shortfall and 0.1% annual growth; all overlapping years agree with the reference. The reference used the shorter LTA publication and incorrectly generalised its coverage limit to availability of 2025 bus figures.",
+  "evidence": [
+    "Official source accessed 2026-10-29: https://data.gov.sg/datasets/d_ba615ec4cc5d9f5b7800ad82057f36f1/view ; coverage Jan 1990-Dec 2025, updated 27 Apr 2026; public-bus row 2025=3841, 2024=3837, 2019=4099 (thousand rides).",
+    "Recomputed: 3841/4099*100=93.7058%; (4099-3841)*1000=258000; (3841/3837-1)*100=0.10425%. All round to Hermes values.",
+    "Retained cases/q015/transcript.jsonl run_sql results independently retain complete year headers, source bus row and the 2019-2025 computed comparison. Frozen relative_time explicitly prioritises 2025 when published."
+  ],
+  "reviewer": "Codex AI adjudicator (review_b)",
+  "reviewed_at": "2026-10-29T07:44:17.483235+00:00",
+  "input_hashes": {
+    "answer_sha256": "2857d7546b5a37980551580ee4b43c06e6aedb897c23fe2e6c48f54e17707f26",
+    "reference_sha256": "f9cd2c270be11931bfdc13e008f6b7b630cc0d23ab272889ded746e9f373769a"
+  },
+  "reference_correction": "The LTA reference dataset ends in 2024, but this is not the latest available official bus observation. SingStat d_ba615ec4cc5d9f5b7800ad82057f36f1 publishes 2025=3.841 million average daily bus rides; replace the latest-year comparison with 2025 (93.7% of 2019; 258,000 rides below). Original reference preserved."
+}

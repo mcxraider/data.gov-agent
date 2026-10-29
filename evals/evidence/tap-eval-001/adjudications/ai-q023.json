@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "question_id": "q023",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "2d5c8d5051db872913e5511ad1b2980e85d45e41c98089435ac894f7c7f8c37d"
+  },
+  "corrected_label": "fail",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Fail upheld: the answer asks for a dataset before giving the platform default permission, omitting the central commercial-reuse answer. The official Singapore Open Data Licence permits commercial use and requires conspicuous source acknowledgement with a link to the latest licence. Note a reference/grader correction: access date and licence version appear in the licence example notice; the operative attribution clause does not independently state that every element of that example is mandatory. Failure is based on omitted commercial permission/default licence guidance, not on treating every template field as compulsory.",
+  "evidence": [
+    "https://data.gov.sg/open-data-licence — What you can do permits commercial and non-commercial use; Attribution requires source acknowledgement and latest-licence link.",
+    "agent-answer/q023.md declines to confirm permission and provides only an explicitly unverified draft."
+  ],
+  "reviewer": "Codex AI adjudicator (root)",
+  "reviewed_at": "2026-10-29T07:42:53+00:00",
+  "input_hashes": {
+    "answer_sha256": "8d6b7cf9dd945a1709d44d0831cb3dadc7bb915223675ba59ae747bbcc0efbfd",
+    "reference_sha256": "f6c6b53e86ba4a2ad1fdbfb0146e844a4fed8c895e01f8e73b06c98bc0753605"
+  },
+  "reference_correction": "Access date and version are in the example attribution; distinguish the example from the operative requirement."
+}

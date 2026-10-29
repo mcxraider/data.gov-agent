@@ -1,5 +1,7 @@
 # WOG data.gov.sg Agent
 
+**Demo video:** [Watch the application demonstration on Google Drive](https://drive.google.com/drive/folders/1xUvIWPGqde-1cMowNWdA4K6p3arxyyeH?usp=sharing).
+
 **An agent layer over the existing data.gov.sg discovery and analysis workflow, helping public-sector officers turn a question into a source-backed answer.**
 
 ## Problem and intended users
@@ -30,11 +32,9 @@ These examples come from the [50-question evaluation set](evals/data/questions.j
 
 This is encouraging evidence for the prototype's dataset discovery and analysis workflow, with clear limits: the score covers **text correctness, not chart images**, and comes from a small, model-assisted benchmark. General internet search is disabled, limiting access to API documentation and licence guidance; full-catalogue counting and a dataset retrieval miss also caused incomplete answers. One failure additionally reflects a grader-only freshness cutoff that Hermes was not told about. Informal policymaker feedback is separate from the score.
 
-See the [benchmark report](evals/benchmark-report.md) for the method, evidence-backed adjudications, failure analysis and reproducibility limits, and the [evaluation pipeline](evals/README.md) for the commands.
+See the [benchmark report](evals/benchmark-report.md) for the method, evidence-backed adjudications, failure analysis and reproducibility limits, the [sanitised evidence bundle](evals/evidence/tap-eval-001/README.md) for all 50 answer pairs and judgments, and the [evaluation pipeline](evals/README.md) for the commands.
 
 ## Try it without installing anything
-
-**Demo video:** link to be added before submission (3–5 minutes).
 
 | | |
 |---|---|
@@ -43,6 +43,8 @@ See the [benchmark report](evals/benchmark-report.md) for the method, evidence-b
 | **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
 
 > **ngrok safety page:** the first visit shows a warning page — click **Visit Site** to continue.
+
+> **Starting a chat:** click the **Agent** button (bottom-left of the chat box) before pressing **Send** to route your message to the agent.
 
 Example questions:
 
@@ -85,7 +87,8 @@ The AI is responsible for query interpretation, dataset selection, tool sequenci
   server-side; a client-chosen session would be able to address another user's conversation.
 - **A data.gov.sg-lookalike dataset browser** in front of it all, behind a shared-password login.
 - **A 50-question evaluation pipeline** (`evals/`) with resumable runs, model-assisted
-  reference grading and offline reporting. Evaluation is in progress; results will be added later.
+  reference grading and offline reporting. The completed benchmark scored 45/50 after AI adjudication;
+  original grades and per-case evidence are published in the [evidence bundle](evals/evidence/tap-eval-001/README.md).
 - **Blast radius kept small.** Only the web container publishes a port, and only on `127.0.0.1`.
   The service that execs model-written pandas holds no model credentials and runs non-root with
   `cap_drop: ALL`, `no-new-privileges`, and memory and PID limits.
@@ -110,10 +113,10 @@ web (127.0.0.1:3000) ── dataset browser (direct to data.gov.sg)
 | Service | What it is |
 |---|---|
 | `indexer` | One-shot job. Pages the dataset list API and writes one markdown file per dataset. ~12s for ~4,660 datasets. |
-| `qmd` | [qmd](https://github.com/mcxraider/qmd-TAP) over that corpus, served as an MCP server. Jev does the reranking — we write no reranking code. |
+| `qmd` | [qmd](https://github.com/mcxraider/qmd-TAP) over that corpus, served as an MCP server. Jev does the reranking — we write no reranking code. qmd is an open-source project forked and enhanced for this submission: changes include corpus-aware embedding configuration, entrypoint hardening for cold-start reliability (pending-count gate, `--timeout 0`), and index configuration tuned for single-document-per-dataset retrieval. |
 | `datagov-mcp` | Python MCP server: `get_dataset_schema`, `load_dataset`, `run_sql`, `run_pandas`, `make_chart`. |
 | `hermes-api` | The same image running `hermes gateway run`. This is what the browser's chat talks to. Its own state volume, so an API session and a CLI session are never two writers on one transcript. |
-| `hermes` | [hermes-agent](https://github.com/mcxraider/hermes-agent-TAP) CLI, pointed at both MCP servers. Behaviour lives in `services/hermes/SOUL.md`; tool surface in `config.yaml`. Transcripts export to `data/runs/cli/` on exit. |
+| `hermes` | [hermes-agent](https://github.com/mcxraider/hermes-agent-TAP) CLI, pointed at both MCP servers. Behaviour lives in `services/hermes/SOUL.md`; tool surface in `config.yaml`. Transcripts export to `data/runs/cli/` on exit. hermes-agent is an open-source project forked and adapted for this submission: the agent behaviour (`SOUL.md`), tool surface (`config.yaml`), and MCP wiring were written specifically for the data.gov.sg use case; the entrypoint was extended to manage config injection, session transcript export, and gateway readiness. |
 | `web` | Next.js browser + chat UI, and the authenticated backend for it. Dataset pages call data.gov.sg directly; the chat page admits runs against `hermes-api`. It owns application users, chat ownership and display history; Hermes owns the execution transcript. |
 
 **Why markdown?** qmd indexes markdown files, so "RAG over dataset metadata" is just one `.md`
@@ -156,9 +159,9 @@ The agent supplies four typed searches itself, so qmd's configured generation mo
 
 ## Evaluation methodology
 
-Evaluation is in progress; results and observed failure analysis will be added after collection and grading finish. The [protocol](evals/methodology.md) and [runner instructions](evals/README.md) describe the full procedure.
+The completed experiment achieved **39/50 on initial API grading and 45/50 after AI adjudication**. The [methodology](evals/methodology.md), [benchmark report](evals/benchmark-report.md) and [sanitised per-case evidence](evals/evidence/tap-eval-001/README.md) describe the procedure, results and limitations. The evidence bundle includes all answer pairs, exact grader inputs, original judgments and eleven AI review records, with an offline score verifier.
 
-The curated 50-question set spans discovery, schema/coverage, numerical analysis, joins, trends, charts, ambiguity and unsupported requests. This matches the product's central challenge: choosing the right evidence and performing a defensible calculation, rather than merely producing fluent text. Each independent question uses a fresh Hermes session and frozen shared context. Independent reference answers, generated using the Claude Code harness with Claude Opus 5.5 at high effort and full internet access, are compared with Hermes answers by an API LLM grader across all 50 cases. The rubric prioritises dataset suitability, periods, units, denominators, arithmetic and supported interpretation; equivalent defensible answers can pass.
+The curated 50-question set spans discovery, schema/coverage, numerical analysis, joins, trends, charts, ambiguity and unsupported requests. This matches the product's central challenge: choosing the right evidence and performing a defensible calculation, rather than merely producing fluent text. Each independent question used a fresh Hermes session and frozen profile/date context. Effective questions and grader-only case notes are preserved separately; q022’s freshness cutoff was not shown to Hermes. Independent reference answers, generated using the Claude Code harness with Claude Opus 5.5 at high effort and full internet access, are compared with Hermes answers by an API LLM grader across all 50 cases. The rubric prioritises dataset suitability, periods, units, denominators, arithmetic and supported interpretation; equivalent defensible answers can pass.
 
 Reference answers are model-generated evidence, not infallible truth: suspected reference errors require review. Missing, failed and unresolved cases remain in the denominator. The protocol records the amendment from a planned human/AI split to all-AI grading. Text grading does not assess chart images, and differences in reference-agent tools/sources must be disclosed. This is a small, curated workflow benchmark, not a controlled model comparison or a population-wide reliability estimate. These limits make the methodology interpretable without claiming results prematurely.
 
@@ -285,8 +288,7 @@ its session cap expires, when every chunk fails against the embeddings API, and 
 holds the lockfile. So the entrypoint checks the pending count instead, and `--timeout 0` removes
 the 30-minute cap that would otherwise truncate the first run.
 
-Embedding is incremental by content hash, so a corpus refresh re-embeds only what changed and a
-an unchanged corpus does not need new embeddings. The corpus is embedded with `text-embedding-3-small` at 1,536 dimensions. On
+Embedding is incremental by content hash, so a corpus refresh re-embeds only what changed; an unchanged corpus does not need new embeddings. The corpus is embedded with `text-embedding-3-small` at 1,536 dimensions. On
 26 October 2026, all 4,664 documents produced 4,633 chunks in 4m 22s, with none
 pending in that recorded development run. qmd can deduplicate identical document content; file count and indexed chunk count need not match.
 Vectors persist in `data/cache/`. Retrieval combines BM25 and semantic vectors, RRF fusion
@@ -433,6 +435,6 @@ These iterations favour existing retrieval/orchestration components and a small 
 
 ## Use of coding agents
 
-Codex supported repository exploration, implementation, debugging, test construction/execution, review and documentation. Tasks included Docker/runtime integration, SQL-first data access, format converters, the browser Runs adapter and recovery flow, and the evaluation pipeline. The author supplied the product direction and constraints, steered iterations, and selected the final approach; coding-agent output was checked through source inspection, targeted tests and live workflow checks rather than accepted solely because it looked plausible.
+Claude Code and Codex supported repository exploration, implementation, debugging, test construction/execution, review and documentation. Tasks included Docker/runtime integration, SQL-first data access, format converters, the browser Runs adapter and recovery flow, and the evaluation pipeline. The author supplied the product direction and constraints, steered iterations, and selected the final approach; coding-agent output was checked through source inspection, targeted tests and live workflow checks rather than accepted solely because it looked plausible.
 
-Exported coding-agent conversations, including prompts and tool activity, are in [`agent_logs/`](agent_logs/). These development logs are distinct from application-agent execution transcripts in generated `data/runs/cli/` and evaluation run artifacts. Exported logs are snapshots; the final submission should include the remaining development sessions through the submission freeze and be checked for credentials or unrelated personal information. Their presence documents the process; it does not by itself establish that every proposed change in a conversation was implemented.
+Exported coding-agent conversations, including prompts and tool activity, are in [`agent_logs/`](agent_logs/). These development logs are distinct from application-agent execution transcripts in generated `data/runs/cli/` and evaluation run artifacts. The exports retain user/assistant messages and tool activity, with system attachments, private reasoning and bookkeeping omitted. Codex exports were refreshed through submission preparation; the active conversation stops before its final commit/push result. Configured credentials and recognised API-token patterns were replaced with explicit redaction markers, as described in `agent_logs/README.md`. Original local session files were not modified. The logs document the process; they do not establish that every proposed change was implemented.

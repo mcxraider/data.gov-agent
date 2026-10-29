@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "question_id": "q001",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "69c8ab7d897830ddaab760f62457a0638e3bb65246dd4b7c94227285aa4726cb"
+  },
+  "corrected_label": "pass",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Pass: the decisive reference availability claim is false. HDB publishes the cited historical resident-age percentages by town/estate for 2013–2018. Together with block completion years this is a defensible historical study design; Hermes correctly discloses the age, geographic mapping and historical-inventory limitations. The frozen question does not require a current assessment or the reference’s particular Census approach.",
+  "evidence": [
+    "Official HDB dataset https://data.gov.sg/datasets/d_c6edbb9c9c3ed1642a89e7515a6baca7/view inspected 2026-10-29: 364 rows, coverage Jan 2013–Dec 2018, columns shs_year, town_estate, age_group, percentage. This directly verifies the disputed alternative and contradicts the reference’s categorical claim of unavailability.",
+    "Retained runs/tap-eval-001/cases/q001/transcript.jsonl contains the original successful get_dataset_schema result for the same dataset; Hermes did inspect its schema. Its answer pairs this with d_17f5382f26140b1fdae0ba2ef6239d2f and warns that town codes need validation and later/demolished blocks affect a historical comparison.",
+    "Frozen q001 asks which datasets would help; it has no additional expectations demanding Census snapshots or current resident-age coverage."
+  ],
+  "reviewer": "Codex AI adjudicator (review_a)",
+  "reviewed_at": "2026-10-29T07:45:04+00:00",
+  "input_hashes": {
+    "answer_sha256": "0bcbd868698680f67bd5f9cda46d93a657059eafd2483933fbd7dc9588ff2d83",
+    "reference_sha256": "24517f75544d25002026c31a63ceb49ae3579031376c7049345e0af98b808633"
+  },
+  "reference_correction": "The statement “There is no table of age by HDB-only residents per area on data.gov.sg” is overbroad and incorrect: d_c6edbb9c9c3ed1642a89e7515a6baca7 is an HDB town/estate age-profile table for historical survey coverage 2013–2018. The Census approach remains useful, but cannot be the sole acceptable method."
+}

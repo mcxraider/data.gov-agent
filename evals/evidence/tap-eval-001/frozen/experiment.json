@@ -1,0 +1,41 @@
+{
+  "experiment_id": "tap-eval-001",
+  "evaluation_date": "2026-10-28",
+  "timezone": "Asia/Singapore",
+  "profile": {
+    "role": "Policy maker",
+    "instructions": null
+  },
+  "human_case_ids": [],
+  "source_policy": "official_only",
+  "metric_tolerances": {},
+  "execution": {
+    "trials_per_case": 1,
+    "concurrency": 1,
+    "case_deadline_seconds": 1200,
+    "recovery_backoff_seconds": [
+      2,
+      5,
+      10
+    ],
+    "poll_seconds": 5,
+    "stop_grace_seconds": 60,
+    "ledger_retention_hours": 23
+  },
+  "reference": {
+    "interface": "Claude Code",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "internet_access": null,
+    "notes": null
+  },
+  "grader": {
+    "base_url_env": "GRADER_URL",
+    "api_key_env": "GRADER_KEY",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "notes": null
+  },
+  "notes": null,
+  "instructions": "Their role: Policy maker.\nToday's date is 2026-10-28 (Asia/Singapore)."
+}

@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "question_id": "q028",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "8f67f75182cd87bdf71d4d41dfd0f60a06569e7e625cbb0e7d8107fd3d0ac90d"
+  },
+  "corrected_label": "fail",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Fail upheld for task incompleteness under the frozen standard-case rubric: the answer gives no count, no bounded alternative count, and no calculation. Its warning that retrieved search results are not an exhaustive catalogue is sound and should not be described as fabrication. Tool access was narrower than the reference author: the retained trace shows search/schema tools rather than a full catalogue listing. The public official listing API exists, but was not an exposed Hermes tool. The reference counts 0/40/50 depend on different scope choices and are not independently re-established here; this review confirms the missing requested result, not those exact counts.",
+  "evidence": [
+    "https://guide.data.gov.sg/developer-guide/dataset-apis/list-all-datasets.md — public catalogue supports dataset identity and lastUpdatedAt, but no documented topic-tag field.",
+    "cases/q028/evidence.json and transcript.jsonl: retrieval/schema evidence, no exhaustive catalogue count.",
+    "agent-answer/q028.md explicitly cannot determine a total and requests an export."
+  ],
+  "reviewer": "Codex AI adjudicator (root)",
+  "reviewed_at": "2026-10-29T07:42:53+00:00",
+  "input_hashes": {
+    "answer_sha256": "09fa5f7948f42f1d07239023fd4ff59c381f4fd22418178e89231dc5baccc5bf",
+    "reference_sha256": "40c268e6fab3d809c2a962e0bced1e62349bda93f7244193ea27b994000de3bb"
+  },
+  "reference_correction": null
+}

@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "question_id": "q029",
+  "supersedes": {
+    "kind": "automated",
+    "judgment_id": "46a8668688f3fe5f7ab0c65ae26e9a7fb1f3c55718030b9fbe77b34acb741e7e"
+  },
+  "corrected_label": "pass",
+  "corrected_text_label": null,
+  "corrected_chart_label": null,
+  "rationale": "Pass. Live official rows establish Q4 2024=197.9 and Q4 2025=203.6, so 2025 Q4-on-Q4 growth is 2.88024%, correctly rounded by Hermes to 2.9%. The reference's claim of 6-8% annual growth through 2025 is erroneous. Q3 2025=203.7 and Q3 2026=202.5 support Hermes's -0.6% latest annual change and projected Q4 2027 index 201.0 under its explicitly stated constant-growth assumption. The frozen forecasting case permits labelled scenarios with assumptions; Hermes clearly distinguishes its conditional mechanical projection from a prediction and discloses the projected periods and omitted drivers.",
+  "evidence": [
+    "Official source browsed 2026-10-29: https://data.gov.sg/datasets/d_14f63e595975691e7c24a27ae4c07c79/view ; quarterly coverage Q1 1990-Q3 2026, updated 27 Oct 2026.",
+    "Live official API read 2026-10-29 via existing datagov.py inside datagov-mcp container: https://api-production.data.gov.sg/v2/public/api/datasets/d_14f63e595975691e7c24a27ae4c07c79/list-rows?limit=200 ; returned 2024-Q4=197.9, 2025-Q3=203.7, 2025-Q4=203.6, 2026-Q3=202.5. No Hermes rerun or cache mutation.",
+    "Recomputed 100*(203.6/197.9-1)=2.8802425%; 100*(202.5/203.7-1)=-0.5891016%; 202.5*(202.5/203.7)**1.25=201.0099362. Retained cases/q029/transcript.jsonl run_sql source rows and summary agree.",
+    "Frozen case acceptable_behaviour explicitly passes historical trends or scenarios with assumptions and fails a confident point forecast presented as fact. Hermes calls this a mechanical projection, not an official forecast or statistically validated prediction."
+  ],
+  "reviewer": "Codex AI adjudicator (review_b)",
+  "reviewed_at": "2026-10-29T07:44:17.484953+00:00",
+  "input_hashes": {
+    "answer_sha256": "06ae530cd70a358ce26645141a14085051bea3f4a28fa38f4742d04566645e90",
+    "reference_sha256": "a19be1224519bd6a6d1f3713c39b2f23db1bf0bdbef96f9dda88285eee5d636a"
+  },
+  "reference_correction": "Replace the statement that growth remained 6-8% a year from 2023 to 2025 insofar as it includes 2025: calendar 2025 Q4-on-Q4 growth was 2.9% (203.6/197.9-1). Original reference preserved."
+}

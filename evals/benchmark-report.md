@@ -71,7 +71,7 @@ All five were re-reviewed and their labels retained. None contains a chart-image
 
 Experiment: `tap-eval-001`. Execution provenance records repository commit `70da0d7477140d501b3a4ba8ef9918ea1b0b5a4f` with a dirty working tree, 4,664 corpus documents and corpus fingerprint prefix `652a44c0191a8884`. The commit alone does not reproduce the dirty tree or mutable upstream datasets.
 
-The local run retains frozen questions/configuration, source and answer snapshots, transcripts, chart artifacts, raw API grades, input hashes, the original protocol, and eleven AI review records (six resolved cases plus five upheld failures). These raw directories remain gitignored; **this report is the version-controlled publication**, not a claim that the entire evidence bundle is included in the repository.
+The local run retains frozen questions/configuration, source and answer snapshots, transcripts, chart artifacts, raw API grades, input hashes, the original protocol, and eleven AI review records (six resolved cases plus five upheld failures). These full raw directories remain gitignored. A [sanitised, version-controlled evidence bundle](evidence/tap-eval-001/README.md) now includes all 50 original answer/reference pairs, exact grader requests, initial judgments and response content, eleven adjudications, frozen questions/protocols, and selected execution/cache provenance. Its offline verifier recomputes the original and final scores. Full runtime transcripts, provider envelopes, charts and source datasets are excluded; this is scoring evidence, not a complete replay environment.
 
 From the repository root, with that local evidence present:
 

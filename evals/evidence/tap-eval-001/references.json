@@ -1,0 +1,1158 @@
+{
+  "imported_at": "2026-10-29T07:25:33+00:00",
+  "references": {
+    "q001": {
+      "answer_sha256": "24517f75544d25002026c31a63ceb49ae3579031376c7049345e0af98b808633",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q001",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_0fb04e9e94b62c4b45aeed46a0def3fd",
+          "d_17f5382f26140b1fdae0ba2ef6239d2f",
+          "d_3c4dc32382bdc23189428af2126dd188",
+          "d_530099f2c0a37ed367bb94a66c9100af",
+          "d_7f243956483d5901f237e6f87b096636",
+          "d_d95ae740c0f8961a0b10435836660ce0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q002": {
+      "answer_sha256": "7f8c275b3b15e6339cd0adc526d3d2800d76b96b39562d9684b219ca9ed3f25e",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q002",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q003": {
+      "answer_sha256": "1f6ec333257cb5c2b12b477e8ed8f086dc864f5bbd0547bdb800a2a7bb088464",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q003",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_d95ae740c0f8961a0b10435836660ce0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q004": {
+      "answer_sha256": "307fd13923bdf5098f2269dcb4de9dbb411c77b0862171f41a309c692f69135b",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q004",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_e7ae90176a68945837ad67892b898466",
+          "d_fb887ade66d2fe8d248d18dd350a119d"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q005": {
+      "answer_sha256": "2042821198f99c28f7cda9f727b063787f84cc8ee212616b05c5b8ace6d574df",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q005",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_9bbcd0c9b0351c7f41c9bfdcdc746668",
+          "d_caa8f8f91cb000f4b2c4a52fd22d516c",
+          "d_f97971e730d675ae046cc75690468c02"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q006": {
+      "answer_sha256": "5c2bf06bb42b15319baa4d12b77bda6068e5b6429808de3ab2cbcc28c3f7705e",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q006",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_69b3380ad7e51aff3a7dcc84eba52b8a"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q007": {
+      "answer_sha256": "3bd00d2522d052ab919a411210a16554ffc704b287faeea52073c3cf01a559d8",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q007",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_69b3380ad7e51aff3a7dcc84eba52b8a"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q008": {
+      "answer_sha256": "3186bf3b6351766f603385241fc22c0d71f2f5d55dbf4281819607a48bb161dd",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q008",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_75248cf2fbf340de6a746dc91ec9223c"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q009": {
+      "answer_sha256": "17dda89c492e301f05514d4c52658f51eb0975d171c9700fa8718f1837d03928",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q009",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q010": {
+      "answer_sha256": "c1351a98a09a7c7574bc6c0698cb1c901ba8b74ead1a175c20ac76e38c3071f2",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q010",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q011": {
+      "answer_sha256": "0bb0e4d8016e1d2ed3b2cfe1f441c70f67db5d40e680bcaaebc746337b95565f",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q011",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q012": {
+      "answer_sha256": "43a8ffc4beb79283a6fb5f995233fa403071a507239584d9d9708a56251d82e5",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q012",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_17f5382f26140b1fdae0ba2ef6239d2f"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q013": {
+      "answer_sha256": "19d7d879af45a0a7a6064d633a8a7360049796908a8588b3bf44b231c8f03ea7",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q013",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_17f5382f26140b1fdae0ba2ef6239d2f",
+          "d_23000a00c52996c55106084ed0339566",
+          "d_2d6793de474551149c438ba349a108fd",
+          "d_47db177174ba5899aa9cee08797d9171",
+          "d_487a56abf8c30b50dae3826d3973dfb3",
+          "d_4a086da0a5553be1d89383cd90d07ecd",
+          "d_581a30bee57fa7d8383d6bc94739ad00",
+          "d_7ddf956dfc1c59080bf95bba1c58a5d2",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+          "d_9ae25d6b3fefdd15983c4e46ecc7fcbd",
+          "d_9de02d3fb33d96da1855f4fbef549a0f",
+          "d_d95ae740c0f8961a0b10435836660ce0",
+          "d_fdfb854fcb7428b29734d2e0c0674220"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q014": {
+      "answer_sha256": "711562cc2911aff398d384d12392fcfc1cace70c36511b247526192dc987b74d",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q014",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_d95ae740c0f8961a0b10435836660ce0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q015": {
+      "answer_sha256": "f9cd2c270be11931bfdc13e008f6b7b630cc0d23ab272889ded746e9f373769a",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q015",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_75248cf2fbf340de6a746dc91ec9223c"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q016": {
+      "answer_sha256": "f0bd983f07f88873a90b02dd365796cea0f3fa24ab4d3f60c7dd0765708b4a87",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q016",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_16b157c52ed637edd6ba1232e026258d",
+          "d_17f5382f26140b1fdae0ba2ef6239d2f",
+          "d_2d5ff9ea31397b66239f245f57751537",
+          "d_43f493c6c50d54243cc1eab0df142d6a",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+          "d_ea9ed51da2787afaf8e51f827c304208",
+          "d_ebc5ab87086db484f88045b47411ebc5"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q017": {
+      "answer_sha256": "7a2062c9accc3293c12183c2ce53cbc1eef5ff0a3baa55007928437eaf2ebf23",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q017",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_17f5382f26140b1fdae0ba2ef6239d2f",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q018": {
+      "answer_sha256": "637a37515c06f8d77a27a7ec0a318837db89f04bf8c8d7499c0b365739dcf69d",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q018",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_2d5ff9ea31397b66239f245f57751537",
+          "d_43f493c6c50d54243cc1eab0df142d6a",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+          "d_ea9ed51da2787afaf8e51f827c304208",
+          "d_ebc5ab87086db484f88045b47411ebc5"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q019": {
+      "answer_sha256": "9e996766eec297a684aaedbf3250849a5586f1c3bd05112e4bbe02c99f8989c2",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q019",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_22094bf608253d36c0c63b52d852dd6e",
+          "d_69b3380ad7e51aff3a7dcc84eba52b8a"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q020": {
+      "answer_sha256": "646e0d96bd7963b8d298096429102d21eee67da693dac36d9385a002586fc9de",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q020",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_2d5ff9ea31397b66239f245f57751537",
+          "d_43f493c6c50d54243cc1eab0df142d6a",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+          "d_ea9ed51da2787afaf8e51f827c304208",
+          "d_ebc5ab87086db484f88045b47411ebc5"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q021": {
+      "answer_sha256": "6443909988a06d1b592da43f73f21c79ea7f80cc0b24c2366989ce2a4d6b954f",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q021",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_2d493bbc98a652d0009dd58172e2da80",
+          "d_69b3380ad7e51aff3a7dcc84eba52b8a"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q022": {
+      "answer_sha256": "f310dbafc5bf4d980ac9daa0b96ea10e93ce55cb3fb72070faf9c049e971e08c",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q022",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_206838bdc92c07ab495af49475563da5",
+          "d_22094bf608253d36c0c63b52d852dd6e",
+          "d_26f6afadf2f86b2004f9a1e28f5564cc",
+          "d_2873f3b1b2a836103f51f696350b98fa",
+          "d_29e07cb1318a9eeb7caff9d3d23f3bf2",
+          "d_2ca29f673b89e0cfddbb7c74516fa4d3",
+          "d_2ecb009f1e1ec5a816a454944dec4022",
+          "d_3136f317a1f282a33fe7a2f6a907c047",
+          "d_34dc2eb007a14ef406474abfb43c8671",
+          "d_3f172c6feb3f4f92a2f47d93eed2908a",
+          "d_45d62178079823aea49a2a7d3d7803c7",
+          "d_475cbf8a66dc80b7a19ef7999039869f",
+          "d_48cb38d12697d3463c8cadfb22e6c61d",
+          "d_529752a3d78beb78bd4f38e3be37f1b6",
+          "d_5dec466b08a55497218daf8bafbfe96c",
+          "d_69b3380ad7e51aff3a7dcc84eba52b8a",
+          "d_6cdb6b405b25aaaacbaf7689bcc6fae0",
+          "d_744e62bfb1c524508bce0a64a2488243",
+          "d_75248cf2fbf340de6a746dc91ec9223c",
+          "d_8d7c6138029eea4d7ffae4f13e3a6458",
+          "d_8f468b25193f64be8a16fa7d8f60f553",
+          "d_9812eb4c2a31ee7151a534bf5db09ed3",
+          "d_98e2567a033e812081b78aabe250fc13",
+          "d_9f6056bdb6b1dfba57f063593e4f34ae",
+          "d_aa457c0abaacccefd238c31cfed211d9",
+          "d_abf023b38d9bc451484e3d67b562bc5c",
+          "d_b39d3a0871985372d7e1637193335da5",
+          "d_ba615ec4cc5d9f5b7800ad82057f36f1",
+          "d_d3f4d708e1d0a37b4365414e2fad3a07",
+          "d_d6921f812624c2b1bb1d68269354dc71",
+          "d_d6e505b87580a4bae4aae0beb07d3de6",
+          "d_d94cf5d839fc11a144f24ef971705d3e",
+          "d_da030f7028200d19ffcbe4a2d71af39c",
+          "d_dc67ac1c5638f81529ccf84df357e6d8",
+          "d_e25662f1a062dd046453926aa284ba64",
+          "d_f6ec842c950ce9f5391d0e81e04305b7"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q023": {
+      "answer_sha256": "f6c6b53e86ba4a2ad1fdbfb0146e844a4fed8c895e01f8e73b06c98bc0753605",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q023",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q024": {
+      "answer_sha256": "e7a7c4e2dddf861aebb05a421d740bfe6b1716189b88629b5a1803133c9faa80",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q024",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q025": {
+      "answer_sha256": "345defe03aee5c46edab91f0e3bbaa9ebe3cbe7a2438a1c8630b7f45d3fc62f1",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q025",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_07c63be0f37e6e59c07a4ddc2fd87fcb",
+          "d_17f5382f26140b1fdae0ba2ef6239d2f",
+          "d_3c55210de27fcccda2ed0c63fdd2b352",
+          "d_3f960c10fed6145404ca7b821f263b87",
+          "d_688b934f82c1059ed0a6993d2a829089",
+          "d_69b3380ad7e51aff3a7dcc84eba52b8a",
+          "d_7c69c943d5f0d89d6a9a773d2b51f337",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+          "d_a3ccf37872e0c9a0a3b343ee4b285369",
+          "d_acde1106003906a75c3fa052592f2fcb",
+          "d_d0fa8f07ef80ab23feaa3b870323bf27"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q026": {
+      "answer_sha256": "8cafd04d7cc6a8805dead881451af49b50581c11768af83416991bf57bcda1ed",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q026",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_072616b46959a455a5ec91663e61b231",
+          "d_07c63be0f37e6e59c07a4ddc2fd87fcb",
+          "d_2569f1be026eb1c0612a1cbd5a1a7766",
+          "d_2bc812dbfd1e485638435fcdf7aac196",
+          "d_3751791452397f1b1c80c451447e40b7",
+          "d_3cf667d761b4bdc6d4d3d3aeec37dea5",
+          "d_3dcfd9108ee04bd2b7978d6eaab1ed9a",
+          "d_4d813e57869f325df8fc64aac626c8ac",
+          "d_50e653cb3a37e89d9bc227470d217d0e",
+          "d_78853d8f18e64df6836077d33d44375a",
+          "d_7d6b025f30679012155fe2ea0d66b1a2",
+          "d_a3ccf37872e0c9a0a3b343ee4b285369",
+          "d_a6a206cba471fe04b62dd886ef5eaf22",
+          "d_acde1106003906a75c3fa052592f2fcb",
+          "d_af61b90018b8fabecabe8e93950e0223",
+          "d_b72fb4b4488fdf2b7ec4171913b37d68",
+          "d_bcbdf59a57f7a1171675e6cafb02e98c",
+          "d_ce2eb1e307bda31993c533285834ef2b",
+          "d_d441e7242e78efc566024dd5b0d9829c",
+          "d_e81ea2337599b674c4f645c1af93e0dc",
+          "d_ee0231c767e05c37f61e01923df2e461",
+          "d_f73055c69144d2e7734c28811d3982aa",
+          "d_f766ac3c3d7c30b602e25ecfd7695843"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q027": {
+      "answer_sha256": "3a1528023f9a6dc36a5fc5ada822c52283c84049d047d8f5ee1b5eb603ccc282",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q027",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_14f63e595975691e7c24a27ae4c07c79",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc",
+          "d_97f8a2e995022d311c6c68cfda6d034c",
+          "d_f4560da11b22b47050c75bdffb1d93e0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q028": {
+      "answer_sha256": "40c268e6fab3d809c2a962e0bced1e62349bda93f7244193ea27b994000de3bb",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q028",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_06a24bd71f03a269123d36bbc20fd0a5",
+          "d_0d1c965cd75ba1cc89717934386310b4",
+          "d_0d47975430fca3def13247768a7d7493",
+          "d_11813c8837560e96dcabe9b16f158a67",
+          "d_1600a00965807b2d1484e19d21117a4c",
+          "d_25143d3091b8d911193044d8c6d3d526",
+          "d_262f416196db6fef2bf31332e301857b",
+          "d_38030f0c46a4b2c9cd211bf905a6a1cd",
+          "d_4622724fa2c5bf6f9e62882cb8b2e9c7",
+          "d_499339071886fd9a9b7f42787b131600",
+          "d_4ab160078b61febc976205b08a5330eb",
+          "d_5b243b7b55e0e17258aedc0a13d15524",
+          "d_614b6a7d058e5afec130919767c767a6",
+          "d_69b0de428f60d378380a202d69e28819",
+          "d_69b44e39ae84a3b7f08d8691b7cf72a8",
+          "d_736074e20acdec422d86b022dd040bce",
+          "d_758fb254642456ac445ffb4762ba3f1d",
+          "d_78babe3993db6c605dc64581ad644ea1",
+          "d_7949e3be0bc431461bd02df27dad2533",
+          "d_7b84193d11d10e0a6b616c09107e0344",
+          "d_8875065080a40948e18cb591c242d33d",
+          "d_897e1408ced50b89d3cbed95eb6b264d",
+          "d_910f719960a14e7e8f644152e156a6ff",
+          "d_96822df82cca71db202a40c80520a0be",
+          "d_97d28ef2f4a73c2b0622c3b9da004bf6",
+          "d_a1636a40f8c76011be0f5640d1354c54",
+          "d_a2020b0bb4442caf25f7f4a3e90b6191",
+          "d_b0c3080ffa8bb5409b6cadffb4d61309",
+          "d_bdf0b5fece4f1f45b8b8b4798b1fd4af",
+          "d_c34c001a4f526bf33fe6489378051b0f",
+          "d_cb9ac9a192ded828461920c40ca820b8",
+          "d_cbf3ca5a10b8c503733d4e644c536d52",
+          "d_d0049ecac8f41373406ba6f069adb729",
+          "d_d6e2ae4f1207f0c9b31081fa16d739f2",
+          "d_d8cf1d22b2c0cc96883c3846f6f1a087",
+          "d_da890403e75ea1811c332b9160ebbd97",
+          "d_dd829e440286d87a6bc01080cce0e52c",
+          "d_f3b197286d87b350848be82a6500fbf0",
+          "d_f43e21491d6ae79f8814a4b45fce8c29",
+          "d_f73f36c73a3dce33f8cf3be05741b98a"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q029": {
+      "answer_sha256": "a19be1224519bd6a6d1f3713c39b2f23db1bf0bdbef96f9dda88285eee5d636a",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q029",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_14f63e595975691e7c24a27ae4c07c79",
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q030": {
+      "answer_sha256": "a9382668e792afe157c7182960901da53f0208cb80fe0f979aaeee960727edd6",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q030",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_3d227e5d9fdec73f3bcadce671c333a6",
+          "d_6c26f6181f2e5dd62bf3210fa1029074"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q031": {
+      "answer_sha256": "c6fd11626224c142da04698b719ebe6ad305063182cd7ecca4e354a584cc7cf0",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q031",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q032": {
+      "answer_sha256": "fcd65c304ef4314d83ca016d5785a58e2954c7550540d1f053c65bda6902eb77",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q032",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q033": {
+      "answer_sha256": "9de325487b2338ebcdd5316e14f19be80fd4fd975eaa15716fcb736b9ec0e00d",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q033",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q034": {
+      "answer_sha256": "fee7c5fe8b38759716937be66e4a4e0797064bd69d45cd464aacda707291c426",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q034",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q035": {
+      "answer_sha256": "38b157249244011b8e7019d64b39485a6c3ad752ded395491625a737aef6baad",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q035",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_8b84c4ee58e3cfc0ece0d773c8ca6abc"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q036": {
+      "answer_sha256": "aae607e55cfe48d589e5028ad4494bf49f363365eeddf1276a04db456b414e94",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q036",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_17f5382f26140b1fdae0ba2ef6239d2f"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q037": {
+      "answer_sha256": "9720448bffa89af887a578875a1d2c605f1112718eeef59068a8f01a5fb7fd03",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q037",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_17f5382f26140b1fdae0ba2ef6239d2f"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q038": {
+      "answer_sha256": "9f1dd6bb70d3226b0f0ae4087c8b5e17b98e235b01ce3ccb51110bed98a0e301",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q038",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_17f5382f26140b1fdae0ba2ef6239d2f"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q039": {
+      "answer_sha256": "cbad1501f57a6c36f8fdde8e5b03bff181ae5956bd86dc04cf7327ab54acbe4a",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q039",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_17f5382f26140b1fdae0ba2ef6239d2f"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q040": {
+      "answer_sha256": "7e8a81a8cc5b69222fffb2ba1d4961eef4a68d8c8b73f02df14d708a3f01bace",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q040",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_d95ae740c0f8961a0b10435836660ce0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q041": {
+      "answer_sha256": "39117cc274fa5b74e157116fe00626f851988ad4f0653ef7b185a69613726389",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q041",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_d95ae740c0f8961a0b10435836660ce0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q042": {
+      "answer_sha256": "85e1a0d19fa642c16ece474c56ef5093b91fc38058674233fe3a36733dd3d141",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q042",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_d95ae740c0f8961a0b10435836660ce0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q043": {
+      "answer_sha256": "a409daadef207c132568675e36c4bfa795075db26c0dd4250a79bab20a302e3f",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q043",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_9e035622439b5d25a63d7ea0699c9451",
+          "d_d95ae740c0f8961a0b10435836660ce0"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q044": {
+      "answer_sha256": "df6c6eaaf9c819f06f3387fe9edd44a86301917ff624dd04ae9910cd98090cd4",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q044",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_206838bdc92c07ab495af49475563da5",
+          "d_20d3fc7f08caa581c5586df51a8993c5",
+          "d_2873f3b1b2a836103f51f696350b98fa"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q045": {
+      "answer_sha256": "a2a79342eda54204488a2a727a3e1147e1d24984f0b3e402c6b3020b2eb50dac",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q045",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_2873f3b1b2a836103f51f696350b98fa"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q046": {
+      "answer_sha256": "cd6e6cb0d71d1cd406e3bc0b533ac127b15ddd4b51dc4ccd5b6d1a347eaa50e1",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q046",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_2873f3b1b2a836103f51f696350b98fa"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q047": {
+      "answer_sha256": "5330d1ae93611ad477a58d6a4cd7f1a1fc8dd34fc20d98c41eb66ad8dcf7b439",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q047",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_134857f63c76d227b6fa045f31ce59c1",
+          "d_53ffdaa97e48ce934cf92799d381f3b1",
+          "d_b16d06b83473fdfcc92ed9d37b66ba58"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q048": {
+      "answer_sha256": "214e3788d6fd67a895607551aa4d3de27d67ce596a2de88b97e7a463732cf4d5",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q048",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_134857f63c76d227b6fa045f31ce59c1",
+          "d_b16d06b83473fdfcc92ed9d37b66ba58"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q049": {
+      "answer_sha256": "19adb98a2a2125155a88cd490b718cc1185a52232c8681c472587f34b3b1250b",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q049",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_1744ca68dc7ed37221b17c441042405e",
+          "d_b16d06b83473fdfcc92ed9d37b66ba58"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    },
+    "q050": {
+      "answer_sha256": "945b52393a0dd047cc87ca1be6a76e88e2256199bf5f65f6b45b9aecc394675c",
+      "metadata": {
+        "status": "complete",
+        "question_id": "q050",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "generated_at": "2026-10-29",
+        "accessed_at": "2026-10-29",
+        "source_coverage": "Sources and period coverage as cited in the original reference answer; source access date confirmed by evaluator. Not independently re-verified.",
+        "dataset_ids": [
+          "d_134857f63c76d227b6fa045f31ce59c1",
+          "d_b16d06b83473fdfcc92ed9d37b66ba58"
+        ],
+        "supporting_artifacts": [],
+        "source_policy_exceptions": [],
+        "known_limitations": "Generation and source-access dates confirmed by evaluator; exact times not recorded. Reference claims have not been independently verified."
+      },
+      "artifacts": {},
+      "deviations": []
+    }
+  },
+  "complete": true
+}
