@@ -1,6 +1,6 @@
 # WOG data.gov.sg Agent
 
-**Demo video:** [Watch the application demonstration on Google Drive](https://drive.google.com/drive/folders/1xUvIWPGqde-1cMowNWdA4K6p3arxyyeH?usp=sharing).
+**Demo video:** [Open the demonstration video folder on Google Drive](https://drive.google.com/drive/folders/1xUvIWPGqde-1cMowNWdA4K6p3arxyyeH?usp=sharing). Open the recording inside the folder to watch the application in operation; this link opens the folder rather than playing the video directly.
 
 **An agent layer over the existing data.gov.sg discovery and analysis workflow, helping public-sector officers turn a question into a source-backed answer.**
 
@@ -28,7 +28,7 @@ These examples come from the [50-question evaluation set](evals/data/questions.j
 
 ## Evaluation results
 
-**45 of 50 curated cases passed (90%) after AI adjudication**, with all 50 runs completed, five failures and no unresolved judgments. Ground-truth reference answers were generated using the **Claude Code harness with Claude Opus 5.5 at high effort and full internet access**; `gpt-6.1-sol` at high reasoning effort graded the answers. Initial grading gave 39 passes and six unresolved cases; two Codex subagents checked official evidence and resolved all six as passes. The five failures were also reviewed and retained.
+**45 of 50 curated cases passed (90%) after AI adjudication**, with all 50 runs completed, five failures and no unresolved judgments. Model-generated reference answers were produced using the **Claude Code harness with Claude Opus 5.5 at high effort and full internet access**; `gpt-6.1-sol` at high reasoning effort graded the answers. Initial grading gave 39 passes and six unresolved cases; two Codex subagents checked official evidence and resolved all six as passes. The five failures were also reviewed and retained.
 
 This is encouraging evidence for the prototype's dataset discovery and analysis workflow, with clear limits: the score covers **text correctness, not chart images**, and comes from a small, model-assisted benchmark. General internet search is disabled, limiting access to API documentation and licence guidance; full-catalogue counting and a dataset retrieval miss also caused incomplete answers. One failure additionally reflects a grader-only freshness cutoff that Hermes was not told about. Informal policymaker feedback is separate from the score.
 
@@ -163,6 +163,8 @@ The completed experiment achieved **39/50 on initial API grading and 45/50 after
 
 The curated 50-question set spans discovery, schema/coverage, numerical analysis, joins, trends, charts, ambiguity and unsupported requests. This matches the product's central challenge: choosing the right evidence and performing a defensible calculation, rather than merely producing fluent text. Each independent question used a fresh Hermes session and frozen profile/date context. Effective questions and grader-only case notes are preserved separately; q022’s freshness cutoff was not shown to Hermes. Independent reference answers, generated using the Claude Code harness with Claude Opus 5.5 at high effort and full internet access, are compared with Hermes answers by an API LLM grader across all 50 cases. The rubric prioritises dataset suitability, periods, units, denominators, arithmetic and supported interpretation; equivalent defensible answers can pass.
 
+LLM-as-judge was chosen because these open-ended questions can have multiple valid datasets, calculations and explanations; exact string matching would reject equivalent defensible answers. A shared rubric makes assessment consistent across cases, while evidence-based AI adjudication checks uncertain judgments and suspected reference errors against official sources. This review reduces specific grading errors but is not independent human validation.
+
 Reference answers are model-generated evidence, not infallible truth: suspected reference errors require review. Missing, failed and unresolved cases remain in the denominator. The protocol records the amendment from a planned human/AI split to all-AI grading. Text grading does not assess chart images, and differences in reference-agent tools/sources must be disclosed. This is a small, curated workflow benchmark, not a controlled model comparison or a population-wide reliability estimate. These limits make the methodology interpretable without claiming results prematurely.
 
 ## Setup
@@ -195,25 +197,49 @@ Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-
 
 ## Run
 
-Everything runs in Docker. From a clean machine, in order:
+Everything runs in Docker. The sequence below assumes macOS with Homebrew and Git installed, and GitHub access to this private repository. On Linux or Windows, install Docker Engine with Compose v2 or Docker Desktop, then follow the repository, credentials and startup steps using your platform's terminal.
+
+1. Install and prepare the macOS container runtime:
 
 ```bash
-# 1. Container runtime (macOS, one-time). 4 CPUs is not optional — see below.
 brew install colima docker docker-compose
+```
+
+Homebrew's Compose plugin must be discoverable by the Docker CLI. Add `"cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]` to `~/.docker/config.json`, preserving any existing settings. On Intel Macs, use `/usr/local/lib/docker/cli-plugins` instead; `brew --prefix` identifies your Homebrew prefix. Create the file and its parent directory if they do not exist. A minimal configuration on Apple Silicon is:
+
+```json
+{
+  "cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]
+}
+```
+
+```bash
 colima start --cpu 4 --memory 8 --disk 60
+docker compose version
+```
 
-# 2. Credentials
-cp .env.example .env     # fill it in, or drop in the one I email you
+2. Clone the repository and configure credentials:
 
-# 3. Build and start the whole stack. First boot: ~15 minutes.
+```bash
+git clone https://github.com/mcxraider/tap-submission.git
+cd tap-submission
+cp .env.example .env     # fill in the four values described in Setup
+```
+
+3. Validate the configuration, then build and start the stack. First boot takes approximately 15 minutes:
+
+```bash
+docker compose config --quiet
 docker compose up --build -d --wait --wait-timeout 1800
+```
 
-# 4. Watch the slow part while you wait
-docker compose logs -f qmd
+4. Open `http://127.0.0.1:3000` and log in with the credentials described in Setup:
 
-# 5. Open it
+```bash
 open http://127.0.0.1:3000
 ```
+
+To inspect startup progress from another terminal in the repository directory, run `docker compose logs -f qmd`. Press Ctrl-C to stop following logs; the containers keep running.
 
 Compose brings up the indexer, qmd, the dataset service, the Hermes gateway and the web app in
 dependency order and waits for each to be healthy. `--wait-timeout 1800` is the first-boot
@@ -304,16 +330,6 @@ long slot 1 matches *nothing* rather than degrading. One retry is allowed when t
 back plausible but wrong, and it must reshape slot 1. `query` and `searches` are mutually
 exclusive; sending both is rejected. Don't pass `filter` — the corpus has no filterable metadata,
 so it silently returns nothing.
-
-On macOS, prepare the runtime once:
-
-```bash
-brew install docker-compose
-# Add /opt/homebrew/lib/docker/cli-plugins to cliPluginsExtraDirs in ~/.docker/config.json.
-colima start --cpu 4 --memory 8
-docker compose config --quiet
-docker compose build indexer qmd datagov-mcp hermes
-```
 
 On networks with a corporate CA, export `SSL_CERT_FILE` to the host’s combined PEM
 CA bundle before building or starting containers. Compose mounts that bundle as
