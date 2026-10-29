@@ -4,36 +4,6 @@
 
 **An agent layer over the existing data.gov.sg discovery and analysis workflow, helping public-sector officers turn a question into a source-backed answer.**
 
-## Problem and intended users
-
-A policy question rarely arrives as a dataset name. An officer might ask whether older HDB estates have older residents, whether bus ridership has recovered to pre-COVID levels, or how rainfall per rainy day has changed. Answering requires more than finding a page: someone must identify the right series, inspect its fields and coverage, reconcile definitions, download the relevant files, calculate the measure, and explain what the evidence supports.
-
-The target users are policy officers and analysts preparing initial research, briefs and data requests, with data scientists able to inspect the calculation. The bottleneck addressed here is the handoff between **discovering public data and using it correctly**. For example, estate age and resident age come from different sources; a building contract town is not automatically a planning area or constituency; a change after a policy date does not establish that the policy caused it. A plausible dataset title alone cannot settle these questions.
-
-The product adds an **agent layer to a website people already use**. Dataset search, browsing and source inspection remain available; an officer can ask a question, inspect the selected datasets, request an analysis or chart, and continue with a follow-up. This repository demonstrates that integration in a Next.js reproduction of the data.gov.sg browsing experience backed by live public APIs. It is an independent prototype, not a modification of the official website or an endorsed government service.
-
-The scope is public-data discovery and exploratory analysis. The intended benefit is to reduce the manual steps needed to reach a checkable first answer while preserving the source trail. Time savings and decision quality have not been measured. The agent does not replace statistical review, establish causality, or turn an unavailable real-time measure into a known fact.
-
-## Representative workflows
-
-These examples come from the [50-question evaluation set](evals/data/questions.json); they describe the work the system is intended to support, not claims that every case passes.
-
-| Officer's question | Work the agent needs to do |
-|---|---|
-| Which datasets would help me study whether older HDB estates have older residents? | Find complementary housing and demographic sources; explain the available geographic units and join constraints before drawing a relationship. |
-| How has the median 4-room resale price in Punggol changed from 2017 to 2024? | Select the relevant period files, filter transactions, calculate annual medians, and disclose the date basis and changing transaction mix. |
-| Has bus ridership recovered to pre-COVID levels? | Make the comparison period explicit, inspect the ridership definition and latest coverage, and compare like with like. |
-| What was the average rainfall per rainy day at Changi from 2015 to 2024? | Combine compatible monthly series and distinguish total rainfall divided by rainy days from an unweighted average of monthly ratios. |
-| How many pigeon complaints did town councils receive, or what will resale prices be next year? | Check whether published data can support the request, disclose gaps, and avoid inventing counts or forecasts. |
-
-## Evaluation results
-
-**45 of 50 curated cases passed (90%) after AI adjudication**, with all 50 runs completed, five failures and no unresolved judgments. Model-generated reference answers were produced using the **Claude Code harness with Claude Opus 5.5 at high effort and full internet access**; `gpt-6.1-sol` at high reasoning effort graded the answers. Initial grading gave 39 passes and six unresolved cases; two Codex subagents checked official evidence and resolved all six as passes. The five failures were also reviewed and retained.
-
-This is encouraging evidence for the prototype's dataset discovery and analysis workflow, with clear limits: the score covers **text correctness, not chart images**, and comes from a small, model-assisted benchmark. General internet search is disabled, limiting access to API documentation and licence guidance; full-catalogue counting and a dataset retrieval miss also caused incomplete answers. One failure additionally reflects a grader-only freshness cutoff that Hermes was not told about. Informal policymaker feedback is separate from the score.
-
-See the [benchmark report](evals/benchmark-report.md) for the method, evidence-backed adjudications, failure analysis and reproducibility limits, the [sanitised evidence bundle](evals/evidence/tap-eval-001/README.md) for all 50 answer pairs and judgments, and the [evaluation pipeline](evals/README.md) for the commands.
-
 ## Try it without installing anything
 
 | | |
@@ -67,6 +37,36 @@ This demo runs through an ngrok tunnel to a laptop, so availability depends on t
 ---
 
 The AI is responsible for query interpretation, dataset selection, tool sequencing, SQL/Python generation and explanation. Retrieval provides candidate evidence; tools inspect and calculate against actual data. This is a multi-step analysis workflow rather than a single model response attached to a search box.
+
+## Problem and intended users
+
+A policy question rarely arrives as a dataset name. An officer might ask whether older HDB estates have older residents, whether bus ridership has recovered to pre-COVID levels, or how rainfall per rainy day has changed. Answering requires more than finding a page: someone must identify the right series, inspect its fields and coverage, reconcile definitions, download the relevant files, calculate the measure, and explain what the evidence supports.
+
+The target users are policy officers and analysts preparing initial research, briefs and data requests, with data scientists able to inspect the calculation. The bottleneck addressed here is the handoff between **discovering public data and using it correctly**. For example, estate age and resident age come from different sources; a building contract town is not automatically a planning area or constituency; a change after a policy date does not establish that the policy caused it. A plausible dataset title alone cannot settle these questions.
+
+The product adds an **agent layer to a website people already use**. Dataset search, browsing and source inspection remain available; an officer can ask a question, inspect the selected datasets, request an analysis or chart, and continue with a follow-up. This repository demonstrates that integration in a Next.js reproduction of the data.gov.sg browsing experience backed by live public APIs. It is an independent prototype, not a modification of the official website or an endorsed government service.
+
+The scope is public-data discovery and exploratory analysis. The intended benefit is to reduce the manual steps needed to reach a checkable first answer while preserving the source trail. Time savings and decision quality have not been measured. The agent does not replace statistical review, establish causality, or turn an unavailable real-time measure into a known fact.
+
+## Representative workflows
+
+These examples come from the [50-question evaluation set](evals/data/questions.json); they describe the work the system is intended to support, not claims that every case passes.
+
+| Officer's question | Work the agent needs to do |
+|---|---|
+| Which datasets would help me study whether older HDB estates have older residents? | Find complementary housing and demographic sources; explain the available geographic units and join constraints before drawing a relationship. |
+| How has the median 4-room resale price in Punggol changed from 2017 to 2024? | Select the relevant period files, filter transactions, calculate annual medians, and disclose the date basis and changing transaction mix. |
+| Has bus ridership recovered to pre-COVID levels? | Make the comparison period explicit, inspect the ridership definition and latest coverage, and compare like with like. |
+| What was the average rainfall per rainy day at Changi from 2015 to 2024? | Combine compatible monthly series and distinguish total rainfall divided by rainy days from an unweighted average of monthly ratios. |
+| How many pigeon complaints did town councils receive, or what will resale prices be next year? | Check whether published data can support the request, disclose gaps, and avoid inventing counts or forecasts. |
+
+## Evaluation results
+
+**45 of 50 curated cases passed (90%) after AI adjudication**, with all 50 runs completed, five failures and no unresolved judgments. Model-generated reference answers were produced using the **Claude Code harness with Claude Opus 5.5 at high effort and full internet access**; `gpt-6.1-sol` at high reasoning effort graded the answers. Initial grading gave 39 passes and six unresolved cases; two Codex subagents checked official evidence and resolved all six as passes. The five failures were also reviewed and retained.
+
+This is encouraging evidence for the prototype's dataset discovery and analysis workflow, with clear limits: the score covers **text correctness, not chart images**, and comes from a small, model-assisted benchmark. General internet search is disabled, limiting access to API documentation and licence guidance; full-catalogue counting and a dataset retrieval miss also caused incomplete answers. One failure additionally reflects a grader-only freshness cutoff that Hermes was not told about. Informal policymaker feedback is separate from the score.
+
+See the [benchmark report](evals/benchmark-report.md) for the method, evidence-backed adjudications, failure analysis and reproducibility limits, the [sanitised evidence bundle](evals/evidence/tap-eval-001/README.md) for all 50 answer pairs and judgments, and the [evaluation pipeline](evals/README.md) for the commands.
 
 ## Key features
 
