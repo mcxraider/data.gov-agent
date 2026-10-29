@@ -40,8 +40,8 @@ setup, and the API quirks. This file is only the things that bite while editing.
 | `docs/runbook.md` | Operator runbook: readiness, corpus refresh, state to preserve, unresolved turns. |
 | `evals/scripts/eval.py` | Eval driver (host): init/validate/freeze/run/collect/import-references/packets/status. See `evals/README.md`. |
 | `evals/scripts/run_hermes.py` | Eval runner, inside the `evals` compose service (`--profile eval`). Python twin of `runStore.ts` recovery rules. |
-| `evals/scripts/grade.py` | LLM grader for the 45 automated cases. Needs `$GRADER_URL`/`$GRADER_KEY`. Resumable; `--check` runs a synthetic contract before live calls. |
-| `evals/scripts/benchmark.py` | Offline report. Fixed denominators 45/5/50; never touches the network. |
+| `evals/scripts/grade.py` | LLM grader for every automated case in the frozen split. Needs `$GRADER_URL`/`$GRADER_KEY`. Resumable; `--check` runs a synthetic contract before live calls. |
+| `evals/scripts/benchmark.py` | Offline report. Denominators come from the frozen split (plus 50 executions); never touches the network. |
 | `evals/scripts/common.py` | Shared paths, atomic I/O, hashing, and stage validation. Every eval script imports this. |
 | `evals/scripts/hermes_client.py` | Python twin of `web/app/hermes.ts` for the eval compose service. Never writes the bearer key. |
 
@@ -116,7 +116,7 @@ docker compose run --rm datagov-mcp python -m pytest test_server.py -v   # ~67, 
 docker compose run --rm indexer python test_corpus.py                    # 4
 cd web && npm test                                                       # 79; no runner, Node strips types
 sh services/hermes/test/test_preflight.sh                                # 13, no gateway needed
-evals/.venv/bin/python -m pytest evals/tests -q                          # 72, no network
+evals/.venv/bin/python -m pytest evals/tests -q                          # 74, no network
 ```
 
 They hit production on purpose — the broken `links.next` cursor is the kind of bug a fixture

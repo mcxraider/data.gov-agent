@@ -17,3 +17,4 @@ services/hermes/test/out.txt
 /evals/agent-answer/
 /evals/runs/
 /evals/grades/
+agent_logs/

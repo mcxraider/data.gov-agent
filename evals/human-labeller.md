@@ -1,4 +1,4 @@
-# Human labeller checklist — tap-eval-001
+# Evaluation checklist — tap-eval-001
 
 Everything the evaluator provides, in order. Paths are relative to `evals/`. Run commands from
 the repo root in a normal terminal (they drive Docker). `py=evals/.venv/bin/python`.
@@ -25,8 +25,8 @@ For each of the 50 questions:
 
 - [x] `revised_question`: filled from the Notion page (q002, q007, q011, q017, q032 are the
       chart rewrites; q013 now names Ang Mo Kio). Never edit `original_question`.
-- [x] `added_instructions`: e.g. the chart instruction for the five human cases (`""` if none)
-- [x] `chart_required`: `true` for the five human cases, `false` for the other 45
+- [x] `added_instructions`: e.g. the chart instruction for the five chart cases (`""` if none)
+- [x] `chart_required`: `true` for the five chart cases, `false` for the other 45
 - [x] `relative_time`: the interpretation (e.g. "last five years = 2021–2025") or `"not_applicable"`
 - [x] `behaviour_class`: `standard` | `ambiguous` | `unavailable_data` | `forecasting` | `real_time`
 - [x] `acceptable_behaviour`: required for any class other than `standard`
@@ -71,17 +71,9 @@ $py evals/scripts/grade.py --experiment tap-eval-001 --check
 $py evals/scripts/grade.py --experiment tap-eval-001
 ```
 
-## 4. Human reviews (five cases)
+## 4. Human reviews
 
-Packets: `runs/tap-eval-001/reports/human/<qid>.md`. For each `grades/tap-eval-001/human/<qid>.json`:
-
-- [ ] `status`: `"complete"`
-- [ ] `reviewer`, `reviewed_at`
-- [ ] `text_label`, `chart_label`: `pass` | `fail` | `needs_review` (a missing or broken
-      required chart is `fail`)
-- [ ] every `checklist` item: `pass` | `fail` | `n/a`
-- [ ] `rationale`, `evidence`, `reference_concerns`
-- [ ] leave `reviewed_inputs` exactly as the packet wrote it; the overall label is derived
+Not required: all 50 cases receive AI text grading. Chart images are not evaluated. Informal feedback from policymaker colleagues is qualitative feedback, separate from the benchmark.
 
 ## 5. Optional: adjudications
 

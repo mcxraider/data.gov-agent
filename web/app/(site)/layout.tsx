@@ -14,6 +14,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <Logo />
         <nav className="flex items-center gap-4 text-sm md:gap-8 font-medium text-slate-800">
           <Link href="/datasets" className="hover:text-brand">Datasets</Link>
+          <Link href="/chat" className="hover:text-brand">Chat</Link>
           <a href="https://guide.data.gov.sg" className="hidden hover:text-brand sm:inline">Guide</a>
           <a href="#" className="hidden hover:text-brand sm:inline">Feedback</a>
           <UserMenu name={user.displayName} />

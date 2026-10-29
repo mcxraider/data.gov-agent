@@ -23,7 +23,6 @@ def test_unfilled_inputs_block_preparation(root):
     ev.cmd_init(paths, None)
     errs = c.validate_preparation(paths)
     assert any("status" in e for e in errs)
-    assert any("human_case_ids" in e for e in errs)
     assert any("q001: chart_required" in e for e in errs)
     assert any("profile.role" in e for e in errs)
     assert ev.cmd_freeze(paths, None) == 1

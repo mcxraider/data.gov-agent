@@ -238,8 +238,8 @@ def validate_preparation(paths: Paths) -> list[str]:
 
     raw = cfg.get("human_case_ids") or []
     hids = human_ids(cfg)
-    if len(raw) != HUMAN_COUNT or len(hids) != HUMAN_COUNT or len(set(hids)) != HUMAN_COUNT:
-        errs.append(f"human_case_ids must be {HUMAN_COUNT} unique ids (got {raw})")
+    if raw != [] and (len(raw) != HUMAN_COUNT or len(hids) != HUMAN_COUNT or len(set(hids)) != HUMAN_COUNT):
+        errs.append(f"human_case_ids must be empty (all-AI) or {HUMAN_COUNT} unique ids (got {raw})")
     if any(h not in QIDS for h in hids):
         errs.append(f"human_case_ids has unknown ids: {[h for h in hids if h not in QIDS]}")
 

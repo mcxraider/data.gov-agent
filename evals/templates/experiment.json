@@ -7,7 +7,7 @@
     "role": null,
     "instructions": null
   },
-  "human_case_ids": [null, null, null, null, null],
+  "human_case_ids": [],
   "source_policy": "official_only",
   "metric_tolerances": {},
   "execution": {

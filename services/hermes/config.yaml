@@ -116,14 +116,14 @@ platforms:
 
 gateway:
   api_server:
-    # One analysis at a time. The source default is 10, which on this box would mean ten
-    # concurrent DuckDB connections at 1.5 GiB each against a 2 GiB datagov container.
-    # A second simultaneous admission gets HTTP 429 + Retry-After, which the web app surfaces
-    # as "the agent is busy" rather than queueing behind the first.
+    # Two analyses at a time. Concurrent DuckDB queries share the 2 GiB datagov container;
+    # each connection budgets 1.5 GiB, so two large queries can exceed available memory.
+    # A third simultaneous admission gets HTTP 429 + Retry-After, which the web app surfaces
+    # as "the agent is busy" rather than queueing.
     #
     # It does NOT cover a `docker compose run --rm hermes` CLI analysis sharing datagov-mcp:
-    # that is a second client of the same MCP server, outside this cap. Run one or the other.
-    max_concurrent_runs: 1
+    # that is another client of the same MCP server, outside this cap. Run one or the other.
+    max_concurrent_runs: 2
 
 mcp_servers:
   qmd:

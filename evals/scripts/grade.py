@@ -1,4 +1,4 @@
-"""Automated grading of the 45 automated cases against the imported Claude references.
+"""Automated grading of all assigned automated cases against the imported Claude references.
 
     python evals/scripts/grade.py --experiment tap-eval-001 --check      # synthetic contract check
     python evals/scripts/grade.py --experiment tap-eval-001              # grade, resumable
@@ -190,8 +190,9 @@ def run(paths: Paths, grader: Grader, retry_errors: bool = False, only: list[str
         raise SystemExit("references are not imported: `eval.py import-references` first")
     system = (paths.frozen / "grader.md").read_text()
     automated = read_json(paths.frozen / "split.json")["automated"]
-    if len(automated) != 45:
-        raise SystemExit(f"frozen split has {len(automated)} automated cases, expected 45")
+    from common import split
+    if read_json(paths.frozen / "split.json") != split(paths.frozen_experiment()):
+        raise SystemExit("frozen split does not match experiment assignments")
     stale = errors = 0
     for qid in only or automated:
         if qid not in automated:

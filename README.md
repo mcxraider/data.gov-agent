@@ -1,12 +1,48 @@
 # WOG data.gov.sg Agent
 
+**An agent layer over the existing data.gov.sg discovery and analysis workflow, helping public-sector officers turn a question into a source-backed answer.**
+
+## Problem and intended users
+
+A policy question rarely arrives as a dataset name. An officer might ask whether older HDB estates have older residents, whether bus ridership has recovered to pre-COVID levels, or how rainfall per rainy day has changed. Answering requires more than finding a page: someone must identify the right series, inspect its fields and coverage, reconcile definitions, download the relevant files, calculate the measure, and explain what the evidence supports.
+
+The target users are policy officers and analysts preparing initial research, briefs and data requests, with data scientists able to inspect the calculation. The bottleneck addressed here is the handoff between **discovering public data and using it correctly**. For example, estate age and resident age come from different sources; a building contract town is not automatically a planning area or constituency; a change after a policy date does not establish that the policy caused it. A plausible dataset title alone cannot settle these questions.
+
+The product adds an **agent layer to a website people already use**. Dataset search, browsing and source inspection remain available; an officer can ask a question, inspect the selected datasets, request an analysis or chart, and continue with a follow-up. This repository demonstrates that integration in a Next.js reproduction of the data.gov.sg browsing experience backed by live public APIs. It is an independent prototype, not a modification of the official website or an endorsed government service.
+
+The scope is public-data discovery and exploratory analysis. The intended benefit is to reduce the manual steps needed to reach a checkable first answer while preserving the source trail. Time savings and decision quality have not been measured. The agent does not replace statistical review, establish causality, or turn an unavailable real-time measure into a known fact.
+
+## Representative workflows
+
+These examples come from the [50-question evaluation set](evals/data/questions.json); they describe the work the system is intended to support, not claims that every case passes.
+
+| Officer's question | Work the agent needs to do |
+|---|---|
+| Which datasets would help me study whether older HDB estates have older residents? | Find complementary housing and demographic sources; explain the available geographic units and join constraints before drawing a relationship. |
+| How has the median 4-room resale price in Punggol changed from 2017 to 2024? | Select the relevant period files, filter transactions, calculate annual medians, and disclose the date basis and changing transaction mix. |
+| Has bus ridership recovered to pre-COVID levels? | Make the comparison period explicit, inspect the ridership definition and latest coverage, and compare like with like. |
+| What was the average rainfall per rainy day at Changi from 2015 to 2024? | Combine compatible monthly series and distinguish total rainfall divided by rainy days from an unweighted average of monthly ratios. |
+| How many pigeon complaints did town councils receive, or what will resale prices be next year? | Check whether published data can support the request, disclose gaps, and avoid inventing counts or forecasts. |
+
+## Evaluation results
+
+**45 of 50 curated cases passed (90%) after AI adjudication**, with all 50 runs completed, five failures and no unresolved judgments. Ground-truth reference answers were generated using the **Claude Code harness with Claude Opus 5.5 at high effort and full internet access**; `gpt-6.1-sol` at high reasoning effort graded the answers. Initial grading gave 39 passes and six unresolved cases; two Codex subagents checked official evidence and resolved all six as passes. The five failures were also reviewed and retained.
+
+This is encouraging evidence for the prototype's dataset discovery and analysis workflow, with clear limits: the score covers **text correctness, not chart images**, and comes from a small, model-assisted benchmark. General internet search is disabled, limiting access to API documentation and licence guidance; full-catalogue counting and a dataset retrieval miss also caused incomplete answers. One failure additionally reflects a grader-only freshness cutoff that Hermes was not told about. Informal policymaker feedback is separate from the score.
+
+See the [benchmark report](evals/benchmark-report.md) for the method, evidence-backed adjudications, failure analysis and reproducibility limits, and the [evaluation pipeline](evals/README.md) for the commands.
+
 ## Try it without installing anything
+
+**Demo video:** link to be added before submission (3–5 minutes).
 
 | | |
 |---|---|
-| **URL** | 👉 [Try it live](https://him-sydney-algebra-promotional.trycloudflare.com/) |
+| **URL** | 👉 [Try it live](https://volant-harriett-louder.ngrok-free.dev/) |
 | **Password** | `datagov-demo-2026` |
 | **Username** | anything you like (`[a-z0-9_-]`, up to 32 chars) — it just names your own chat history |
+
+> **ngrok safety page:** the first visit shows a warning page — click **Visit Site** to continue.
 
 Example questions:
 
@@ -24,35 +60,22 @@ Or ask the agent to suggest questions for you:
 Give me 5 interesting questions I could ask about Singapore data on data.gov.sg.
 ```
 
-Caveats, because this is a Cloudflare Quick Tunnel to a laptop: no uptime guarantee, and Quick
-Tunnels don't support Server-Sent Events, so the live progress rail may stall even while the
-answer is being computed — the answer still lands on refresh. If the URL is dead the tunnel was
-restarted; email me (below) and I'll send the new one, or run it locally with the commands under
-[Run](#run).
+This demo runs through an ngrok tunnel to a laptop, so availability depends on the laptop, container runtime and tunnel. If it is unavailable, contact me (below) or run the application using [Run](#run).
 
 ---
 
-An agent over every dataset on data.gov.sg, for Whole-of-Government officers. It does two things:
-
-1. **Finds** the right datasets for a natural-language question — hybrid BM25 and vector search with remote query expansion
-   over all ~4,660 dataset names and descriptions, reranked by TypeSafe Jev for precision.
-2. **Answers** the question — downloads the chosen datasets, runs disk-backed SQL, optionally transforms or charts small results with pandas,
-   and hands back the number *together with the code that produced it*.
-
-Hermes is the execution engine, reachable two ways: a CLI TUI, and a gateway that the frontend
-talks to over its native Runs API. The frontend is a data.gov.sg-lookalike dataset browser with a
-login and a chat page, and the chat page is live — it admits a run, streams progress, and
-survives a refresh without re-asking the question.
+The AI is responsible for query interpretation, dataset selection, tool sequencing, SQL/Python generation and explanation. Retrieval provides candidate evidence; tools inspect and calculate against actual data. This is a multi-step analysis workflow rather than a single model response attached to a search box.
 
 ## Key features
 
 - **Retrieval over all ~4,660 datasets.** BM25 + persisted vectors + RRF fusion + TypeSafe Jev
   reranking, with the agent doing its own query expansion — one query per turn carrying four
   typed sub-searches. No retrieval code of our own.
-- **Answers come with the code that produced them.** DuckDB SQL runs over the complete dataset
-  (1.5 GiB budget, disk spill), pandas and matplotlib handle small results, and the answer shows
-  both the SQL and the Python rather than just a number.
-- **Four formats.** CSV, GeoJSON feature attributes, and single-sheet XLSX load for analysis;
+- **Answers grounded in executed calculations.** DuckDB SQL aggregates source rows from disk
+  (1.5 GiB budget, disk spill); pandas and matplotlib handle small results. Answers link their
+  datasets and explain relevant exclusions. SQL/Python is shown when requested or when the
+  user profile specifies a data scientist; policy officers receive concise prose.
+- **Three analysable formats.** CSV, GeoJSON feature attributes, and single-sheet XLSX load for analysis;
   API and PDF datasets are searchable but not loadable, and say so.
 - **A chat that survives a refresh.** The turn and a frozen dispatch payload are persisted under
   a server-authored `Idempotency-Key` *before* the run is created, so a lost response is
@@ -61,8 +84,8 @@ survives a refresh without re-asking the question.
 - **The browser never holds a Hermes identifier.** Session ID, run ID and gateway key stay
   server-side; a client-chosen session would be able to address another user's conversation.
 - **A data.gov.sg-lookalike dataset browser** in front of it all, behind a shared-password login.
-- **A 50-case eval harness** (`evals/`) with an LLM grader, resumable runs and an offline report,
-  with an offline benchmark report.
+- **A 50-question evaluation pipeline** (`evals/`) with resumable runs, model-assisted
+  reference grading and offline reporting. Evaluation is in progress; results will be added later.
 - **Blast radius kept small.** Only the web container publishes a port, and only on `127.0.0.1`.
   The service that execs model-written pandas holds no model credentials and runs non-root with
   `cap_drop: ALL`, `no-new-privileges`, and memory and PID limits.
@@ -94,13 +117,50 @@ web (127.0.0.1:3000) ── dataset browser (direct to data.gov.sg)
 | `web` | Next.js browser + chat UI, and the authenticated backend for it. Dataset pages call data.gov.sg directly; the chat page admits runs against `hermes-api`. It owns application users, chat ownership and display history; Hermes owns the execution transcript. |
 
 **Why markdown?** qmd indexes markdown files, so "RAG over dataset metadata" is just one `.md`
-per dataset in a directory. No vector DB, no embedding pipeline, no retrieval code.
+per dataset in a directory. qmd owns the index and embedding pipeline; this application does not maintain a separate vector database or retrieval implementation.
 
 **One dataset = one chunk.** Each file is only the dataset's name and description, so a document
 *is* a dataset. Jev then reranks whole datasets rather than fragments of them. Frontmatter carries
-`agency` and `format` only, as filterable keys instead of embedding dilution — qmd embeds
+`agency` and `format` only for document context, rather than redundant identifiers — qmd embeds
 frontmatter verbatim, so the dataset ID (already the filename), the name (already the heading) and
 the last-updated timestamp were noise in the vector and have been dropped.
+
+## Design choices and model rationale
+
+| Choice | Rationale and tradeoff |
+|---|---|
+| **Hermes as the agent runtime; MCP for retrieval and analysis** | Reuse tool orchestration and execution history, while keeping dataset HTTP and conversion logic in a small dedicated service. The tradeoff is dependence on external runtime behaviour and its recovery/retention contract. |
+| **qmd hybrid retrieval and TypeSafe Jev reranking** | Officers' language and publishers' titles differ. Lexical search preserves exact terms; semantic search adds another route to candidates; reranking selects among the fused results. Reuse these components rather than maintain a bespoke retrieval stack. Jev adds an external service dependency and sends candidate metadata outside the host. |
+| **One dataset per indexed document** | The retrieval decision is which dataset to inspect, not which arbitrary text fragment to quote. Indexing names/descriptions keeps discovery small; actual schema and rows are inspected only after selection. Sparse descriptions remain a constraint. |
+| **Disk-backed DuckDB before pandas** | Aggregations should use source rows rather than a preview, without materialising large tables in Python memory. Bounded results then support flexible Python transformations and charts. This keeps the prototype within a small container footprint. |
+| **API model for the agent** | The development configuration uses `gpt-6.1-sol`; `CUSTOM_MODEL` selects the deployed model. The requirement is reliable multi-step tool use and SQL generation without a local GPU. Public-data scope makes an API deployment feasible, but prompts and tool outputs still leave the host. This is an operational choice, not a demonstrated claim of superiority over other models. |
+| **`text-embedding-3-small`, 1,536 dimensions** | A compact persisted representation for a few thousand short metadata documents. The selection limits index size and incremental embedding work; this submission does not establish that it is the optimal embedding model. Changing it requires re-embedding. |
+
+The agent supplies four typed searches itself, so qmd's configured generation model (`gpt-6-luna`) is not a separate query-expansion step in the normal application path. No custom model is trained or fine-tuned. Model choice remains provisional until effectiveness, latency and cost evidence supports keeping it or choosing a smaller alternative.
+
+## Data provenance, processing and responsible use
+
+**Sources.** The corpus comes from active entries returned by the data.gov.sg dataset-list API, retaining each dataset's ID, publishing agency, name and description. The recorded development snapshot contained 4,664 datasets; a fresh build may contain a different number. Numerical analysis loads selected agency-published datasets from data.gov.sg, including housing, population, transport and weather series. The [API overview](https://guide.data.gov.sg/developer-guide/api-overview) describes dataset access; no private agency data or synthetic observations are used to supply application answers.
+
+**Processing.** The indexer creates one Markdown file per dataset, with the ID as filename, agency/format frontmatter, and a name/description body. It tracks source update timestamps for incremental corpus refresh and removes vanished entries. qmd builds lexical and vector indexes; it does not embed every source row. The analysis service bulk-downloads datasets, with offset pagination as a CSV fallback, and converts them to versioned Parquet caches. CSV source fields are retained as strings and the internal `vault_id` is omitted; analyses explicitly cast values. GeoJSON properties become string columns with geometry retained as JSON text. XLSX conversion supports one sheet, skips blank rows, includes hidden/filtered rows, and rejects formulas, error cells and ambiguous headers. These choices preserve inspectable source values but do not preserve spreadsheet display formatting.
+
+**Coverage and representativeness.** This is a catalogue of published public datasets, not all government information. Publication lags, sparse descriptions, revised definitions and uneven geographic coverage constrain answers. Housing-heavy benchmark questions do not establish equal effectiveness across all agencies. A census count is a dated observation, not a real-time population estimate; an association between area-level measures is not evidence about individual residents. Unsupported formats and absent fields must lead to a limitation rather than invented precision.
+
+**Licence and attribution.** Contains information from datasets published on [data.gov.sg](https://data.gov.sg/), made available under the [Singapore Open Data Licence v1.0](https://data.gov.sg/open-data-licence) (licence reviewed 29 October 2026). The licence permits commercial and non-commercial reuse subject to its conditions, including conspicuous source acknowledgement and a link to the current licence. Dataset IDs, names and source links accompany substantive answers; record access dates and retain dataset-specific caveats when exporting an analysis. The licence excludes personal data and certain third-party rights and does not imply agency endorsement. This data notice does not relicense the upstream software or grant rights to official branding.
+
+**API access and robots.** The application obtains metadata and rows through APIs and published download URLs, rather than crawling website HTML. On 29 October 2026, the website's [robots.txt](https://data.gov.sg/robots.txt) allowed `/` for all user agents; that observation is not permission to ignore API terms or future changes. Clients identify themselves with a User-Agent, retry transient failures and honour rate-limit retry delays where supplied. Use an API key for sustained workloads; do not bypass access restrictions.
+
+**Privacy and external processing.** Public source data is not a reason to enter confidential information. The answer-model endpoint receives questions, profile role/preferences, conversation context and tool outputs, including schema samples and query results. qmd sends corpus text and search text to the configured embedding endpoint; Jev receives search/candidate metadata for reranking. This prototype has no configured guarantee of provider retention, residency or zero training use. Do not enter personal, classified or otherwise sensitive material without an approved provider and data-handling arrangement.
+
+**Storage.** `data/app/` holds per-user profiles/chat history; Hermes state volumes retain execution history, and CLI transcripts export to `data/runs/cli/`. Corpus, cached datasets and charts also persist under `data/`. These generated files are gitignored, but there is no automatic retention/deletion schedule or production encryption-at-rest policy implemented here. Operators must manage retention, access and deletion; app and gateway state must be preserved together for turn recovery. Development transcripts in `agent_logs/` are a separate submission artifact.
+
+## Evaluation methodology
+
+Evaluation is in progress; results and observed failure analysis will be added after collection and grading finish. The [protocol](evals/methodology.md) and [runner instructions](evals/README.md) describe the full procedure.
+
+The curated 50-question set spans discovery, schema/coverage, numerical analysis, joins, trends, charts, ambiguity and unsupported requests. This matches the product's central challenge: choosing the right evidence and performing a defensible calculation, rather than merely producing fluent text. Each independent question uses a fresh Hermes session and frozen shared context. Independent reference answers, generated using the Claude Code harness with Claude Opus 5.5 at high effort and full internet access, are compared with Hermes answers by an API LLM grader across all 50 cases. The rubric prioritises dataset suitability, periods, units, denominators, arithmetic and supported interpretation; equivalent defensible answers can pass.
+
+Reference answers are model-generated evidence, not infallible truth: suspected reference errors require review. Missing, failed and unresolved cases remain in the denominator. The protocol records the amendment from a planned human/AI split to all-AI grading. Text grading does not assess chart images, and differences in reference-agent tools/sources must be disclosed. This is a small, curated workflow benchmark, not a controlled model comparison or a population-wide reliability estimate. These limits make the methodology interpretable without claiming results prematurely.
 
 ## Setup
 
@@ -114,9 +174,10 @@ cp .env.example .env     # then fill in the four values
 
 Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-demo-2026`**.
 
-> **Before any Cloudflare/ngrok tunnel**, add `SESSION_SECRET=$(openssl rand -hex 32)` to `.env`.
-> The default is in this public repo, so without your own anyone can forge a session cookie and
-> read other users' chats.
+> **Before any Cloudflare/ngrok tunnel**, set your own `APP_PASSWORD`, `SESSION_SECRET` and
+> `API_SERVER_KEY` in `.env`, then recreate the web and gateway services. Generate secrets with
+> `openssl rand -hex 32`. The checked-in defaults are for local development; the known session
+> secret would let someone forge cookies. Shared-password access remains suitable only for trusted testers.
 
 | Variable | Notes |
 |---|---|
@@ -127,12 +188,7 @@ Log in at `http://127.0.0.1:3000` with any username and the password **`datagov-
 | `DATAGOV_API_KEY` | Optional. Higher rate limits. |
 
 
-**`CUSTOM_URL` feeds two services, and two model names ride along with it.** Compose maps
-`CUSTOM_URL` to qmd's `QMD_BASE_URL` as well as Hermes' endpoint, so there's one host to set.
-The model *names* are separate: `CUSTOM_MODEL` (Hermes' answers) and `models.provider.generate`
-in [`services/qmd/index.yml`](services/qmd/index.yml) (qmd's query expansion) must both name
-models the endpoint in `CUSTOM_URL` actually serves. Change the endpoint and you change all
-three together, or query expansion fails while retrieval still looks healthy.
+**`CUSTOM_URL` feeds both Hermes and qmd.** The endpoint must serve the answer model selected by `CUSTOM_MODEL` and `text-embedding-3-small` for corpus/query embeddings. `models.provider.generate` in [`services/qmd/index.yml`](services/qmd/index.yml) selects a generation model only if qmd's own remote query expansion is invoked. The normal agent path supplies typed searches and bypasses that step. If changing provider, check model availability and embedding compatibility rather than changing the answer model alone.
 
 ## Run
 
@@ -184,8 +240,7 @@ docker compose run --rm hermes         # interactive agent in the terminal
 | **Network** | The build fetches qmd and Hermes from GitHub. At runtime: data.gov.sg, the model endpoint in `CUSTOM_URL`, and TypeSafe. |
 | **Time** | 10-15 min first boot; seconds on a warm `data/cache/`. |
 
-Measured on Apple Silicon with Colima at 4 CPUs / 8 GiB (see [Verified Docker
-setup](#verified-docker-setup-26-october-2026)). The image total is approximate.
+Development setup: Apple Silicon with Colima at 4 CPUs / 8 GiB. The image total is approximate; first-boot timing depends on the network and provider limits.
 
 ### Redeploying
 
@@ -204,8 +259,7 @@ failure and does **not** roll back.
 Both Dockerfiles `ADD` the GitHub API's `commits/main` response before cloning, so a plain build
 refetches qmd and Hermes exactly when their `main` moved and reuses the cache otherwise.
 
-A redeploy does not disturb the Cloudflare tunnel — the public URL survives a pull, rebuild and
-restart, and only changes if the tunnel process itself dies.
+Rebuilding application containers leaves a separately running tunnel process in place, although requests can fail during service restart. Demo availability still depends on the host and tunnel.
 
 Operating the stack — readiness, logs, corpus refresh, state to preserve, recovering an
 unresolved turn — is in [`docs/runbook.md`](docs/runbook.md).
@@ -213,7 +267,7 @@ unresolved turn — is in [`docs/runbook.md`](docs/runbook.md).
 The qmd image fetches `https://github.com/mcxraider/qmd-TAP.git` during the Docker build,
 including its remote-provider and TypeSafe support. No sibling checkout is needed.
 `QMD_REPO_REF` selects the revision and defaults to `main`; pin a SHA in `.env` to freeze it. `models.provider.generate` in
-`services/qmd/index.yml` selects the query-expansion model. Compose maps `CUSTOM_KEY` to
+`services/qmd/index.yml` selects the optional remote query-expansion model. Compose maps `CUSTOM_KEY` to
 `QMD_API_KEY` and `CUSTOM_URL` to `QMD_BASE_URL` — the entrypoint substitutes the latter into
 `index.yml`'s `${QMD_BASE_URL}` placeholder, so there is no second copy of the endpoint to keep
 in sync. Hermes keeps using `CUSTOM_MODEL` for answers.
@@ -232,10 +286,9 @@ holds the lockfile. So the entrypoint checks the pending count instead, and `--t
 the 30-minute cap that would otherwise truncate the first run.
 
 Embedding is incremental by content hash, so a corpus refresh re-embeds only what changed and a
-restart costs nothing. The corpus is embedded with `text-embedding-3-small` at 1,536 dimensions. On
+an unchanged corpus does not need new embeddings. The corpus is embedded with `text-embedding-3-small` at 1,536 dimensions. On
 26 October 2026, all 4,664 documents produced 4,633 chunks in 4m 22s, with none
-pending. 84 datasets share content with a twin (same name, agency, description), so qmd
-stores one vector per pair; both files still come back in search.
+pending in that recorded development run. qmd can deduplicate identical document content; file count and indexed chunk count need not match.
 Vectors persist in `data/cache/`. Retrieval combines BM25 and semantic vectors, RRF fusion
 and TypeSafe Jev reranking.
 
@@ -280,17 +333,24 @@ installed at `/opt/hermes`, outside the persistent `/root/.hermes` state volume.
 are reachable only on the compose network; their host port mappings are commented out in
 `docker-compose.yml` as diagnostics. That is not incidental hardening: the app's login is a shared
 password (`APP_PASSWORD`), so binding it to `0.0.0.0` would expose it to the network. Stage 9
-of the deployment plan is what has to happen before widening access.
+of the [deployment plan](docs/frontend-hermes-deployment-plan.md) is what has to happen before widening access.
 
 Only qmd and Hermes receive model credentials; the dataset service receives only its optional
 data.gov.sg key, and no secret reaches a `NEXT_PUBLIC_` variable. Because it execs model-written
 pandas, the dataset service is the one that runs non-root with `cap_drop: ALL`,
 `no-new-privileges`, and memory/pid limits.
 
-`gateway.api_server.max_concurrent_runs: 1` caps the gateway at one analysis at a time; the source
-default is 10, which here would mean ten concurrent DuckDB connections at 1.5 GiB each against a
-2 GiB container. A second simultaneous question gets a clear "the agent is busy" rather than
-queueing. The cap does not cover a CLI run sharing the same dataset service — run one or the other.
+`gateway.api_server.max_concurrent_runs: 2` caps the gateway at two analyses at a time.
+A third simultaneous question gets a clear "the agent is busy" rather than queueing.
+Concurrent DuckDB queries share a 2 GiB container, with a 1.5 GiB budget per connection,
+so two large queries can exceed available memory. The cap does not cover a CLI run sharing
+the same dataset service — run one or the other.
+
+### API quirks and reproducibility
+
+The dataset client sends a User-Agent because bare clients encountered HTTP 403. CSV fallback pagination uses explicit offsets: the returned `links.next` cursor was observed repeating the first page. Page requests respect the 10,000-row upstream limit; that is a page-size cap, not a cap on the population used for aggregation. Downloads publish Parquet atomically after successful conversion. These behaviours are implemented in `services/datagov-mcp/datagov.py` and `server.py`.
+
+For a repeatable handoff, record this repository's commit and pin `QMD_REPO_REF` and `HERMES_REPO_REF` to the tested upstream commit SHAs in `.env` before building. Defaults follow `main`, so a later build can otherwise fetch different code. Live upstream datasets and API model behaviour can also change; retain source access times, cache timestamps and input hashes when reproducing a particular answer. A source revision pin alone does not freeze those dependencies.
 
 One-shot queries:
 
@@ -315,4 +375,64 @@ docker compose down  # preserves corpus, cache, charts, and named volumes
 ```
 
 Do not use `down -v` if you want to retain Hermes history and qmd configuration.
-The checked-in qmd configuration and Hermes config/SOUL are refreshed at startup.
+The checked-in qmd configuration and Hermes config/SOUL are copied from their images at startup; rebuild the relevant image after changing those source files.
+
+## Verification
+
+After startup, log in, ask a dataset-discovery question, then request a numerical answer and a chart using the examples above. Check that sources open and that refreshing the chat restores the same turn. The full readiness check makes real MCP/model calls and can incur inference usage:
+
+```bash
+docker compose exec hermes-api /app/preflight.sh
+```
+
+For engineering checks from the repository root:
+
+```bash
+docker compose run --rm datagov-mcp python -m pytest test_server.py -v
+docker compose run --rm indexer python test_corpus.py
+(cd web && npm ci && npm test)
+sh services/hermes/test/test_preflight.sh
+```
+
+The dataset/indexer suites include live production API checks; they require network access. Use `-m "not live"` on the dataset pytest command to skip its live cases. The web tests require a Node.js version with native TypeScript stripping (Node 22.18+). Synthetic fixtures used for engineering fault tests are separate from the public datasets used to answer questions; passing those checks is not a benchmark correctness score. See `evals/README.md` for evaluation setup and execution.
+
+## Limitations and next improvements
+
+- **Discovery is metadata-only.** Names/descriptions can be missing or misleading; retrieval does not search all row values or schema fields. Catalogue-wide counts and usage/access questions are constrained by the exposed tools. A negative search is not proof that an agency holds no such data.
+- **Format and analytical boundaries.** CSV, GeoJSON attributes and supported single-sheet XLSX can be analysed. API and PDF entries are discoverable but cannot be loaded. Spatial joins, map rendering and a validated forecasting pipeline are not implemented. Geographic identifiers and definition changes need explicit review before joining series.
+- **Cache freshness.** Current ingestion uses temporary files and atomic publication to avoid publishing failed downloads, but existing Parquet files are reused without source-revision revalidation. `cachedAt` reports the local copy's time; it is not proof of currentness or validation of an arbitrary pre-existing file. Source-version validation and explicit refresh/provenance controls are priorities.
+- **Generated calculations still need review.** Tool execution grounds numbers but does not prove the model chose the correct denominator, join or interpretation. Source links and inspectable code support review; they do not certify policy conclusions. Prompt rules are not a formal safety guarantee.
+- **Trusted-demo security.** Cookies are HMAC-signed, but one shared password and user-chosen usernames are not individual identity assurance. Chart ownership is not enforced. Model-written Python executes inside the dataset container; its restrictions reduce exposure but do not make it a hardened multi-tenant sandbox. Do not widen access without the authentication, artifact isolation and execution hardening described in the deployment plan.
+- **Capacity and recovery.** One web process owns the process-local user-file lock. Two admitted API analyses can compete for the dataset container's 2 GiB; CLI activity is outside that cap. Recovery is bounded by gateway retention, and unknown outcomes block rather than silently retry as new work. There is no production queue or unlimited-outage recovery.
+
+With more time/resources, prioritise cache revision validation and per-analysis provenance, then individual authentication and chart ownership, resource-aware admission and stronger execution isolation. Broader format support and model/retrieval alternatives should follow demonstrated user need and benchmark evidence.
+
+## Deployment considerations
+
+The intended deployment is a trusted pilot for policy officers and analysts working with public data, with the agent added to the existing catalogue workflow. It produces research inputs for human review; confidential casework is outside scope. The current local footprint is four CPU cores and an 8 GiB Docker VM, with a 2 GiB dataset container and a 1.5 GiB DuckDB budget per connection. Two concurrent API analyses are admitted; this is a configuration limit, not a measured throughput guarantee. At larger scale, plan capacity around simultaneous analyses, query memory, growing Parquet caches and provider quotas, then load-test before adding workers. As an illustrative planning scenario, ten isolated analysis workers at the current 2 GiB container limit would allocate 20 GiB before retrieval, web and gateway overhead; that architecture is not implemented.
+
+Inference expenditure consists of answer-model tokens, query embeddings, reranking and incremental corpus embeddings. No validated per-answer cost is reported yet. Monitor cost per completed answer alongside p50/p95 completion latency, admission rejections, tool failures, unresolved turns, cache age, memory pressure and sampled numerical/source correctness. Success rates alone can hide confidently wrong answers.
+
+A specific deployment risk is a convincing answer computed from stale cached data. Current cache reuse does not revalidate the source revision. A wider rollout should expose snapshot provenance, validate revisions before reuse, and require source review for consequential decisions. These production controls are proposed, not implemented.
+
+## Resource access
+
+Local compute uses Docker/Colima and does not require a GPU. Public data.gov.sg APIs can be tested without a key; production workflows should use one for higher limits. The application additionally requires access to a compatible answer/embedding endpoint and TypeSafe Jev. Contact the author for the demonstration credentials described in Setup; keep them in `.env` and never commit them. The default configuration is **not guaranteed to run entirely on free-tier allowances**. Available credits, model access and reranker quotas must be confirmed for the review period; sustained production use may incur provider and hosting charges. A hosted demo is convenient access, not a replacement for local execution instructions.
+
+## Development process and iterations
+
+Development proceeded from dataset discovery and a small analysis toolset to a browser-integrated agent, then focused on the failures exposed by real execution. The [development logs](agent_logs/) preserve prompts, tool calls and decisions; the account below summarises the resulting choices.
+
+1. **Start with the catalogue, not hand-selected datasets.** The indexer and qmd made the public catalogue searchable without maintaining a parallel retrieval implementation. One dataset per document kept the retrieval unit aligned with the decision the agent needed to make. The small metadata corpus made full-catalogue discovery practical while leaving row downloads on demand.
+2. **Move beyond the initial lexical-only bring-up.** BM25 was useful for establishing the pipeline, but the intended workflow also needed semantic matching. The startup sequence became update → embed → verify pending count → serve, because a listening search service or a successful embed exit code did not establish that vectors were available. Query expansion moved into the agent's four typed searches rather than adding another rewriting step.
+3. **Replace the pandas-first bottleneck with SQL-first analysis.** Larger HDB questions exposed the cost of full-dataframe materialisation and brittle loading. Downloads/conversion became the dataset service's responsibility, with atomic publication and disk-backed DuckDB aggregation. Python remained available for small transformations and charts instead of becoming the default way to scan every source row.
+4. **Integrate execution into the existing browsing workflow.** The local website reproduction retained dataset navigation and added chat, profiles, sources and charts. The browser integration uses the native Runs API through a server-side adapter. Persisting a turn before dispatch and reconciling after refresh addressed the ambiguity of a lost response without asking the analysis twice.
+5. **Narrow the agent's authority and improve presentation.** General shell/web/file tools were disabled in favour of the two MCP services. Browser-specific rendering rules and role-sensitive code display made the same underlying analysis usable by policy officers and data scientists. Format support expanded to GeoJSON attributes and constrained XLSX rather than claiming arbitrary-file analysis.
+
+These iterations favour existing retrieval/orchestration components and a small application-specific data layer. They also leave explicit tradeoffs: external providers, snapshot freshness, bounded recovery and a trusted-user security model. Historical engineering reports under `docs/` describe the revisions tested at the time and can contain findings superseded by later changes; the current behaviour and limitations are stated here.
+
+## Use of coding agents
+
+Codex supported repository exploration, implementation, debugging, test construction/execution, review and documentation. Tasks included Docker/runtime integration, SQL-first data access, format converters, the browser Runs adapter and recovery flow, and the evaluation pipeline. The author supplied the product direction and constraints, steered iterations, and selected the final approach; coding-agent output was checked through source inspection, targeted tests and live workflow checks rather than accepted solely because it looked plausible.
+
+Exported coding-agent conversations, including prompts and tool activity, are in [`agent_logs/`](agent_logs/). These development logs are distinct from application-agent execution transcripts in generated `data/runs/cli/` and evaluation run artifacts. Exported logs are snapshots; the final submission should include the remaining development sessions through the submission freeze and be checked for credentials or unrelated personal information. Their presence documents the process; it does not by itself establish that every proposed change in a conversation was implemented.

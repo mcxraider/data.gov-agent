@@ -2,8 +2,8 @@
 
     python evals/scripts/benchmark.py --experiment tap-eval-001 [--allow-incomplete]
 
-Writes runs/<exp>/reports/{benchmark.json, cases.csv, report.md}. Denominators are fixed: 45
-automated, 5 human, 50 executions — a missing, failed or unresolved case is never dropped.
+Writes runs/<exp>/reports/{benchmark.json, cases.csv, report.md}. Denominators are fixed: the frozen assignments
+and 50 executions — a missing, failed or unresolved case is never dropped.
 Output is a pure function of the saved inputs (no timestamps), so an unchanged experiment
 reproduces byte-identical reports.
 """
@@ -133,8 +133,8 @@ def collect(paths: Paths) -> dict:
         blockers.append(str(e))
     qs = {q["id"]: q for q in read_json(paths.frozen / "questions.json")["questions"]}
     sp = read_json(paths.frozen / "split.json")
-    if len(sp["automated"]) != 45 or len(sp["human"]) != c.HUMAN_COUNT:
-        blockers.append(f"frozen split is {len(sp['automated'])}/{len(sp['human'])}, expected 45/5")
+    if sp != c.split(exp):
+        blockers.append("frozen split does not match experiment assignments")
     refs = read_json(paths.claude / "references.json")
     if refs is None:
         blockers.append("references not imported (`eval.py import-references`)")
@@ -219,18 +219,18 @@ def collect(paths: Paths) -> dict:
     def tally(vals, n):
         t = {k: sum(v == k for v in vals) for k in LABELS}
         t["unjudged"] = n - sum(t.values())
-        t["assigned"], t["pass_rate"] = n, round(t["pass"] / n, 4)
+        t["assigned"], t["pass_rate"] = n, round(t["pass"] / n, 4) if n else None
         return t
 
     auto = [r for r in rows if r["assignment"] == "automated"]
     human = [r for r in rows if r["assignment"] == "human"]
     automated = {
-        "adjudicated": tally([r["label"] for r in auto], 45),
-        "original": tally([r["original_label"] for r in auto], 45),
+        "adjudicated": tally([r["label"] for r in auto], len(sp["automated"])),
+        "original": tally([r["original_label"] for r in auto], len(sp["automated"])),
         "by_status": {s: sum(r["grade_status"] == s for r in auto)
                       for s in ("graded", "not_submitted", "grading_error", "stale", "missing")},
     }
-    hum = {f"{k}_{v}": tally([r[k if v == "adjudicated" else f"{k}_original"] for r in human], c.HUMAN_COUNT)
+    hum = {f"{k}_{v}": tally([r[k if v == "adjudicated" else f"{k}_original"] for r in human], len(sp["human"]))
            for k in ("text", "chart", "overall") for v in ("adjudicated", "original")}
     cats = ("completed", "execution_failure", "timeout", "infrastructure_failure", "unresolved", "missing")
     execution = {k: sum(r["execution_category"] == k for r in rows) for k in cats}
@@ -245,6 +245,8 @@ def collect(paths: Paths) -> dict:
 
 
 def pct(t: dict) -> str:
+    if not t["assigned"]:
+        return "N/A (no assigned cases)"
     return f"{t['pass']}/{t['assigned']} = {t['pass_rate'] * 100:.1f}%"
 
 
@@ -260,9 +262,7 @@ def render_report(paths: Paths, res: dict, prov: dict, draft: bool) -> str:
     L += ["## Method", "",
           f"- 50 curated questions (q001–q050), one independent single-turn Hermes run each; evaluation date "
           f"{exp['evaluation_date']} ({exp['timezone']}).",
-          "- Split: 45 automated cases; 5 human cases deliberately selected for charts "
-          f"({', '.join(read_json(paths.frozen / 'split.json')['human'])}). The human score is a targeted check, "
-          "not a random estimate.",
+          f"- Split: {a['adjudicated']['assigned']} AI-graded cases; {h['overall_adjudicated']['assigned']} human cases.",
           f"- References: {exp['reference']['interface']}, requested {exp['reference']['model']} at effort "
           f"{exp['reference']['effort']}; source policy `{exp['source_policy']}`. References are model-assisted "
           "and are the designated ground truth, not proven truth.",
@@ -274,7 +274,7 @@ def render_report(paths: Paths, res: dict, prov: dict, draft: bool) -> str:
           f"{' (dirty working tree)' if prov['repository'].get('git_dirty') else ''}; corpus fingerprint "
           f"`{prov['repository']['corpus']['fingerprint'][:16]}` ({prov['repository']['corpus']['documents']} documents).",
           "", "## Results", "",
-          "Two rubrics; no combined headline score.", "",
+          "AI scores assess textual correctness; chart images are not evaluated.", "",
           "| Metric | Adjudicated | Original |", "|---|---|---|",
           f"| Automated strict correctness | {pct(a['adjudicated'])} | {pct(a['original'])} |",
           f"| Human text correctness | {pct(h['text_adjudicated'])} | {pct(h['text_original'])} |",
@@ -282,9 +282,13 @@ def render_report(paths: Paths, res: dict, prov: dict, draft: bool) -> str:
           f"| Human overall correctness | {pct(h['overall_adjudicated'])} | {pct(h['overall_original'])} |",
           f"| Hermes execution completion | {e['completed']}/50 = {e['completion_rate'] * 100:.1f}% | — |",
           "", "### Automated (adjudicated)", "",
-          f"assigned 45 · passed {a['adjudicated']['pass']} · failed {a['adjudicated']['fail']} · needs_review "
+          f"assigned {a['adjudicated']['assigned']} · passed {a['adjudicated']['pass']} · failed {a['adjudicated']['fail']} · needs_review "
           f"{a['adjudicated']['needs_review']} · unjudged {a['adjudicated']['unjudged']} · grade status {a['by_status']}",
           "", "### Execution outcomes", "", " · ".join(f"{k} {v}" for k, v in e.items() if k not in ("completion_rate",)), ""]
+    if not h["overall_adjudicated"]["assigned"]:
+        L = [line for line in L if not line.startswith("| Human ")]
+    for amendment in manifest.get("protocol_amendments", []):
+        L += [f"Protocol amendment ({amendment['at']}): {amendment['reason']}", ""]
     if res["latency"]:
         L += [f"Latency over {res['latency']['measured_cases']} completed cases: median "
               f"{res['latency']['median_seconds']} s, max {res['latency']['max_seconds']} s. Cost not reported: no "
@@ -298,7 +302,7 @@ def render_report(paths: Paths, res: dict, prov: dict, draft: bool) -> str:
                  f"{j or status or '—'} | {o or '—'} | {r['adjudications'] or '—'} |")
     L += ["", "## Limitations and deviations", "",
           "- Small, curated benchmark; results do not estimate performance over all requests.",
-          "- References and automated grades are model-assisted; the human subset was chosen for charts.",
+          "- References and automated grades are model-assisted. Informal user feedback is not a scored human evaluation.",
           "- Hermes caches are snapshots; cache presence does not establish upstream freshness, and source "
           "vintages may differ between reference and answer.",
           "- Hermes sees only data.gov.sg tools; if the reference author had wider web access, this is an "

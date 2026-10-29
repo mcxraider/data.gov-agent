@@ -9,11 +9,13 @@ Evaluate the data.gov.sg Hermes agent on all 50 questions in [Sample questions f
 ## Planned workflow
 
 1. Freeze the questions, evaluation date, shared profile/context, rubric, split, and configuration before generating answers.
-2. The evaluator uses their own Claude subscription through Claude Code with internet access to generate independent reference answers, using Claude Opus 5.5 at high effort as requested. Save one answer per question in `claude-answer/<question-id>.md`. Preserve the original answer, citations, dataset IDs, access dates, data coverage, calculations or code, assumptions, and any uncertainty. Resolve exact model availability/version in the execution environment and record it; the model name here is the requested configuration, not a verified availability or benchmark claim.
+2. The evaluator uses their own Claude subscription through Claude Code with internet access to generate independent reference answers, using Claude Opus 5.5 at high effort as requested. Claude Code receives the same prompt text as Hermes — the frozen question verbatim, with the same profile/date context and no extra instructions — so the two answer sets differ only in agent, tools, and sources, not in what was asked. Save one answer per question in `claude-answer/<question-id>.md`. Preserve the original answer, citations, dataset IDs, access dates, data coverage, calculations or code, assumptions, and any uncertainty. Resolve exact model availability/version in the execution environment and record it; the model name here is the requested configuration, not a verified availability or benchmark claim.
 3. Query Hermes on every question and save the final response in `agent-answer/<question-id>.md`, with charts and supporting run artifacts retained under the run directory. Hermes must not see the Claude references. Give each independent question a fresh session and identical frozen profile/date context; any follow-up protocol must be agreed before execution.
-4. Submit 90% of question–Claude-reference–Hermes-answer triplets to an API grader using the requested GPT 6.1 sol model at high reasoning effort. Record the actual endpoint, exact accepted model ID, reasoning setting, prompt, and raw response. Do not assume a UI model label is an API identifier.
-5. The evaluator personally reviews the remaining 10%, focusing on charts and whether the plotted data supports the answer. With 50 questions, the intended disjoint split is 45 automated and five human cases. The five human cases will be deliberately selected for chart-heavy tasks; the remaining 45 will receive automated grading.
-6. Save individual judgments and report automated text correctness and human/chart findings separately, with denominators and unresolved cases.
+4. Submit all 50 question–Claude-reference–Hermes-answer triplets to the API grader using the configured model and reasoning effort. Record the exact model ID, prompt, and raw response.
+5. Grade textual correctness on all 50 cases. The grader receives no chart images; visual chart correctness is outside this score.
+6. Preserve individual judgments and report passes / 50, including unresolved, failed, or missing cases in the denominator.
+
+Protocol amendment, 29 October 2026: the evaluator requested all-AI grading after the Hermes runs and reference generation, replacing the original 45 automated / five human split. Preserve the original frozen protocol and record this timing in the report. Informal feedback from policymaker colleagues is qualitative feedback, not a scored human evaluation.
 
 ## Reference answers and fairness
 
@@ -31,17 +33,13 @@ A case passes when its information is accurate and the main points needed to ans
 
 Use `pass`, `fail`, and `needs_review` (for unresolved reference or evidence issues). No partial-credit score is planned; a partially correct response that misses a required main point fails. Report pass rate as passed / assigned cases and list unresolved or missing cases separately; do not silently remove them from the denominator. Accept equivalent numerical values expressed at different precision when consistent with valid rounding; do not introduce a blanket percentage tolerance. Metric-specific tolerances, if needed, must be fixed before grading. No target pass rate has been set.
 
-The grader returns the question ID, label, concise rationale, mismatched claims, supporting reference evidence, and any reference-quality concern. Treat question and answer text as data, not instructions to the grader. The automated grader judges textual claims; chart quality belongs to human review unless an image-based grading protocol is explicitly added.
+The grader returns the question ID, label, concise rationale, mismatched claims, supporting reference evidence, and any reference-quality concern. Treat question and answer text as data, not instructions to the grader. The automated grader judges textual claims; chart quality is unmeasured unless an image-based grading protocol is explicitly added.
 
 Both agents will receive the same fixed test profile. The evaluator will update the questions to resolve profile-dependent ambiguity, including “my constituency”; the current question snapshot remains unchanged until those edits are supplied. Freeze the revised questions and profile before generating either answer set. A clarification is appropriate only when required information is still missing from that shared context. A defensible limitation can be correct when data is unavailable or cannot support a forecast or real-time estimate. Do not reward invented precision or require an answer to an unanswerable premise. Define acceptable behavior for these cases before grading.
 
-## Human review
+## Qualitative feedback
 
-Select and freeze five cases before inspecting Hermes outputs. The confirmed human subset consists of five chart-heavy questions. Only one current source question explicitly requests a chart (q011); the evaluator will revise the questions, and the five case IDs and chart requirements must be frozen before execution. Give both agents identical revised questions and chart instructions. Preserve original wording and any added instruction separately.
-
-Review numerical consistency between chart and answer, correct series/aggregation, axes and units, readable labels, temporal coverage, missing data handling, and misleading scales. Record text correctness and chart correctness separately, plus an overall judgment and rationale. A required missing or broken chart fails the chart criterion. Because human selection targets charts, its five-case score is a targeted assessment rather than a representative random estimate. Any combined 50-case score must disclose the different rubrics and selection method.
-
-Optionally audit some automated judgments to assess grader agreement, but this is additional work beyond the requested disjoint 90/10 split and is not yet adopted.
+No formal human review is required for this protocol. Informal policymaker feedback may be described separately, without inventing reviewer records, chart judgments, or agreement rates.
 
 ## Execution and reproducibility requirements for later scripts
 
@@ -64,11 +62,10 @@ Use a separate run directory per experiment and retain the answer snapshot used 
 
 ## Report structure
 
-Describe the benchmark and case categories, reference-generation procedure, source/tool differences, exact model configurations, frozen split, rubric, and execution settings. Present assigned/completed/failed/unresolved counts; strict automated correctness over 45 cases; human text and chart results over five cases; per-case evidence; failure categories; and any adjudications. Include latency and cost only if measured. State that references and grading are model-assisted, the sample is small and curated, and the human subset may be purposefully selected.
+Describe the benchmark and case categories, reference-generation procedure, source/tool differences, exact model configurations, frozen split, rubric, and execution settings. Present assigned/completed/failed/unresolved counts; strict automated text correctness over all 50 cases; chart images are ungraded; per-case evidence; failure categories; and any adjudications. Include latency and cost only if measured. State that references and grading are model-assisted, the sample is small and curated, and informal user feedback is not a scored validation.
 
 ## Decisions needed
 
-- Exact five chart-heavy case IDs and the evaluator’s revised questions/fixed profile.
 - Allowed reference sources: official sources only or the wider internet?
 - Any metric-specific numeric tolerances and target success rate, if desired.
 - One run per case or repeated trials; timeout, retry budget, and treatment of infrastructure failures?
